@@ -1,0 +1,3 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),guard=require('../lib/spanish-shard-retention.cjs'),pub=require('../lib/published-artifact-advance.cjs'),retention=require('../../deliverables/buyer-roadmap-pairs-61-65/retention.json');
+test('all historical published Spanish shards and intermediates are authenticated; current products and explicit editorial advances are exact',()=>{const rows=[];for(let i=0;i<256;i++){const name=i.toString(16).padStart(2,'0')+'.json',file='assets/spanish-seo/'+name;rows.push({name,intermediate:pub.expected(file,retention.files[file]),bytes:fs.readFileSync('public/'+file)});}assert.ok(guard.verifyBatch('published',rows));});

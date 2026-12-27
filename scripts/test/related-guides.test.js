@@ -31,3 +31,14 @@ test('every generated related link targets a known audited non-withdrawn guide; 
   assert.ok(nav.querySelector('a[href="/catalog/page/1"]'));
  }finally{dom.window.close();}
 });
+
+test('historical related-guide targets remain ordered, audited and fail closed when an owner disappears',()=>{
+ const fs=require('node:fs'),crypto=require('node:crypto'),file='scripts/data/historical-related-guide-owners.json',raw=fs.readFileSync(file),baseline=JSON.parse(raw),pins=require('../../deliverables/buyer-roadmap-pairs-61-65/retention.json').files,library=load();
+ assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'8c59c022f0979c88efc5d95e8514c630c30f47df413fded4e4f3a10dd84aec69');assert.equal(baseline.sourceCommit,'e6d83a0ff91f0b657f7aeb1d6773b2ad9fb0516a');assert.equal(Object.keys(baseline.owners).length,71);
+ for(const [slug,row] of Object.entries(baseline.owners)){assert.equal(row.historicalSHA256,pins['guide-content/'+slug+'.html']);assert.deepEqual(relatedGuides(library[slug],library,slugs).map(g=>g.slug),row.slugs);assert.equal(new Set(row.slugs).size,row.slugs.length);assert.ok(row.slugs.length<=6);if(row.slugs.length)assert.throws(()=>relatedGuides(library[slug],library,slugs.filter(s=>s!==row.slugs[0])),/no longer an eligible audited target/);}
+});
+
+test('historical shopping links remain ordered only while every category and brand has featured SKU evidence',()=>{
+ const fs=require('node:fs'),crypto=require('node:crypto'),vm=require('node:vm'),raw=fs.readFileSync('scripts/data/historical-shopping-guide-links.json'),data=JSON.parse(raw),pins=require('../../deliverables/buyer-roadmap-pairs-61-65/retention.json').files,catalog=require('../../products.json'),library=load(),context={window:{},document:{getElementById:()=>null,addEventListener(){}}};vm.runInNewContext(fs.readFileSync(require('../lib/catalog-build-config.cjs').configPath(process.cwd()),'utf8'),context);const links=require('../lib/guide-shopping-links.cjs').shoppingLinks;
+ assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'5eb447affe2950991a8da852d0f9350f89abf0d74bf1551d0858aff33275fc9d');assert.equal(Object.keys(data.owners).length,5);for(const [slug,row]of Object.entries(data.owners)){assert.equal(row.historicalSHA256,pins['guide-content/'+slug+'.html']);assert.deepEqual(links(library[slug],catalog,context.window.BRAND_HUBS,{}),row.links);assert.deepEqual(links(library[slug],[],context.window.BRAND_HUBS,{}),[]);}
+});

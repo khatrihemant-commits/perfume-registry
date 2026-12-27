@@ -11,6 +11,11 @@ test('Cycle47 all EN/ES built Merchant items preserve identifiers, deterministic
 test('Cycle47 every new guide/hub matches visible products to ItemList, breadcrumbs, language pairs and sitemaps without unaligned or unapproved FAQPage',()=>{
  const results=require('../audit-cycle47.cjs').pages();assert.equal(results.length,22+2*require('../data/cycle73-candidates.json').length);assert.ok(results.every(p=>p.products>0));assert.ok(results.some(p=>p.prioritySkus.length));
 });
+test('Cycle47 retained links require reviewed identity and truthful visible unavailability',()=>{
+ const audit=require('../audit-cycle47.cjs'),p=catalog.find(p=>p.catalog_status==='missing_from_supplier'&&require('../data/published-membership.json').identities[String(p.id)]),url='/products/'+p.slug;
+ const label=require('../lib/availability-presentation.cjs').availabilityPresentation(p,false).text,dom=new JSDOM('<ul><li><a></a><p></p></li></ul>');
+ try{const a=dom.window.document.querySelector('a'),note=dom.window.document.querySelector('p');a.setAttribute('href',url);note.textContent=label;assert.doesNotThrow(()=>audit.assertVisibleCatalogItem(dom.window.document,p,url,false));note.textContent='In stock';assert.throws(()=>audit.assertVisibleCatalogItem(dom.window.document,p,url,false),/qualification/);note.textContent=label;assert.throws(()=>audit.assertVisibleCatalogItem(dom.window.document,{...p,slug:'unreviewed'},url,false),/Unreviewed/);assert.throws(()=>audit.assertVisibleCatalogItem(dom.window.document,{...p,orderable:true},url,false));}finally{dom.window.close();}
+});
 test('Cycle47 priority ordering is editorial, segment-relevant, deterministic and excludes unavailable priorities',()=>{
  const {prioritize,linkable,ids}=require('../lib/catalog-link-priority.cjs'),{hubs}=require('../lib/catalog-hubs.cjs'),guides=require('../lib/catalog-buying-guides.cjs');
  assert.deepEqual(prioritize(catalog).map(p=>p.id),prioritize([...catalog].reverse()).map(p=>p.id));for(const d of guides.definitions){const selected=guides.items(d,catalog);assert.ok(selected.every(linkable));const changed=catalog.map(p=>ids.includes(String(p.id))?{...p,in_stock:false}:p);assert.ok(guides.items(d,changed).every(p=>!ids.includes(String(p.id))));}

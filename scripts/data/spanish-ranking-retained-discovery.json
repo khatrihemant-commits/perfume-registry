@@ -1,0 +1,94 @@
+{
+  "rows": {
+    "464775": {
+      "slug": "yzy-perfume-black-point-eau-de-parfum-spray-3-4-oz",
+      "name": "YZY Perfume Black Point Eau De Parfum Spray 3.4 oz",
+      "type": "Eau De Parfum Spray 3.4 oz",
+      "size": "3.4 oz",
+      "concentration": "edp",
+      "priceTier": "under-25",
+      "links": [
+        [
+          "Fragancias Eau de Parfum",
+          "/es/descubrir/concentration-edp"
+        ],
+        [
+          "Fragancias: Menos de 25 USD",
+          "/es/descubrir/price-under-25"
+        ]
+      ]
+    },
+    "516594": {
+      "slug": "zirh-international-zirh-ikon-eau-de-toilette-spray-unboxed-4-2-oz",
+      "name": "Zirh International Zirh Ikon Eau De Toilette Spray (unboxed) 4.2 oz",
+      "type": "Eau De Toilette Spray (unboxed) 4.2 oz",
+      "size": "4.2 oz",
+      "concentration": "edt",
+      "priceTier": "under-25",
+      "links": [
+        [
+          "Fragancias Eau de Toilette",
+          "/es/descubrir/concentration-edt"
+        ],
+        [
+          "Fragancias: Menos de 25 USD",
+          "/es/descubrir/price-under-25"
+        ]
+      ]
+    },
+    "546369": {
+      "slug": "roja-parfums-roja-diaghilev",
+      "name": "Roja Parfums Roja Diaghilev",
+      "type": "Extrait De Parfum Spray (Unisex) 3.4 oz",
+      "size": "3.4 oz",
+      "concentration": "extrait",
+      "priceTier": "100-plus",
+      "links": [
+        [
+          "Fragancias Extrait de Parfum",
+          "/es/descubrir/concentration-extrait"
+        ],
+        [
+          "Fragancias: 100 USD o más",
+          "/es/descubrir/price-100-plus"
+        ]
+      ]
+    },
+    "553975": {
+      "slug": "agatha-ruiz-de-la-prada-gotas-de-color-eau-de-toilette-spray-3-4-oz",
+      "name": "Agatha Ruiz De La Prada Gotas de Color Eau De Toilette Spray 3.4 oz",
+      "type": "Eau De Toilette Spray 3.4 oz",
+      "size": "3.4 oz",
+      "concentration": "edt",
+      "priceTier": "25-50",
+      "links": [
+        [
+          "Fragancias Eau de Toilette",
+          "/es/descubrir/concentration-edt"
+        ],
+        [
+          "Fragancias: De 25 a menos de 50 USD",
+          "/es/descubrir/price-25-50"
+        ]
+      ]
+    },
+    "570495": {
+      "slug": "ariana-grande-mod-vanilla-body-mist-8-oz",
+      "name": "Ariana Grande Mod Vanilla Body Mist 8 oz",
+      "type": "Body Mist 8 oz",
+      "size": "8 oz",
+      "concentration": null,
+      "priceTier": "under-25",
+      "links": []
+    },
+    "572941": {
+      "slug": "afnan-zimaya-ode-to-rose-royale-eau-de-parfum-spray-unisex-3-4-oz",
+      "name": "Afnan Zimaya Ode To Rose Royale Eau De Parfum Spray (Unisex) 3.4 oz",
+      "type": "Eau De Parfum Spray (Unisex) 3.4 oz",
+      "size": "3.4 oz",
+      "concentration": "edp",
+      "priceTier": "25-50",
+      "links": []
+    }
+  }
+}

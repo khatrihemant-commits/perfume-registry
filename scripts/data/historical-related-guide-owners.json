@@ -1,0 +1,734 @@
+{
+  "sourceCommit": "e6d83a0ff91f0b657f7aeb1d6773b2ad9fb0516a",
+  "owners": {
+    "best-afnan-gift": {
+      "historicalSHA256": "80e512e0ae9946595ba50dba530f3f6a5ad812b6187d7dc2e8fc587374dfdd5b",
+      "slugs": [
+        "afnan-perfume-questions-and-buying-guide",
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "maison-alhambra-vs-afnan-catalog-comparison",
+        "rasasi-vs-afnan",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-aquatic-fragrances": {
+      "historicalSHA256": "d7b8b16c21198af474f3eec3566e11b4427f99f783cc47b2dd77ec5c0ae062f9",
+      "slugs": [
+        "aquatic-perfume-freshwater-or-salty-sea",
+        "best-winter-colognes-for-men",
+        "mint-perfume-leaf-cocktail-or-toothpaste",
+        "rain-perfume-wet-earth-pavement-or-air",
+        "rose-perfume-green-stems-or-jammy-petals"
+      ]
+    },
+    "best-armaf-gift": {
+      "historicalSHA256": "0dd3ce69ef1af210ccb459b2664780dfdd6a0a1ce93a355d611af646a4ad3a5f",
+      "slugs": [
+        "armaf-perfume-questions-and-buying-guide",
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-burberry-gift": {
+      "historicalSHA256": "1068b1c7b6446ff4f4de769e14c8bcae81ad81515d304beb286076efdef92d49",
+      "slugs": [
+        "best-beginner-fragrances-for-men",
+        "best-winter-colognes-for-men",
+        "burberry-perfume-questions-and-buying-guide",
+        "burberry-vs-montblanc",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-bvlgari-gift": {
+      "historicalSHA256": "06a95d0b361c2eefa4325ce2bbe134fc9dd78ba7bf8ec99f1459bf893606e7cd",
+      "slugs": [
+        "best-winter-colognes-for-men",
+        "bvlgari-perfume-questions-and-buying-guide",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-calvin-klein-gift": {
+      "historicalSHA256": "36f9c7cde4f93731c4634e8618198b0cfbf8904d9e8acaf6267e962906e68975",
+      "slugs": [
+        "calvin-klein-perfume-best-popular-beauty-guide",
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-carolina-herrera-gift": {
+      "historicalSHA256": "3c4898c20e7262bdd875c9e5ce8ce7a62c8f2826613f4825224468b206094d25",
+      "slugs": [
+        "carolina-herrera-perfume-questions-and-buying-guide",
+        "carolina-herrera-vs-prada",
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-chanel-for-the-office": {
+      "historicalSHA256": "1f67da198ebf37f351911849e1efed715f091088833f246c112d3691c9d01861",
+      "slugs": [
+        "audit-similar-perfumes-before-buying-another",
+        "chanel-perfume-questions-and-buying-guide",
+        "compare-milky-creamy-perfume-descriptions",
+        "hermes-perfume-terre-h24-barenia-buying-guide",
+        "is-valentino-authentic-how-to-verify",
+        "write-personal-scent-brief-before-recommendations"
+      ]
+    },
+    "best-chanel-fragrances-under-50": {
+      "historicalSHA256": "a265c77f3466e0b4803372787fa64eb713fe48196ff851dc09dd9cde53198b42",
+      "slugs": [
+        "fragrances-under-50-shipping-buying-guide-2026",
+        "blind-buying-reviews-shipping-returns-checklist",
+        "chanel-perfume-questions-and-buying-guide",
+        "extrait-catalog-comparison-2026"
+      ]
+    },
+    "best-chanel-gift": {
+      "historicalSHA256": "3d2ceedab1c0c9ac1a80fa3535b18e5da2765a60b24ddebbbcf2422fe3151c37",
+      "slugs": [
+        "chanel-perfume-questions-and-buying-guide",
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-creed-gift": {
+      "historicalSHA256": "295e4a58a735c428c3827586d841b8e251e261ce223002e76a6edff71d7fb728",
+      "slugs": [
+        "creed-aventus-scent-price-and-buying-guide",
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "creed-vs-parfums-de-marly",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-dior-for-the-office": {
+      "historicalSHA256": "cec8bc2eac4e63f474f21be402ecf572c60f47566ebb106601d0dcd98f432c3e",
+      "slugs": [
+        "audit-similar-perfumes-before-buying-another",
+        "compare-milky-creamy-perfume-descriptions",
+        "dior-perfume-miss-dior-versions-and-buying-guide",
+        "dior-vs-yves-saint-laurent",
+        "hermes-perfume-terre-h24-barenia-buying-guide",
+        "is-valentino-authentic-how-to-verify"
+      ]
+    },
+    "best-dior-fragrances-under-50": {
+      "historicalSHA256": "06eebc34d7143e652b10fe2d5ab7507ae14071643837497d833655ae6b7fdc00",
+      "slugs": [
+        "compare-fragrance-formats-prices-policies",
+        "maison-alhambra-vs-afnan-catalog-comparison",
+        "valentino-born-in-roma-vs-intense",
+        "compare-conflicting-perfume-reviews",
+        "compare-milky-creamy-perfume-descriptions",
+        "creed-aventus-scent-price-and-buying-guide"
+      ]
+    },
+    "best-dior-gift": {
+      "historicalSHA256": "44d5f5bb5ca7ea4b5536ff1e48ce11af15090344976dff329b4980485717b7ea",
+      "slugs": [
+        "dior-perfume-miss-dior-versions-and-buying-guide",
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "dior-vs-yves-saint-laurent",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-dolce-gabbana-gift": {
+      "historicalSHA256": "4d0e1c57d496d64eab866af36a7e1ee976d039cb0ef7e01fea618a90e4490063",
+      "slugs": [
+        "dolce-gabbana-perfume-questions-and-buying-guide",
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-giorgio-armani-gift": {
+      "historicalSHA256": "454ac04688d3633445a484c26e79635fa167b40fe566cc3ceddca2fd49678bd6",
+      "slugs": [
+        "giorgio-armani-perfume-questions-and-buying-guide",
+        "giorgio-armani-vs-paco-rabanne",
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-givenchy-gift": {
+      "historicalSHA256": "745ba85f1f39d71c0f3319ef230c5e6c246b8f2246f7afcd56f5e16359b2cb75",
+      "slugs": [
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "givenchy-perfume-questions-and-buying-guide",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-gucci-gift": {
+      "historicalSHA256": "f9f836d842fffd669511e559536f0f6a61fdd45ae633b488f8b59260f2dda066",
+      "slugs": [
+        "gucci-perfume-questions-and-buying-guide",
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-hugo-boss-gift": {
+      "historicalSHA256": "fa7685d3d33716a2c78b47ff8ea1fd55afe6909f1fd10de5d90803eb9d9b07f3",
+      "slugs": [
+        "best-winter-colognes-for-men",
+        "hugo-boss-perfume-questions-and-buying-guide",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-lattafa-gift": {
+      "historicalSHA256": "4b43057c2cbb324ad3b84da0a5d94f92904830dbd6b4244dc975d65f09944413",
+      "slugs": [
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "lattafa-ajayeb-dubai-scent-price-guide",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-mancera-gift": {
+      "historicalSHA256": "70bfb7e03e723f3fbf2628363289ec3e3d0bc92af3026bfe4f503d8b7756ea30",
+      "slugs": [
+        "mancera-perfume-questions-and-buying-guide",
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-mfk-gift": {
+      "historicalSHA256": "3aea5378259ec9204306fb2f4497c8be0b32ab9835b70db3d3945f2e926f2635",
+      "slugs": [
+        "maison-francis-kurkdjian-perfume-questions-and-buying-guide",
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "is-maison-alhambra-authentic-how-to-verify",
+        "maison-alhambra-vs-afnan-catalog-comparison",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-montale-gift": {
+      "historicalSHA256": "a9232c62d21de9fcf63372877b5e35c5c9f511c7f132135be808c8338ae5afc0",
+      "slugs": [
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "montale-perfume-questions-and-buying-guide",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-montblanc-gift": {
+      "historicalSHA256": "e0c63d3e90699a807ce9431c58fbcf9ec98df5616be49ef6236654975aae30cd",
+      "slugs": [
+        "best-beginner-fragrances-for-men",
+        "best-winter-colognes-for-men",
+        "burberry-vs-montblanc",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "montblanc-perfume-questions-and-buying-guide",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-paco-rabanne-gift": {
+      "historicalSHA256": "98b1e24c77224ea659f56a93e0ad8a39b588ffe8271b2e9c156416312d76d48f",
+      "slugs": [
+        "giorgio-armani-vs-paco-rabanne",
+        "paco-rabanne-perfume-questions-and-buying-guide",
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-perfume-for-gym-and-workout": {
+      "historicalSHA256": "3109a68bc9dfefa1ce420ff6fdcb5fc6450b57963dacc4b97cc59ad821d30da4",
+      "slugs": [
+        "best-beginner-fragrances-for-men",
+        "mint-perfume-leaf-cocktail-or-toothpaste",
+        "rain-perfume-wet-earth-pavement-or-air",
+        "rose-perfume-green-stems-or-jammy-petals"
+      ]
+    },
+    "best-prada-gift": {
+      "historicalSHA256": "a5385ec8e487751f9fa7e770501eec523da04e6b7faf4849561bf4928c4022e0",
+      "slugs": [
+        "prada-perfume-questions-and-buying-guide",
+        "best-winter-colognes-for-men",
+        "carolina-herrera-vs-prada",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-summer-perfumes-women-2026": {
+      "historicalSHA256": "bb53072c2418ab8d1ffa46cfa211c03ed7a3d9e81159c9552a6f57a2ae0e6842",
+      "slugs": [
+        "best-beginner-fragrances-for-men",
+        "best-middle-eastern-perfumes-winter-2026",
+        "best-winter-colognes-high-intensity-fragrances-2026",
+        "dolce-gabbana-perfume-questions-and-buying-guide",
+        "extrait-catalog-comparison-2026",
+        "fragrances-under-50-shipping-buying-guide-2026"
+      ]
+    },
+    "best-tom-ford-gift": {
+      "historicalSHA256": "e363358d345c89fe307c7738b5469f68cf69cbcdb95a6052554c225b7ca5e270",
+      "slugs": [
+        "tom-ford-perfume-scents-value-and-buying-guide",
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-versace-gift": {
+      "historicalSHA256": "22bc1dd9c3ddaf43e7ce885863b76702e0810590c43d288f3ffa580040900305",
+      "slugs": [
+        "best-winter-colognes-for-men",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use",
+        "versace-perfume-questions-and-buying-guide"
+      ]
+    },
+    "best-winter-colognes-for-men": {
+      "historicalSHA256": "84ad7a0b2a4997609cbe0a5c662c2a78463fb4e41735886ebeb78452d49b6118",
+      "slugs": [
+        "yves-saint-laurent-perfume-questions-and-buying-guide",
+        "best-middle-eastern-perfumes-winter-2026",
+        "best-winter-colognes-high-intensity-fragrances-2026",
+        "cartier-perfume-la-panthere-declaration-buying-guide",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "best-yves-saint-laurent-gift": {
+      "historicalSHA256": "dbc2e1d5d97a78fedfc34507838d635013e6752baf14e9e466a33d265426966e",
+      "slugs": [
+        "yves-saint-laurent-perfume-questions-and-buying-guide",
+        "best-winter-colognes-for-men",
+        "dior-vs-yves-saint-laurent",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "travel-spray-or-full-bottle-real-use"
+      ]
+    },
+    "bleu-de-chanel-edp-vs-parfum": {
+      "historicalSHA256": "b1798bb43db2f1d6632b9a8726cd80897aef67878fc7c81dd5a0bdb58a42ce75",
+      "slugs": [
+        "best-beginner-fragrances-for-men",
+        "middle-eastern-edp-yara-liquid-brun-club-de-nuit",
+        "rasasi-vs-afnan",
+        "best-middle-eastern-perfumes-winter-2026",
+        "best-winter-colognes-high-intensity-fragrances-2026",
+        "carolina-herrera-vs-prada"
+      ]
+    },
+    "bleu-de-chanel-vs-dior-sauvage": {
+      "historicalSHA256": "e3081ad4782e8b7528545076d1cec1310496b96b48db0837ed610b02931a9132",
+      "slugs": [
+        "chanel-perfume-questions-and-buying-guide",
+        "dior-perfume-miss-dior-versions-and-buying-guide",
+        "dior-vs-yves-saint-laurent",
+        "dolce-gabbana-perfume-questions-and-buying-guide"
+      ]
+    },
+    "build-a-5-fragrance-wardrobe": {
+      "historicalSHA256": "95f4e0a29e5f40b27219d05e6c7fe0f99cbdcaad30b7a049d3040989f453eecd",
+      "slugs": [
+        "best-beginner-fragrances-for-men",
+        "backup-perfume-bottle-without-urgency-pressure",
+        "perfume-sample-journal-that-prevents-wrong-purchases",
+        "admire-perfume-without-wanting-to-wear-it",
+        "best-winter-colognes-for-men",
+        "gourmand-perfume-when-you-dislike-sugary-vanilla"
+      ]
+    },
+    "carolina-herrera-perfume-questions-and-buying-guide": {
+      "historicalSHA256": "5069ff672cbad4194402fd7751858f3d18234979c9e63d3089469445e68d8137",
+      "slugs": [
+        "carolina-herrera-vs-prada",
+        "creed-aventus-scent-price-and-buying-guide",
+        "dolce-gabbana-perfume-questions-and-buying-guide",
+        "fragrance-buying-pause-without-more-sample-orders",
+        "jean-paul-gaultier-le-male-vs-le-beau-elixir",
+        "juicy-couture-perfume-questions-and-buying-guide"
+      ]
+    },
+    "chanel-perfume-questions-and-buying-guide": {
+      "historicalSHA256": "6691511826aa6bd01703c634085523aebdef286e0f82578dc3e3ef126d9d6e27",
+      "slugs": []
+    },
+    "chanel-vs-dior": {
+      "historicalSHA256": "8f0716dc309e31ef7de5c2aaba0df0462869a678cc865381c856746d1872ae9c",
+      "slugs": [
+        "maison-alhambra-vs-afnan-catalog-comparison",
+        "valentino-born-in-roma-vs-intense",
+        "chanel-perfume-questions-and-buying-guide",
+        "compare-conflicting-perfume-reviews",
+        "compare-fragrance-formats-prices-policies",
+        "compare-milky-creamy-perfume-descriptions"
+      ]
+    },
+    "choose-tea-perfume-without-dessert-sweetness": {
+      "historicalSHA256": "ca6b190e678b5257c02d25f920e9d8b2dc5bcbf53895eddd8c339484268e41b4",
+      "slugs": [
+        "admire-perfume-without-wanting-to-wear-it",
+        "best-winter-colognes-for-men",
+        "blind-buying-reviews-shipping-returns-checklist",
+        "choose-skin-scent-without-expecting-unscented",
+        "coconut-perfume-water-flesh-or-sunscreen",
+        "compare-conflicting-perfume-reviews"
+      ]
+    },
+    "club-de-nuit-intense-man-vs-aventus": {
+      "historicalSHA256": "ddbb52a1dd6d6b90d567c801a1111cec4a3ae408ea13decf18a0074eb72a24e3",
+      "slugs": [
+        "creed-aventus-scent-price-and-buying-guide",
+        "armaf-perfume-questions-and-buying-guide",
+        "how-to-spot-fake-perfume",
+        "middle-eastern-edp-yara-liquid-brun-club-de-nuit",
+        "bvlgari-perfume-questions-and-buying-guide",
+        "carolina-herrera-perfume-questions-and-buying-guide"
+      ]
+    },
+    "creed-aventus-vs-aventus-cologne": {
+      "historicalSHA256": "d021b475f26cb8c6f48b5f98f9b1ecdabb6786ccea2707783cc084a5e6302889",
+      "slugs": [
+        "creed-aventus-scent-price-and-buying-guide",
+        "best-beginner-fragrances-for-men",
+        "best-middle-eastern-perfumes-winter-2026",
+        "best-winter-colognes-high-intensity-fragrances-2026",
+        "creed-vs-parfums-de-marly",
+        "extrait-catalog-comparison-2026"
+      ]
+    },
+    "dior-perfume-miss-dior-versions-and-buying-guide": {
+      "historicalSHA256": "edbd62d553b72e2a096480c553faf70b6efe8a4e9c9aeb785d6b943db6f90423",
+      "slugs": [
+        "admire-perfume-without-wanting-to-wear-it",
+        "armaf-perfume-questions-and-buying-guide",
+        "bottle-size-tester-gift-set-buying-checklist",
+        "dior-vs-yves-saint-laurent",
+        "giorgio-armani-perfume-questions-and-buying-guide",
+        "givenchy-perfume-questions-and-buying-guide"
+      ]
+    },
+    "dior-vs-chanel": {
+      "historicalSHA256": "7cd3082dbcf76f6a5c2601bbd9fe5638f7a338af076062869dbff8e9a464a785",
+      "slugs": [
+        "maison-alhambra-vs-afnan-catalog-comparison",
+        "valentino-born-in-roma-vs-intense",
+        "chanel-perfume-questions-and-buying-guide",
+        "compare-conflicting-perfume-reviews",
+        "compare-fragrance-formats-prices-policies",
+        "compare-milky-creamy-perfume-descriptions"
+      ]
+    },
+    "dolce-gabbana-perfume-questions-and-buying-guide": {
+      "historicalSHA256": "d57a13e27d259bed777a4986f137bf34044fc3f82d4b24dbe2543e4e5fd33af3",
+      "slugs": [
+        "calvin-klein-perfume-best-popular-beauty-guide",
+        "carolina-herrera-perfume-questions-and-buying-guide",
+        "cartier-perfume-la-panthere-declaration-buying-guide",
+        "creed-aventus-scent-price-and-buying-guide",
+        "gucci-perfume-questions-and-buying-guide",
+        "jean-paul-gaultier-le-male-vs-le-beau-elixir"
+      ]
+    },
+    "fragrance-finder-which-perfume-suits-me": {
+      "historicalSHA256": "69f7cd8de432c5e958ee1ca77f4db5333aaae4fe822452ccd32973949b8693b9",
+      "slugs": [
+        "best-beginner-fragrances-for-men",
+        "best-winter-colognes-for-men",
+        "yves-saint-laurent-perfume-questions-and-buying-guide",
+        "best-middle-eastern-perfumes-winter-2026",
+        "best-winter-colognes-high-intensity-fragrances-2026",
+        "extrait-catalog-comparison-2026"
+      ]
+    },
+    "givenchy-vs-dior": {
+      "historicalSHA256": "a111f8392ae26e155db606e4c85f7850ce29abcba296bad249dc101966d2d95f",
+      "slugs": [
+        "maison-alhambra-vs-afnan-catalog-comparison",
+        "valentino-born-in-roma-vs-intense",
+        "compare-conflicting-perfume-reviews",
+        "compare-fragrance-formats-prices-policies",
+        "compare-milky-creamy-perfume-descriptions",
+        "creed-aventus-scent-price-and-buying-guide"
+      ]
+    },
+    "gourmand-perfume-when-you-dislike-sugary-vanilla": {
+      "historicalSHA256": "d9403393ce7cec1386cf6ec7e4b82e6bf562996a690d0868dc34ae1dc6a7c94f",
+      "slugs": [
+        "vanilla-gourmand-labels-buying-guide-2026",
+        "admire-perfume-without-wanting-to-wear-it",
+        "backup-perfume-bottle-without-urgency-pressure",
+        "perfume-sample-journal-that-prevents-wrong-purchases",
+        "rice-perfume-steamed-grain-or-sweet-pudding",
+        "savory-perfume-without-smelling-like-dinner"
+      ]
+    },
+    "how-to-buy-perfume-online-safely": {
+      "historicalSHA256": "f9e29f615626c8a179d246d29fdb68d8dda03532b6f5c1041f306135032726b9",
+      "slugs": [
+        "vanilla-gourmand-labels-buying-guide-2026",
+        "best-beginner-fragrances-for-men",
+        "best-middle-eastern-perfumes-winter-2026",
+        "best-winter-colognes-high-intensity-fragrances-2026",
+        "bottle-size-tester-gift-set-buying-checklist",
+        "extrait-catalog-comparison-2026"
+      ]
+    },
+    "how-to-choose-your-signature-scent": {
+      "historicalSHA256": "f9666c89c6409d2adec5ff1492c32d897cddbc922b3e63394d2025f0cbaa72a1",
+      "slugs": [
+        "chanel-perfume-questions-and-buying-guide",
+        "best-winter-colognes-for-men",
+        "choose-skin-scent-without-expecting-unscented",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "musk-names-skin-scent-buying-checklist",
+        "tom-ford-perfume-scents-value-and-buying-guide"
+      ]
+    },
+    "is-chanel-authentic-how-to-verify": {
+      "historicalSHA256": "c50d07806c48e4106338d8a2aa237bc2a9efa208f511b08b9cf74fabd9fe31a8",
+      "slugs": [
+        "chanel-perfume-questions-and-buying-guide",
+        "how-to-spot-fake-perfume",
+        "is-valentino-authentic-how-to-verify",
+        "lattafa-ajayeb-dubai-scent-price-guide"
+      ]
+    },
+    "lattafa-khamrah-vs-qahwa": {
+      "historicalSHA256": "e5ce829ce462b7133428bc17e18f634d4f7658ab59c7a339ea80068476cd5068",
+      "slugs": [
+        "admire-perfume-without-wanting-to-wear-it",
+        "backup-perfume-bottle-without-urgency-pressure",
+        "best-beginner-fragrances-for-men",
+        "best-middle-eastern-perfumes-winter-2026",
+        "best-winter-colognes-high-intensity-fragrances-2026",
+        "extrait-catalog-comparison-2026"
+      ]
+    },
+    "longest-lasting-fragrances-2026": {
+      "historicalSHA256": "07b6352c0005dd8eb3d5cccd53b6a46f8d4d8d3fb2a3f06f8c9b1ee51a1ecab7",
+      "slugs": [
+        "armaf-perfume-questions-and-buying-guide",
+        "mancera-perfume-questions-and-buying-guide",
+        "admire-perfume-without-wanting-to-wear-it",
+        "best-beginner-fragrances-for-men",
+        "best-middle-eastern-perfumes-winter-2026",
+        "best-winter-colognes-high-intensity-fragrances-2026"
+      ]
+    },
+    "mint-perfume-leaf-cocktail-or-toothpaste": {
+      "historicalSHA256": "fee6e024177434e1dd7be6d6c32fea4a00715cbdc704926e18ba76ddb86d78b0",
+      "slugs": [
+        "coffee-perfume-roasted-beans-or-sweet-latte",
+        "lavender-perfume-herbal-barbershop-or-sweet",
+        "rain-perfume-wet-earth-pavement-or-air",
+        "rice-perfume-steamed-grain-or-sweet-pudding",
+        "rose-perfume-green-stems-or-jammy-petals",
+        "tomato-leaf-perfume-garden-not-sauce"
+      ]
+    },
+    "niche-vs-designer-fragrances": {
+      "historicalSHA256": "d102b6e2122bdba1e0c8184c3615962cd9327e4be9bfaa4558daaa9895f27275",
+      "slugs": [
+        "admire-perfume-without-wanting-to-wear-it",
+        "backup-perfume-bottle-without-urgency-pressure",
+        "carolina-herrera-vs-prada",
+        "creed-vs-parfums-de-marly",
+        "giorgio-armani-vs-paco-rabanne",
+        "gourmand-perfume-when-you-dislike-sugary-vanilla"
+      ]
+    },
+    "perfume-vs-cologne": {
+      "historicalSHA256": "6bdd6dc7adb0fc8e6fdda63d35605d9873946994ff94a746a120b0ec2a0eb3e2",
+      "slugs": [
+        "admire-perfume-without-wanting-to-wear-it",
+        "blind-buying-reviews-shipping-returns-checklist",
+        "choose-skin-scent-without-expecting-unscented",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "compare-conflicting-perfume-reviews",
+        "fragrance-buying-pause-without-more-sample-orders"
+      ]
+    },
+    "prada-vs-dior": {
+      "historicalSHA256": "d0bf1ffe1a0ac42c6681366030550a389b7f9850ad4239bc4461189a4e72f4d8",
+      "slugs": [
+        "maison-alhambra-vs-afnan-catalog-comparison",
+        "valentino-born-in-roma-vs-intense",
+        "carolina-herrera-vs-prada",
+        "compare-conflicting-perfume-reviews",
+        "compare-fragrance-formats-prices-policies",
+        "compare-milky-creamy-perfume-descriptions"
+      ]
+    },
+    "rain-perfume-wet-earth-pavement-or-air": {
+      "historicalSHA256": "58503e473caa5697ad8da8eafe1c91cbc45fe215ad6c2bfe28422774a31dbf0c",
+      "slugs": [
+        "mint-perfume-leaf-cocktail-or-toothpaste",
+        "rose-perfume-green-stems-or-jammy-petals",
+        "vetiver-perfume-clean-citrus-or-earthy-roots"
+      ]
+    },
+    "rice-perfume-steamed-grain-or-sweet-pudding": {
+      "historicalSHA256": "215738a8410848e26e18f79a60861ac3a6e8bcab372672319b34ea529d2e85b6",
+      "slugs": [
+        "admire-perfume-without-wanting-to-wear-it",
+        "backup-perfume-bottle-without-urgency-pressure",
+        "coffee-perfume-roasted-beans-or-sweet-latte",
+        "gourmand-perfume-when-you-dislike-sugary-vanilla",
+        "lavender-perfume-herbal-barbershop-or-sweet",
+        "mint-perfume-leaf-cocktail-or-toothpaste"
+      ]
+    },
+    "rose-perfume-green-stems-or-jammy-petals": {
+      "historicalSHA256": "2716ab1ea77a6e1971d0abdd6db34d07aebd77f88caf503995311e5e4f6e2773",
+      "slugs": [
+        "violet-perfume-petals-candy-or-green-leaf",
+        "fig-perfume-green-leaf-or-ripe-fruit",
+        "iris-perfume-lipstick-powder-or-root",
+        "lavender-perfume-herbal-barbershop-or-sweet",
+        "mint-perfume-leaf-cocktail-or-toothpaste",
+        "rain-perfume-wet-earth-pavement-or-air"
+      ]
+    },
+    "sauvage-edp-vs-sauvage-elixir": {
+      "historicalSHA256": "89b43404f6df241677c6948da8cf07d5458f00a16c4a72a0f596ef63dfeb3fe3",
+      "slugs": [
+        "best-beginner-fragrances-for-men",
+        "best-middle-eastern-perfumes-winter-2026",
+        "best-winter-colognes-high-intensity-fragrances-2026",
+        "dior-perfume-miss-dior-versions-and-buying-guide",
+        "dior-vs-yves-saint-laurent",
+        "extrait-catalog-comparison-2026"
+      ]
+    },
+    "sauvage-vs-bleu-de-chanel": {
+      "historicalSHA256": "425b5c4333eda96ae0b5cbe9aaf2b082f89e50ea551a985521afc95a5187bc24",
+      "slugs": [
+        "admire-perfume-without-wanting-to-wear-it",
+        "backup-perfume-bottle-without-urgency-pressure",
+        "best-beginner-fragrances-for-men",
+        "best-middle-eastern-perfumes-winter-2026",
+        "best-winter-colognes-high-intensity-fragrances-2026",
+        "chanel-perfume-questions-and-buying-guide"
+      ]
+    },
+    "top-10-long-lasting-summer-colognes-men": {
+      "historicalSHA256": "4d0c17b7055a6cec14f1e8884641e73a420b68f567d6ffab17743329ec3e54f0",
+      "slugs": [
+        "best-beginner-fragrances-for-men",
+        "admire-perfume-without-wanting-to-wear-it",
+        "burberry-perfume-questions-and-buying-guide",
+        "dior-perfume-miss-dior-versions-and-buying-guide",
+        "montale-perfume-questions-and-buying-guide",
+        "nautica-perfume-questions-and-buying-guide"
+      ]
+    },
+    "top-winter-fragrances-for-women": {
+      "historicalSHA256": "ccf1ee362f420e0a56296b90d8a766505e4df7b830438969b31bc4f6226cd333",
+      "slugs": [
+        "creed-aventus-scent-price-and-buying-guide",
+        "best-middle-eastern-perfumes-winter-2026",
+        "best-winter-colognes-for-men",
+        "best-winter-colognes-high-intensity-fragrances-2026",
+        "carolina-herrera-perfume-questions-and-buying-guide",
+        "compare-conflicting-perfume-reviews"
+      ]
+    },
+    "travel-spray-or-full-bottle-real-use": {
+      "historicalSHA256": "d7cbc59e072365beb3a0a036b2fd9672db0cca4708d5b869e980e5123390c59b",
+      "slugs": [
+        "creed-aventus-scent-price-and-buying-guide",
+        "perfume-sample-smells-different-from-full-bottle-checklist",
+        "audit-similar-perfumes-before-buying-another",
+        "backup-perfume-bottle-without-urgency-pressure",
+        "best-winter-colognes-for-men",
+        "bottle-size-tester-gift-set-buying-checklist"
+      ]
+    },
+    "useful-perfume-store-visit-without-pressure-to-buy": {
+      "historicalSHA256": "b23570f00a030bfb0a5c027fe3ad30d8785432667faa587f1b4ac634a28014ed",
+      "slugs": [
+        "admire-perfume-without-wanting-to-wear-it",
+        "blind-buying-reviews-shipping-returns-checklist",
+        "choose-skin-scent-without-expecting-unscented",
+        "choose-tea-perfume-without-dessert-sweetness",
+        "compare-conflicting-perfume-reviews",
+        "fragrance-buying-pause-without-more-sample-orders"
+      ]
+    },
+    "versace-eros-edt-vs-edp-vs-parfum": {
+      "historicalSHA256": "cd63ae75e68f90e8e6bc0792a8b6eee0066e821797cfb4dc9a7b80e3c33f4951",
+      "slugs": [
+        "maison-alhambra-vs-afnan-catalog-comparison",
+        "compare-fragrance-formats-prices-policies",
+        "fragrances-under-50-shipping-buying-guide-2026",
+        "valentino-born-in-roma-vs-intense",
+        "carolina-herrera-perfume-questions-and-buying-guide",
+        "compare-conflicting-perfume-reviews"
+      ]
+    },
+    "versace-perfume-questions-and-buying-guide": {
+      "historicalSHA256": "767524d171b63e1aadb629980802cc8cac872ddff36e7b54d620183a4b1b7056",
+      "slugs": [
+        "creed-aventus-scent-price-and-buying-guide",
+        "is-jean-paul-gaultier-authentic-how-to-verify",
+        "is-maison-alhambra-authentic-how-to-verify",
+        "audit-similar-perfumes-before-buying-another",
+        "backup-perfume-bottle-without-urgency-pressure",
+        "bottle-size-tester-gift-set-buying-checklist"
+      ]
+    },
+    "versace-vs-dior": {
+      "historicalSHA256": "5e5e2a9eaa82a1b09f74e2b1152edd0ae3d45e05908ba36047dc68ab1c579a57",
+      "slugs": [
+        "maison-alhambra-vs-afnan-catalog-comparison",
+        "valentino-born-in-roma-vs-intense",
+        "compare-conflicting-perfume-reviews",
+        "compare-fragrance-formats-prices-policies",
+        "compare-milky-creamy-perfume-descriptions",
+        "creed-aventus-scent-price-and-buying-guide"
+      ]
+    },
+    "ysl-libre-vs-mon-paris": {
+      "historicalSHA256": "4e4fe528839faa0de34df4299e2dc07eceefa8d609a2ff4928ce1183d78c2e80",
+      "slugs": [
+        "admire-perfume-without-wanting-to-wear-it",
+        "backup-perfume-bottle-without-urgency-pressure",
+        "best-beginner-fragrances-for-men",
+        "best-middle-eastern-perfumes-winter-2026",
+        "best-winter-colognes-high-intensity-fragrances-2026",
+        "extrait-catalog-comparison-2026"
+      ]
+    },
+    "ysl-y-vs-ysl-libre": {
+      "historicalSHA256": "e7722b2cfe90570e07495ff4613baa04517498277390147213675dc33cf35882",
+      "slugs": [
+        "yves-saint-laurent-perfume-questions-and-buying-guide",
+        "dior-vs-yves-saint-laurent",
+        "admire-perfume-without-wanting-to-wear-it",
+        "backup-perfume-bottle-without-urgency-pressure",
+        "gourmand-perfume-when-you-dislike-sugary-vanilla",
+        "middle-eastern-edp-yara-liquid-brun-club-de-nuit"
+      ]
+    },
+    "yves-saint-laurent-vs-dior": {
+      "historicalSHA256": "748023c35f74ce95232ad16527e0ca8bc913b484d6dbc4bf17af1c3199a1c42d",
+      "slugs": [
+        "dior-vs-yves-saint-laurent",
+        "yves-saint-laurent-perfume-questions-and-buying-guide",
+        "maison-alhambra-vs-afnan-catalog-comparison",
+        "valentino-born-in-roma-vs-intense",
+        "compare-conflicting-perfume-reviews",
+        "compare-fragrance-formats-prices-policies"
+      ]
+    }
+  }
+}
