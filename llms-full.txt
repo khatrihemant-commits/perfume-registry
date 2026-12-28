@@ -12710,8 +12710,8 @@ Products grouped by brand. Format: Product | Size | Price USD | EN URL | ES URL
 ## Philipp Plein Parfums
 
 - Philipp Plein Parfums Philipp Plein No Limits | 1.7 oz | $66.14 | https://www.perfumeregistry.com/products/philipp-plein-parfums-philipp-plein-no-limits | https://www.perfumeregistry.com/es/productos/philipp-plein-parfums-philipp-plein-no-limits
-- Philipp Plein Parfums Philipp Plein No Limits | 3 oz | $85.04 | https://www.perfumeregistry.com/products/philipp-plein-parfums-philipp-plein-no-limits-2 | https://www.perfumeregistry.com/es/productos/philipp-plein-parfums-philipp-plein-no-limits-2
 - Philipp Plein Parfums Philipp Plein No Limits | 3 oz | $95.84 | https://www.perfumeregistry.com/products/philipp-plein-parfums-philipp-plein-no-limits-3 | https://www.perfumeregistry.com/es/productos/philipp-plein-parfums-philipp-plein-no-limits-3
+- Philipp Plein Parfums Philipp Plein No Limits | 3 oz | $85.04 | https://www.perfumeregistry.com/products/philipp-plein-parfums-philipp-plein-no-limits-2 | https://www.perfumeregistry.com/es/productos/philipp-plein-parfums-philipp-plein-no-limits-2
 - Philipp Plein Parfums Philipp Plein No Limits Super Fresh | 3 oz | $74.24 | https://www.perfumeregistry.com/products/philipp-plein-parfums-philipp-plein-no-limits-super-fresh | https://www.perfumeregistry.com/es/productos/philipp-plein-parfums-philipp-plein-no-limits-super-fresh
 
 ## Philosophy
