@@ -99,6 +99,8 @@ step node scripts/audit-product-feeds.cjs
 
 # Approved articles and hub links after existing article writers, before sitemap checks/sharding.
 step node scripts/integrate-approved-guide-batches.cjs
+# Five route pilot owns its answer after all historical editorial additions.
+step node scripts/finalize-answer-first-pilot.cjs
 
 # Canonical/indexable route inventory only; exhaustive local/live HTTP is separate.
 step node scripts/audit-sitemap-purity.cjs --inventory-only

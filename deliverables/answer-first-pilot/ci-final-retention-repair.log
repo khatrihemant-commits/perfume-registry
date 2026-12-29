@@ -1,0 +1,341 @@
+{
+  "passed": true,
+  "sourceShards": 256,
+  "publishedShards": 256,
+  "inputSHA256": "38dd0a38b09069d0a30c24c975bf468d00fb1732972056e955081d587c1bae0c",
+  "errors": []
+}
+TAP version 13
+# Subtest: ten new manuscripts and all954 prior articles, historical shards and current advances are verified
+ok 1 - ten new manuscripts and all954 prior articles, historical shards and current advances are verified
+  ---
+  duration_ms: 20984.837185
+  type: 'test'
+  ...
+# Subtest: exact ten routes, both hub entries and every internal link are direct local200 with correct head/schema
+ok 2 - exact ten routes, both hub entries and every internal link are direct local200 with correct head/schema
+  ---
+  duration_ms: 3048.317368
+  type: 'test'
+  ...
+# Subtest: historical sitemap stages, new routes and deployed shards remain preserved
+ok 3 - historical sitemap stages, new routes and deployed shards remain preserved
+  ---
+  duration_ms: 2848.65252
+  type: 'test'
+  ...
+# Subtest: repeat collision rejects without any writes; old routing remains before/after code-identical outside exact new-only block
+ok 4 - repeat collision rejects without any writes; old routing remains before/after code-identical outside exact new-only block
+  ---
+  duration_ms: 2.205392
+  type: 'test'
+  ...
+# Subtest: adapter boundary permits only the exact new-only block and rejects unrelated or duplicated edits
+ok 5 - adapter boundary permits only the exact new-only block and rejects unrelated or duplicated edits
+  ---
+  duration_ms: 2.685203
+  type: 'test'
+  ...
+# Subtest: new Spanish routes fail closed for missing or mismatched assets and never fetch legacy buckets
+ok 6 - new Spanish routes fail closed for missing or mismatched assets and never fetch legacy buckets
+  ---
+  duration_ms: 5.386211
+  type: 'test'
+  ...
+# Subtest: all ten visible pages have zero ASCII hyphens and retain all mapped destinations and SKUs
+ok 7 - all ten visible pages have zero ASCII hyphens and retain all mapped destinations and SKUs
+  ---
+  duration_ms: 67.59166
+  type: 'test'
+  ...
+# Subtest: Wave 7 exact catalog facts and qualified retained availability
+ok 8 - Wave 7 exact catalog facts and qualified retained availability
+  ---
+  duration_ms: 4.162248
+  type: 'test'
+  ...
+# Subtest: ten new manuscripts and all974 prior articles, historical shards and current advances are verified
+ok 9 - ten new manuscripts and all974 prior articles, historical shards and current advances are verified
+  ---
+  duration_ms: 20329.436791
+  type: 'test'
+  ...
+# Subtest: exact ten routes, both hub entries and every internal link are direct local200 with correct head/schema
+ok 10 - exact ten routes, both hub entries and every internal link are direct local200 with correct head/schema
+  ---
+  duration_ms: 2840.157196
+  type: 'test'
+  ...
+# Subtest: historical sitemap stages, new routes and deployed shards remain preserved
+ok 11 - historical sitemap stages, new routes and deployed shards remain preserved
+  ---
+  duration_ms: 2761.684649
+  type: 'test'
+  ...
+# Subtest: repeat collision rejects without any writes; old routing remains before/after code-identical outside exact new-only block
+ok 12 - repeat collision rejects without any writes; old routing remains before/after code-identical outside exact new-only block
+  ---
+  duration_ms: 2.131952
+  type: 'test'
+  ...
+# Subtest: adapter boundary permits only the exact new-only block and rejects unrelated or duplicated edits
+ok 13 - adapter boundary permits only the exact new-only block and rejects unrelated or duplicated edits
+  ---
+  duration_ms: 2.199411
+  type: 'test'
+  ...
+# Subtest: new Spanish routes fail closed for missing or mismatched assets and never fetch legacy buckets
+ok 14 - new Spanish routes fail closed for missing or mismatched assets and never fetch legacy buckets
+  ---
+  duration_ms: 5.266729
+  type: 'test'
+  ...
+# Subtest: all ten visible pages have zero ASCII hyphens and retain all mapped destinations and SKUs
+ok 15 - all ten visible pages have zero ASCII hyphens and retain all mapped destinations and SKUs
+  ---
+  duration_ms: 74.393298
+  type: 'test'
+  ...
+# Subtest: Wave 9 exact catalog facts and qualified retained availability
+ok 16 - Wave 9 exact catalog facts and qualified retained availability
+  ---
+  duration_ms: 14.697294
+  type: 'test'
+  ...
+# Subtest: retained guide availability rejects unreviewed identities, orderable stock and missing bilingual qualification
+ok 17 - retained guide availability rejects unreviewed identities, orderable stock and missing bilingual qualification
+  ---
+  duration_ms: 29.67252
+  type: 'test'
+  ...
+# Subtest: historical sitemap preservation rejects deletions, alternate mutations, duplicates and redirect loss
+ok 18 - historical sitemap preservation rejects deletions, alternate mutations, duplicates and redirect loss
+  ---
+  duration_ms: 71.75566
+  type: 'test'
+  ...
+# Subtest: historical guide retention permits only exact business identity normalization
+ok 19 - historical guide retention permits only exact business identity normalization
+  ---
+  duration_ms: 3.889418
+  type: 'test'
+  ...
+# Subtest: historical guide price advances require the exact catalog amount and preserve editorial bytes
+ok 20 - historical guide price advances require the exact catalog amount and preserve editorial bytes
+  ---
+  duration_ms: 16.624824
+  type: 'test'
+  ...
+# Subtest: retired guide retention requires authenticated prior content and the exact canonical redirect
+ok 21 - retired guide retention requires authenticated prior content and the exact canonical redirect
+  ---
+  duration_ms: 8.471881
+  type: 'test'
+  ...
+# Subtest: retained budget examples must be the exact current eligible catalog selection
+ok 22 - retained budget examples must be the exact current eligible catalog selection
+  ---
+  duration_ms: 118.228216
+  type: 'test'
+  ...
+# Subtest: retained Cycle71 catalog comparisons reject table, schema, editorial and stock changes
+ok 23 - retained Cycle71 catalog comparisons reject table, schema, editorial and stock changes
+  ---
+  duration_ms: 869.355946
+  type: 'test'
+  ...
+# Subtest: sourced Lattafa note is an exact additive bilingual update without stale price claims
+ok 24 - sourced Lattafa note is an exact additive bilingual update without stale price claims
+  ---
+  duration_ms: 226.635921
+  type: 'test'
+  ...
+# Subtest: retained Cycle70 tables and structured lists track eligible live catalog without hiding editorial edits
+ok 25 - retained Cycle70 tables and structured lists track eligible live catalog without hiding editorial edits
+  ---
+  duration_ms: 1329.366314
+  type: 'test'
+  ...
+# Subtest: buyer Q&A retention reconstructs historic bytes and allows only current eligible generated links
+ok 26 - buyer Q&A retention reconstructs historic bytes and allows only current eligible generated links
+  ---
+  duration_ms: 1852.084795
+  type: 'test'
+  ...
+# Subtest: Bleu/Sauvage correction is an exact authenticated advance without stale prices or the wrong Dior line
+ok 27 - Bleu/Sauvage correction is an exact authenticated advance without stale prices or the wrong Dior line
+  ---
+  duration_ms: 3.127082
+  type: 'test'
+  ...
+# Subtest: buying guide retention permits only exact live tables, ItemLists and Cycle58 catalog evidence
+ok 28 - buying guide retention permits only exact live tables, ItemLists and Cycle58 catalog evidence
+  ---
+  duration_ms: 5582.584022
+  type: 'test'
+  ...
+# Subtest: Cycle74–78 retained catalog tables authenticate selection, price tier, schema and surrounding prose
+ok 29 - Cycle74–78 retained catalog tables authenticate selection, price tier, schema and surrounding prose
+  ---
+  duration_ms: 4627.509745
+  type: 'test'
+  ...
+# Subtest: Cycle68 retention verifies catalog-derived table and ItemList without masking editorial changes
+ok 30 - Cycle68 retention verifies catalog-derived table and ItemList without masking editorial changes
+  ---
+  duration_ms: 5474.162464
+  type: 'test'
+  ...
+# Subtest: reviewed editorial fixes and supplier packaging remain authenticated and mutation resistant
+ok 31 - reviewed editorial fixes and supplier packaging remain authenticated and mutation resistant
+  ---
+  duration_ms: 16.478918
+  type: 'test'
+  ...
+# Subtest: production asset packaging includes discovery files, excludes admin and fails missing required files
+ok 32 - production asset packaging includes discovery files, excludes admin and fails missing required files
+  ---
+  duration_ms: 2619.077832
+  type: 'test'
+  ...
+# Subtest: all supplied Spanish top20 page rows and redirect destinations are protected; unknown pages are held
+ok 33 - all supplied Spanish top20 page rows and redirect destinations are protected; unknown pages are held
+  ---
+  duration_ms: 28.498775
+  type: 'test'
+  ...
+# Subtest: title/H1/core prose/headings/canonical/hreflang changes fail closed; current merchant prices are not frozen
+ok 34 - title/H1/core prose/headings/canonical/hreflang changes fail closed; current merchant prices are not frozen
+  ---
+  duration_ms: 146.839603
+  type: 'test'
+  ...
+# Subtest: all 205 ranked URLs preserve their signatures or an exact authenticated catalog advance in the local production Worker
+ok 35 - all 205 ranked URLs preserve their signatures or an exact authenticated catalog advance in the local production Worker
+  ---
+  duration_ms: 28116.304917
+  type: 'test'
+  ...
+# Subtest: the sole modified Spanish guide is observed outside top20; its new buyer links are valid
+ok 36 - the sole modified Spanish guide is observed outside top20; its new buyer links are valid
+  ---
+  duration_ms: 542.225782
+  type: 'test'
+  ...
+# Subtest: protected Spanish brand heads retain their captured titles and headings without changing other brand routes
+ok 37 - protected Spanish brand heads retain their captured titles and headings without changing other brand routes
+  ---
+  duration_ms: 956.68039
+  type: 'test'
+  ...
+# Subtest: protected brand correction is the only Worker change removed at the historical boundary
+ok 38 - protected brand correction is the only Worker change removed at the historical boundary
+  ---
+  duration_ms: 82.58584
+  type: 'test'
+  ...
+# Subtest: protected Versace comparison treats only verified current numeric prices as merchant facts
+ok 39 - protected Versace comparison treats only verified current numeric prices as merchant facts
+  ---
+  duration_ms: 824.652273
+  type: 'test'
+  ...
+# Subtest: two catalog advances authenticate historical and current signatures and fail closed on inventory or content changes
+ok 40 - two catalog advances authenticate historical and current signatures and fail closed on inventory or content changes
+  ---
+  duration_ms: 479.997227
+  type: 'test'
+  ...
+# Subtest: protected Spanish discovery links use authentic baseline and current identity and classification
+ok 41 - protected Spanish discovery links use authentic baseline and current identity and classification
+  ---
+  duration_ms: 97.539093
+  type: 'test'
+  ...
+# Subtest: later supplier loss preserves protected browsing destinations without freezing stock or accepting identity changes
+ok 42 - later supplier loss preserves protected browsing destinations without freezing stock or accepting identity changes
+  ---
+  duration_ms: 260.133351
+  type: 'test'
+  ...
+# Subtest: protected Aventus Worker output preserves ranked comparison with independently verified current prices
+ok 43 - protected Aventus Worker output preserves ranked comparison with independently verified current prices
+  ---
+  duration_ms: 1486.932203
+  type: 'test'
+  ...
+# Subtest: protected Creed authenticity Worker output preserves ranked comparison with independently verified current prices
+ok 44 - protected Creed authenticity Worker output preserves ranked comparison with independently verified current prices
+  ---
+  duration_ms: 792.613891
+  type: 'test'
+  ...
+# Subtest: three protected Worker comparisons validate unavailable labels and current prices
+ok 45 - three protected Worker comparisons validate unavailable labels and current prices
+  ---
+  duration_ms: 2156.260833
+  type: 'test'
+  ...
+# Subtest: historical out-of-stock links remain protected and visibly nonorderable in live Spanish Worker HTML
+ok 46 - historical out-of-stock links remain protected and visibly nonorderable in live Spanish Worker HTML
+  ---
+  duration_ms: 7851.743899
+  type: 'test'
+  ...
+# Subtest: protected comparison peers are authenticated, same-concentration and either eligible or explicitly supplier-missing
+ok 47 - protected comparison peers are authenticated, same-concentration and either eligible or explicitly supplier-missing
+  ---
+  duration_ms: 9.14074
+  type: 'test'
+  ...
+# Subtest: retention falls back for invalid status, renamed identity or missing peers
+ok 48 - retention falls back for invalid status, renamed identity or missing peers
+  ---
+  duration_ms: 261.101423
+  type: 'test'
+  ...
+# Subtest: availability markers are narrowly scoped, truthful, visible and never conceal ranking prose
+ok 49 - availability markers are narrowly scoped, truthful, visible and never conceal ranking prose
+  ---
+  duration_ms: 124.379782
+  type: 'test'
+  ...
+# Subtest: protected Aventus guide keeps only exact historical order while every SKU remains eligible and identical
+ok 50 - protected Aventus guide keeps only exact historical order while every SKU remains eligible and identical
+  ---
+  duration_ms: 522.845713
+  type: 'test'
+  ...
+# Subtest: protected budget examples retain historical identities only while each is orderable and under $50
+ok 51 - protected budget examples retain historical identities only while each is orderable and under $50
+  ---
+  duration_ms: 27.468468
+  type: 'test'
+  ...
+# Subtest: protected Creed authenticity comparison retains exact catalog identities only while eligible
+ok 52 - protected Creed authenticity comparison retains exact catalog identities only while eligible
+  ---
+  duration_ms: 278.734828
+  type: 'test'
+  ...
+# Subtest: three historical comparisons retain exact identities and explicitly mark unavailable examples
+ok 53 - three historical comparisons retain exact identities and explicitly mark unavailable examples
+  ---
+  duration_ms: 157.34732
+  type: 'test'
+  ...
+# Subtest: later supplier refreshes preserve historical protected peers without freezing prices or accepting renamed identities
+ok 54 - later supplier refreshes preserve historical protected peers without freezing prices or accepting renamed identities
+  ---
+  duration_ms: 13.75719
+  type: 'test'
+  ...
+1..54
+# tests 54
+# suites 0
+# pass 54
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 125513.738627

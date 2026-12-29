@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: exact five route allowlist and no accidental counterpart activation
+ok 1 - exact five route allowlist and no accidental counterpart activation
+  ---
+  duration_ms: 1.569832
+  type: 'test'
+  ...
+# Subtest: direct answer precedes concrete sections; templates cannot restore catalog tables; approved notices removed and identities survive
+ok 2 - direct answer precedes concrete sections; templates cannot restore catalog tables; approved notices removed and identities survive
+  ---
+  duration_ms: 255.532586
+  type: 'test'
+  ...
+# Subtest: copy has explicit research limits and official source ownership without new ASCII hyphens
+ok 3 - copy has explicit research limits and official source ownership without new ASCII hyphens
+  ---
+  duration_ms: 0.543836
+  type: 'test'
+  ...
+# Subtest: the exact pilot hook restores to an unchanged historical build endpoint; unrelated edits fail closed
+ok 4 - the exact pilot hook restores to an unchanged historical build endpoint; unrelated edits fail closed
+  ---
+  duration_ms: 2.535131
+  type: 'test'
+  ...
+# Subtest: generated sitemap fast grammar is byte equivalent to retained DOM serializer on both complete source inventories in bounded samples
+ok 5 - generated sitemap fast grammar is byte equivalent to retained DOM serializer on both complete source inventories in bounded samples
+  ---
+  duration_ms: 500.998907
+  type: 'test'
+  ...
+# Subtest: namespace aliases, escaped text, comments and arbitrary extension XML retain strict DOM semantics
+ok 6 - namespace aliases, escaped text, comments and arbitrary extension XML retain strict DOM semantics
+  ---
+  duration_ms: 65.884866
+  type: 'test'
+  ...
+# Subtest: bounded task runner joins writers, records failures, and rejects unsafe concurrency
+ok 7 - bounded task runner joins writers, records failures, and rejects unsafe concurrency
+  ---
+  duration_ms: 167.620251
+  type: 'test'
+  ...
+# Subtest: deployment retains structural audits but not the multi minute ranking regression; focused tier retains all guards
+ok 8 - deployment retains structural audits but not the multi minute ranking regression; focused tier retains all guards
+  ---
+  duration_ms: 1.558693
+  type: 'test'
+  ...
+# Subtest: build boundary reconstructs exact merged main and rejects unrelated edits
+ok 9 - build boundary reconstructs exact merged main and rejects unrelated edits
+  ---
+  duration_ms: 2.087466
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1703.84386

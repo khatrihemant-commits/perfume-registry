@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: historical build comparison reverses only the exact approved hook relocation, rejecting unrelated edits
+ok 1 - historical build comparison reverses only the exact approved hook relocation, rejecting unrelated edits
+  ---
+  duration_ms: 3.738139
+  type: 'test'
+  ...
+# Subtest: build boundary reconstructs exact merged main and rejects unrelated edits
+ok 2 - build boundary reconstructs exact merged main and rejects unrelated edits
+  ---
+  duration_ms: 2.561593
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 678.172219

@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:
 const root=path.resolve(__dirname,'..'),testDir=path.join(__dirname,'test');
 const profiles={
  ci:[
-  'spanish-ranking-protection','spanish-ranking-retained-peers','spanish-ranking-retained-discovery','spanish-shard-retention','spanish-shard-published-retention','spanish-shard-input-mutation','catalog-integration-retention','historical-source-retention','buyer-qa','delivered-budget','buyer-intent','comparison-release','roadmap-five','roadmap-ten','roadmap-fifteen','roadmap-twenty','roadmap-twentyfive','roadmap-thirty','roadmap-thirtyfive','roadmap-forty','roadmap-fortyfive','roadmap-fifty','roadmap-fiftyfive','roadmap-sixty','roadmap-sixtyfive','wave9-authority','wave8-hub-links','wave7-hub-links','wave6-hub-links','build-engine','pdp-buyer-guides','wave-buyer-guide-links','build-performance','retired-language-product','hub-growth','pdp-order-clarity',
+  'spanish-ranking-protection','spanish-ranking-retained-peers','spanish-ranking-retained-peer-output','spanish-ranking-retained-guide-output','spanish-ranking-retained-discovery','spanish-shard-retention','spanish-shard-published-retention','spanish-shard-input-mutation','catalog-integration-retention','historical-source-retention','buyer-qa','delivered-budget','buyer-intent','comparison-release','roadmap-five','roadmap-ten','roadmap-fifteen','roadmap-twenty','roadmap-twentyfive','roadmap-thirty','roadmap-thirtyfive','roadmap-forty','roadmap-fortyfive','roadmap-fifty','roadmap-fiftyfive','roadmap-sixty','roadmap-sixtyfive','wave9-authority','wave8-hub-links','wave7-hub-links','wave6-hub-links','build-engine','pdp-buyer-guides','wave-buyer-guide-links','build-performance','retired-language-product','hub-growth','pdp-order-clarity',
   'approved-guide-integration','cycle138-additive','daily-guides','merged-spanish-adapter-boundary','related-guides',
   'cycles-132-136','cycles-127-131','cycles-122-126','cycles-117-121','cycles-112-116','cycles-107-111','cycles-102-106','cycles-97-101','cycle96-allowlist','consolidated-93-95','cycle92-parity','cycle91-expansion','cycle90-readiness','cycle89-strike-zone','cycle88-parity','cycle87-parity','cycle86-parity','cycle85-citation','cycle84-hub-depth','cycle83-answers','cycle82-gap-expansion','cycle81-quickwins','cycle80',
   'cycle79',
@@ -20,7 +20,7 @@ const profiles={
   'indexnow-delta','submission-workflow','post-merge-audit'
  ],
  catalog:[
-  'spanish-ranking-protection','spanish-ranking-retained-peers','spanish-ranking-retained-discovery','spanish-shard-retention','spanish-shard-published-retention','spanish-shard-input-mutation','catalog-integration-retention','historical-source-retention','buyer-qa','delivered-budget','buyer-intent','comparison-release','roadmap-five','roadmap-ten','roadmap-fifteen','roadmap-twenty','roadmap-twentyfive','roadmap-thirty','roadmap-thirtyfive','roadmap-forty','roadmap-fortyfive','roadmap-fifty','roadmap-fiftyfive','roadmap-sixty','roadmap-sixtyfive','wave9-authority','wave8-hub-links','wave7-hub-links','wave6-hub-links','build-engine','pdp-buyer-guides','wave-buyer-guide-links','build-performance','retired-language-product','hub-growth','pdp-order-clarity',
+  'spanish-ranking-protection','spanish-ranking-retained-peers','spanish-ranking-retained-peer-output','spanish-ranking-retained-guide-output','spanish-ranking-retained-discovery','spanish-shard-retention','spanish-shard-published-retention','spanish-shard-input-mutation','catalog-integration-retention','historical-source-retention','buyer-qa','delivered-budget','buyer-intent','comparison-release','roadmap-five','roadmap-ten','roadmap-fifteen','roadmap-twenty','roadmap-twentyfive','roadmap-thirty','roadmap-thirtyfive','roadmap-forty','roadmap-fortyfive','roadmap-fifty','roadmap-fiftyfive','roadmap-sixty','roadmap-sixtyfive','wave9-authority','wave8-hub-links','wave7-hub-links','wave6-hub-links','build-engine','pdp-buyer-guides','wave-buyer-guide-links','build-performance','retired-language-product','hub-growth','pdp-order-clarity',
   'approved-guide-integration','cycle138-additive','daily-guides','merged-spanish-adapter-boundary','related-guides',
   'generated-catalog-separation',
   'availability-presentation','catalog-consistency','catalog-refresh-safety','catalog-refresh-fast',
@@ -35,6 +35,8 @@ const profiles={
  // run only protocol/workflow contracts so they do not need a storefront build.
  indexing:['automation-fixes','indexing','indexnow-delta','submission-workflow','ci-budget']
 };
+// The bounded pilot build hook must retain the historical build guards.
+for(const tier of ['ci','catalog'])profiles[tier].push('answer-first-pilot-build-boundary','answer-first-pilot-retention');
 function filesFor(profile){
  const names=profile==='full'?fs.readdirSync(testDir).filter(f=>f.endsWith('.test.js')):profiles[profile]?.map(n=>n+'.test.js');
  if(!names?.length)throw Error('Unknown/empty test profile: '+profile);
@@ -48,6 +50,13 @@ function main(args){
  if(option==='--list'){console.log(files.map(f=>path.relative(root,f)).join('\n'));return 0;}
  if(option)throw Error('Usage: run-tests.cjs [ci|catalog|catalog-fast|indexing|full] [--list]');
  if(profile!=='indexing'&&!fs.existsSync(path.join(root,'public/index.html')))throw Error('Fresh fixtures required: run bash build.sh first');
+ if(['ci','catalog','full'].includes(profile)){
+  const cache=path.join(root,'.generated/spanish-retention-cache.json');
+  const audit=spawnSync(process.execPath,['--max-old-space-size=1536',path.join(__dirname,'audit-spanish-retention-records.cjs'),cache],{cwd:root,stdio:'inherit'});
+  if(audit.error)throw audit.error;if(audit.status!==0)return audit.status??1;
+  process.env.SPANISH_RETENTION_CACHE_FILE=cache;
+  process.env.SPANISH_RETENTION_CACHE_SHA256=require('node:crypto').createHash('sha256').update(fs.readFileSync(cache)).digest('hex');
+ }
  const options=['--test','--test-concurrency=1','--test-timeout=60000'];
  if(process.env.TEST_REPORT_DIR){fs.mkdirSync(process.env.TEST_REPORT_DIR,{recursive:true});options.push('--test-reporter=tap','--test-reporter-destination=stdout','--test-reporter=junit','--test-reporter-destination='+path.join(process.env.TEST_REPORT_DIR,'tests.xml'));}
  if(process.env.GITHUB_ACTIONS==='true'){

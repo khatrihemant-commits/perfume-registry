@@ -1,0 +1,58 @@
+{
+  "scope": "Real local intercepted Chromium only, no live indexing or commerce evidence",
+  "browser": "158.0.8127.0",
+  "checks": [
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-armaf",
+      "javaScriptEnabled": false,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-calvin-klein",
+      "javaScriptEnabled": false,
+      "passed": true
+    },
+    {
+      "route": "/guides/hugo-boss-vs-calvin-klein",
+      "javaScriptEnabled": false,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/hugo-boss-frente-a-calvin-klein",
+      "javaScriptEnabled": false,
+      "passed": true
+    },
+    {
+      "route": "/guides/carolina-herrera-vs-yves-saint-laurent",
+      "javaScriptEnabled": false,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-armaf",
+      "javaScriptEnabled": true,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/como-comprobar-fragancias-de-calvin-klein",
+      "javaScriptEnabled": true,
+      "passed": true
+    },
+    {
+      "route": "/guides/hugo-boss-vs-calvin-klein",
+      "javaScriptEnabled": true,
+      "passed": true
+    },
+    {
+      "route": "/es/guias/hugo-boss-frente-a-calvin-klein",
+      "javaScriptEnabled": true,
+      "passed": true
+    },
+    {
+      "route": "/guides/carolina-herrera-vs-yves-saint-laurent",
+      "javaScriptEnabled": true,
+      "passed": true
+    }
+  ],
+  "blockedExternalOrCommerceRequests": 0,
+  "passed": true
+}

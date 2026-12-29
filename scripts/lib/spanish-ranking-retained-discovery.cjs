@@ -8,7 +8,7 @@ if(crypto.createHash('sha256').update(raw).digest('hex')!=='1691df8b0ad367d78510
 const rows=JSON.parse(raw).rows,{concentration,priceTier}=require('./catalog-segments.cjs');
 const availableRoutes=new Set(require('./catalog-hubs.cjs').hubs(require('../../products.json')).map(h=>h.es));
 function nav(p,presentation){
- const ordinary=presentation.nav(p,true),row=rows[String(p.id)];
+ const ordinary=presentation.nav(p,true),row=rows[String(p.id)]||require('./protected-product-discovery.cjs').row(p);
  if(!row||['slug','name','type','size'].some(k=>p[k]!==row[k])||concentration(p)!==row.concentration||priceTier(p)!==row.priceTier||row.links.some(([,href])=>!availableRoutes.has(href)))return ordinary;
  const {JSDOM}=require('jsdom'),dom=new JSDOM(ordinary);try{
   const list=dom.window.document.querySelector('nav[data-product-discovery] > ul');if(!list)return ordinary;
