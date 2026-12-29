@@ -95,7 +95,7 @@ function generate(){
   fs.mkdirSync(path.join(pub,'assets'),{recursive:true});
   fs.writeFileSync(path.join(pub,'assets/daily-guide-pairs.json'),JSON.stringify(pairs));
   // Worker EN serving requires manifest membership; extend the build-time manifest.
-  const manifestFile=path.join(pub,'assets/guide-manifest.json'),manifest=JSON.parse(fs.readFileSync(manifestFile,'utf8'));
+  const manifestFile=path.join(pub,'assets/guide-manifest.json');const manifest=fs.existsSync(manifestFile)?JSON.parse(fs.readFileSync(manifestFile,'utf8')):{slugs:Object.keys(library),auditedSlugs:Object.keys(library)};
   manifest.slugs=[...new Set([...manifest.slugs,...guides.map(g=>g.slug)])].sort();
   manifest.auditedSlugs=[...new Set([...manifest.auditedSlugs,...guides.map(g=>g.slug)])];
   fs.writeFileSync(manifestFile,JSON.stringify(manifest));
@@ -109,7 +109,7 @@ function generate(){
       const faqSchema={'@type':'FAQPage',mainEntity:(es?g.faqsEs:g.faqsEn).map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))};
       const articleSchema={'@type':'Article',headline:title,description:meta.description,inLanguage:lang};
       const record={title:meta.title,description:meta.description,html:article,index:true,schema:{'@context':'https://schema.org','@graph':[articleSchema,faqSchema]},englishPath:'/guides/'+g.slug,spanishPath:'/guias/'+g.esSlug};
-      const file=path.join(pub,'assets/spanish-seo',shard(key)+'.json'),bucket=JSON.parse(fs.readFileSync(file,'utf8'));
+      const file=path.join(pub,'assets/spanish-seo',shard(key)+'.json');fs.mkdirSync(path.dirname(file),{recursive:true});const bucket=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{};
       bucket[key]=record;fs.writeFileSync(file,JSON.stringify(bucket)+'\n');
     }
   }
