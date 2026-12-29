@@ -1,0 +1,270 @@
+{
+  "language": "es",
+  "scope": "Single language baseline HTML only. Primary render families partition guides; additive overlay counts overlap. Brand topic subfamilies overlap primary families.",
+  "method": "Pairwise Jaccard of word 5 grams in article text after removing table, nav, aside, script and style. Second metric substitutes catalog brand names only. Median over every within-family pair. Not a plagiarism, quality, indexing or causal traffic score.",
+  "guideTopics": 492,
+  "families": [
+    {
+      "family": "approved:cycle138",
+      "guides": 50,
+      "pairsCompared": 1225,
+      "medianRawJaccard": 0,
+      "medianBrandNormalizedJaccard": 0
+    },
+    {
+      "family": "approved:refined",
+      "guides": 33,
+      "pairsCompared": 528,
+      "medianRawJaccard": 0.01053741949811237,
+      "medianBrandNormalizedJaccard": 0.010893246187363835
+    },
+    {
+      "family": "buyer question renderer",
+      "guides": 50,
+      "pairsCompared": 1225,
+      "medianRawJaccard": 0.05759162303664921,
+      "medianBrandNormalizedJaccard": 0.05759162303664921
+    },
+    {
+      "family": "catalogBuyingGuide",
+      "guides": 3,
+      "pairsCompared": 3,
+      "medianRawJaccard": 0.15660919540229884,
+      "medianBrandNormalizedJaccard": 0.15683453237410072
+    },
+    {
+      "family": "cycle68Guide",
+      "guides": 5,
+      "pairsCompared": 10,
+      "medianRawJaccard": 0.5495346302196881,
+      "medianBrandNormalizedJaccard": 0.5495346302196881
+    },
+    {
+      "family": "cycle70Guide",
+      "guides": 2,
+      "pairsCompared": 1,
+      "medianRawJaccard": 0.6302681992337165,
+      "medianBrandNormalizedJaccard": 0.6326923076923077
+    },
+    {
+      "family": "cycle71Guide",
+      "guides": 5,
+      "pairsCompared": 10,
+      "medianRawJaccard": 0.5969696969696969,
+      "medianBrandNormalizedJaccard": 0.5969696969696969
+    },
+    {
+      "family": "cycle74Guide",
+      "guides": 9,
+      "pairsCompared": 36,
+      "medianRawJaccard": 0.9889705882352942,
+      "medianBrandNormalizedJaccard": 0.992619926199262
+    },
+    {
+      "family": "cycle75Guide",
+      "guides": 5,
+      "pairsCompared": 10,
+      "medianRawJaccard": 0.8788339897362454,
+      "medianBrandNormalizedJaccard": 0.9523831996224634
+    },
+    {
+      "family": "cycle76Guide",
+      "guides": 2,
+      "pairsCompared": 1,
+      "medianRawJaccard": 0.629156010230179,
+      "medianBrandNormalizedJaccard": 0.634020618556701
+    },
+    {
+      "family": "cycle78Guide",
+      "guides": 2,
+      "pairsCompared": 1,
+      "medianRawJaccard": 0.649890590809628,
+      "medianBrandNormalizedJaccard": 0.6923076923076923
+    },
+    {
+      "family": "legacy renderer",
+      "guides": 253,
+      "pairsCompared": 31878,
+      "medianRawJaccard": 0.05210554208026742,
+      "medianBrandNormalizedJaccard": 0.052404839368111134
+    },
+    {
+      "family": "release and roadmap article HTML",
+      "guides": 73,
+      "pairsCompared": 2628,
+      "medianRawJaccard": 0.0513369571185417,
+      "medianBrandNormalizedJaccard": 0.05139209860239903
+    }
+  ],
+  "legacyBrandTopicSubfamilies": {
+    "office": 24,
+    "brand comparison": 24,
+    "budget": 24,
+    "authenticity": 24,
+    "gift": 24
+  },
+  "brandTopicSimilarity": [
+    {
+      "kind": "office",
+      "guides": 24,
+      "pairsCompared": 276,
+      "medianRawJaccard": 0.8293269230769231,
+      "medianBrandNormalizedJaccard": 1
+    },
+    {
+      "kind": "brand comparison",
+      "guides": 24,
+      "pairsCompared": 276,
+      "medianRawJaccard": 0.7493857493857494,
+      "medianBrandNormalizedJaccard": 0.8473684210526315
+    },
+    {
+      "kind": "budget",
+      "guides": 24,
+      "pairsCompared": 276,
+      "medianRawJaccard": 0.8516624040920716,
+      "medianBrandNormalizedJaccard": 1
+    },
+    {
+      "kind": "authenticity",
+      "guides": 24,
+      "pairsCompared": 276,
+      "medianRawJaccard": 0.5140350877192983,
+      "medianBrandNormalizedJaccard": 0.5734125147525051
+    },
+    {
+      "kind": "gift",
+      "guides": 24,
+      "pairsCompared": 276,
+      "medianRawJaccard": 0.7273717457442115,
+      "medianBrandNormalizedJaccard": 0.8601398601398601
+    }
+  ],
+  "additiveOverlayGuideCounts": {
+    "data-cycle71-breadcrumb": 286,
+    "data-cycle10b": 14,
+    "data-cycle87-contextual": 22,
+    "data-cycle88-contextual": 24,
+    "data-cycle91-breadcrumb": 20,
+    "data-cycle91-contextual": 20,
+    "data-cycle91-breadcrumb-schema": 20,
+    "data-cycle85-breadcrumb": 8,
+    "data-cycle83-answer": 8,
+    "data-cycle83-direct": 8,
+    "data-cycle83-specs": 8,
+    "data-cycle83-qa": 8,
+    "data-cycle82-gap": 6,
+    "data-cycle84-depth": 5,
+    "data-cycle85-schema": 8,
+    "data-cycle100": 5,
+    "data-cycle100-answer": 5,
+    "data-cycle86-contextual": 9,
+    "data-cycle78-strike-links": 3,
+    "data-buyer-qa": 50,
+    "data-cycle92-breadcrumb": 20,
+    "data-cycle92-contextual": 20,
+    "data-cycle92-breadcrumb-schema": 20,
+    "data-cycle71-answer": 39,
+    "data-cycle71-comparison": 39,
+    "data-cycle81-guide": 1,
+    "data-cycle70-guide": 2,
+    "data-cycle103": 4,
+    "data-cycle103-answer": 4,
+    "data-cycle58-evidence": 2,
+    "data-cycle89-guide": 6,
+    "data-cycle71-guide": 14,
+    "data-cycle78-guide": 2,
+    "data-cycle80-buying-path": 7,
+    "data-cycle76-guide": 2,
+    "data-cycle75-guide": 5,
+    "data-cycle97": 2,
+    "data-cycle68-guide": 5,
+    "data-cycle74-guide": 9
+  },
+  "pilotNearestNeighbors": [
+    {
+      "slug": "carolina-herrera-vs-yves-saint-laurent",
+      "family": "legacy renderer",
+      "nearest": [
+        {
+          "slug": "afnan-vs-yves-saint-laurent",
+          "rawJaccard": 0.8401015228426396,
+          "brandNormalizedJaccard": 1
+        },
+        {
+          "slug": "armaf-vs-creed",
+          "rawJaccard": 0.7420924574209246,
+          "brandNormalizedJaccard": 1
+        },
+        {
+          "slug": "burberry-vs-giorgio-armani",
+          "rawJaccard": 0.7331730769230769,
+          "brandNormalizedJaccard": 1
+        }
+      ]
+    },
+    {
+      "slug": "hugo-boss-vs-calvin-klein",
+      "family": "legacy renderer",
+      "nearest": [
+        {
+          "slug": "afnan-vs-yves-saint-laurent",
+          "rawJaccard": 0.6528384279475983,
+          "brandNormalizedJaccard": 0.8589420654911839
+        },
+        {
+          "slug": "armaf-vs-creed",
+          "rawJaccard": 0.6659242761692651,
+          "brandNormalizedJaccard": 0.8589420654911839
+        },
+        {
+          "slug": "burberry-vs-giorgio-armani",
+          "rawJaccard": 0.6585903083700441,
+          "brandNormalizedJaccard": 0.8589420654911839
+        }
+      ]
+    },
+    {
+      "slug": "is-armaf-authentic-how-to-verify",
+      "family": "legacy renderer",
+      "nearest": [
+        {
+          "slug": "is-yves-saint-laurent-authentic-how-to-verify",
+          "rawJaccard": 0.5879310344827586,
+          "brandNormalizedJaccard": 0.6642201834862386
+        },
+        {
+          "slug": "is-lattafa-authentic-how-to-verify",
+          "rawJaccard": 0.5882352941176471,
+          "brandNormalizedJaccard": 0.6481149012567325
+        },
+        {
+          "slug": "is-chanel-authentic-how-to-verify",
+          "rawJaccard": 0.5327272727272727,
+          "brandNormalizedJaccard": 0.5935727788279773
+        }
+      ]
+    },
+    {
+      "slug": "is-calvin-klein-authentic-how-to-verify",
+      "family": "legacy renderer",
+      "nearest": [
+        {
+          "slug": "is-yves-saint-laurent-authentic-how-to-verify",
+          "rawJaccard": 0.5181268882175226,
+          "brandNormalizedJaccard": 0.5854838709677419
+        },
+        {
+          "slug": "is-armaf-authentic-how-to-verify",
+          "rawJaccard": 0.515695067264574,
+          "brandNormalizedJaccard": 0.5792778649921507
+        },
+        {
+          "slug": "is-lattafa-authentic-how-to-verify",
+          "rawJaccard": 0.5181818181818182,
+          "brandNormalizedJaccard": 0.5727848101265823
+        }
+      ]
+    }
+  ]
+}
