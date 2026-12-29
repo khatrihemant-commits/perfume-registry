@@ -10,7 +10,7 @@ test('exact five route allowlist and no accidental counterpart activation',()=>{
   assert.equal(entry(slug,lang),null);assert.equal(apply('exact unchanged bytes',slug,lang),'exact unchanged bytes');
  }
 });
-test('direct answer precedes concrete sections; templates cannot restore catalog tables; notices and identities survive',()=>{
+test('direct answer precedes concrete sections; templates cannot restore catalog tables; approved notices removed and identities survive',()=>{
  for(const [route,p]of Object.entries(data.pages)){
   const en='/guides/'+p.slug,es=routes[en],notice=p.language==='es'?'Revisión pendiente: original':'Editorial review status: original';
   const input='<!doctype html><html lang="'+p.language+'"><head><title>Existing title</title><link rel="canonical" href="https://www.perfumeregistry.com'+route+'"><link rel="alternate" hreflang="en" href="https://www.perfumeregistry.com'+en+'"><link rel="alternate" hreflang="es" href="https://www.perfumeregistry.com'+es+'"><script type="application/ld+json">'+JSON.stringify({'@graph':[{'@type':'Article',datePublished:'2024-01-01',dateModified:'2025-01-01'},{'@type':'FAQPage',mainEntity:[{text:'stale claim'}]},{'@type':'ItemList',itemListElement:[]}]})+'</script></head><body><main><article><h1>Original headline</h1><p>'+notice+'</p><table><tr><td>interrupting price</td></tr></table><p>old generic copy</p></article><section>late shared template</section></main></body></html>';
@@ -18,7 +18,7 @@ test('direct answer precedes concrete sections; templates cannot restore catalog
    assert.equal(a.children[0].tagName,'H1');assert.equal(a.children[1].getAttribute('data-pilot-direct-answer'),'');assert.equal(a.children[1].textContent,p.answer);
    assert.equal(d.title,'Existing title');assert.equal(d.querySelector('link[rel=canonical]').getAttribute('href'),'https://www.perfumeregistry.com'+route);
    assert.equal(d.querySelector('link[hreflang=es]').getAttribute('href'),'https://www.perfumeregistry.com'+es);
-   assert.ok(a.querySelector('[data-pilot-secondary]').textContent.includes(notice));assert.ok(a.querySelector('[data-pilot-review]'));
+   assert.ok(!a.textContent.includes(notice));assert.equal(a.querySelector('[data-pilot-review]'),null);assert.doesNotMatch(a.textContent,/Editorial review status:|Revisión pendiente:|awaiting owner approval|pendiente de aprobación/);
    assert.equal(d.querySelectorAll('table').length,0);assert.ok(!d.body.textContent.includes('late shared template'));
    const schema=JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent);assert.equal(schema['@graph'].length,1);assert.equal(schema['@graph'][0].datePublished,'2024-01-01');assert.equal(schema['@graph'][0].dateModified,'2025-01-01');
    assert.equal(apply(output,p.slug,p.language),output,'idempotent final ownership');

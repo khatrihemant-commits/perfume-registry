@@ -21,8 +21,7 @@ async function validate(baseline,candidate){
    const before=new JSDOM(await a.text()),after=new JSDOM(await b.text());try{const x=before.window.document,y=after.window.document;
     assert.deepEqual(metadata(y),metadata(x),route+' identity');assert.equal(y.documentElement.lang,p.language);
     assert.equal(y.querySelectorAll('h1').length,1);assert.equal(y.querySelector('article').children[1].textContent,p.answer);
-    assert.equal(y.querySelectorAll('main table').length,0);assert.ok(y.querySelector('[data-pilot-review]'));
-    for(const n of x.querySelectorAll('p'))if(/Editorial review status:|Revisión pendiente:/.test(n.textContent))assert.ok(y.body.textContent.includes(n.textContent),'Review notice lost');
+    assert.equal(y.querySelectorAll('main table').length,0);assert.equal(y.querySelector('[data-pilot-review]'),null);assert.doesNotMatch(y.querySelector('main').textContent,/Editorial review status:|Revisión pendiente:|awaiting owner approval|pendiente de aprobación/);
     for(const key of ['datePublished','dateModified'])assert.deepEqual(articles(y).map(n=>n[key]),articles(x).map(n=>n[key]),route+' '+key);
     snapshots.push({route,before:readable(x),after:readable(y),answer:p.answer,unverified:p.unverified});
    }finally{before.window.close();after.window.close();}

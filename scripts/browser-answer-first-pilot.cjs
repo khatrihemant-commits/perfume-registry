@@ -14,7 +14,7 @@ async function audit(root){const worker=require(path.join(root,'scripts/audit-ro
     assert.equal(await page.locator('html').getAttribute('lang'),p.language);
     assert.ok(await page.locator('h1').isVisible());assert.equal(await page.locator('h1').count(),1);
     assert.ok(await page.locator('[data-pilot-direct-answer]').isVisible());assert.equal((await page.locator('[data-pilot-direct-answer]').innerText()).replace(/\s+/g,' ').trim(),p.answer);
-    assert.equal(await page.locator('main table').count(),0);assert.ok(await page.locator('[data-pilot-review]').isVisible());
+    assert.equal(await page.locator('main table').count(),0);assert.equal(await page.locator('[data-pilot-review]').count(),0);assert.doesNotMatch(await page.locator('main').innerText(),/Editorial review status:|Revisión pendiente:|awaiting owner approval|pendiente de aprobación/);
     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),origin+route);
     const first=await page.locator('[data-pilot-direct-answer]').boundingBox(),secondary=await page.locator('[data-pilot-secondary]').boundingBox();assert.ok(first.y<secondary.y);
     await page.reload({waitUntil:'networkidle'});assert.ok(await page.locator('[data-pilot-direct-answer]').isVisible());

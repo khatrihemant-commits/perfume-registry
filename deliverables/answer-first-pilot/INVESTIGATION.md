@@ -53,3 +53,7 @@ Only the relevant product identity and descriptive claims are used. Manufacturer
 5. Individual bottle authenticity, lot formats, regional packaging changes, comparative wear, projection, current stock and delivered prices remain unverified. Each page’s precise unanswered items are also in the authored data and before/after report.
 
 Template counts, similarity method and scheduled publishing risks are reported separately. No global template or schedule change is included.
+
+## Subsequent owner approval
+
+The owner approved the finished before and after copy for all five pages, then explicitly authorized removal of their pending review notices. Earlier pending approval statements above describe the original review state, not the current approved copy. The notice removal remains bounded to these exact five routes. No merge or deployment authorization was given.

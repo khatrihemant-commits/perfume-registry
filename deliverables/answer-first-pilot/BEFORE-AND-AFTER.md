@@ -1,6 +1,6 @@
 # Before and after: five page pilot
 
-Local clean HEAD Worker output versus isolated candidate output. Full readable main text, not live measurements. Review pending on every page.
+Local clean HEAD Worker output versus isolated candidate output. Full readable main text, not live measurements. Finished copy and notice removal approved by the owner for all five pages.
 
 ## /es/guias/como-comprobar-fragancias-de-armaf
 
@@ -139,10 +139,6 @@ Consultamos descripciones de las marcas, no realizamos ensayos de uso ni autenti
 Información editorial y consulta del catálogo
 
 Por el equipo editorial de Perfume Registry. Publicado: 2026-11-04. Actualizado: 2026-11-04.
-
-Revisión pendiente: Esta guía anterior todavía necesita una revisión individual de sus afirmaciones y fuentes. Su traducción y sus datos estructurados no certifican su exactitud.
-
-Propuesta editorial pendiente de aprobación de esta página.
 
 Perfume Registry vende fragancias. Las fichas comerciales y sus precios no verifican autenticidad ni demuestran rendimiento.
 
@@ -300,10 +296,6 @@ Información editorial y consulta del catálogo
 
 Por el equipo editorial de Perfume Registry. Publicado: 2026-11-04. Actualizado: 2026-11-04.
 
-Revisión pendiente: Esta guía anterior todavía necesita una revisión individual de sus afirmaciones y fuentes. Su traducción y sus datos estructurados no certifican su exactitud.
-
-Propuesta editorial pendiente de aprobación de esta página.
-
 Perfume Registry vende fragancias. Las fichas comerciales y sus precios no verifican autenticidad ni demuestran rendimiento.
 
 ### Unverified
@@ -440,10 +432,6 @@ Editorial information and optional catalog browsing
 
 By Perfume Registry Editorial TeamPublished 2026-11-04 · Updated 2026-11-04
 
-Editorial review status: This legacy guide has not completed the source and factual review applied to our revised guides. Existing claims require verification; readable HTML and schema do not establish accuracy or independent testing.
-
-This page’s editorial proposal is awaiting owner approval.
-
 Perfume Registry sells fragrances. Commercial listings and their prices do not authenticate bottles or establish performance.
 
 ### Unverified
@@ -579,10 +567,6 @@ Información editorial y consulta del catálogo
 
 Por el equipo editorial de Perfume Registry. Publicado: 2026-11-04. Actualizado: 2026-11-04.
 
-Revisión pendiente: Esta guía anterior todavía necesita una revisión individual de sus afirmaciones y fuentes. Su traducción y sus datos estructurados no certifican su exactitud.
-
-Propuesta editorial pendiente de aprobación de esta página.
-
 Perfume Registry vende fragancias. Las fichas comerciales y sus precios no verifican autenticidad ni demuestran rendimiento.
 
 ### Unverified
@@ -685,10 +669,6 @@ We consulted brand descriptions; we did not perform wear tests or authenticate b
 Editorial information and optional catalog browsing
 
 By Perfume Registry Editorial TeamPublished 2026-11-04 · Updated 2026-11-04
-
-Editorial review status: This legacy guide has not completed the source and factual review applied to our revised guides. Existing claims require verification; readable HTML and schema do not establish accuracy or independent testing.
-
-This page’s editorial proposal is awaiting owner approval.
 
 Perfume Registry sells fragrances. Commercial listings and their prices do not authenticate bottles or establish performance.
 
