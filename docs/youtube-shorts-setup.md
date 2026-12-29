@@ -10,7 +10,7 @@
 
 ## Required server configuration (never paste credentials in chat)
 
-Enable the YouTube Data API for a Google Cloud project. Obtain an OAuth client and a refresh token authorized by the intended YouTube channel/account with `https://www.googleapis.com/auth/youtube.upload` and offline access. Configure these as Worker secrets using the provider dashboard or secure CLI prompts:
+Enable the YouTube Data API for a Google Cloud project. Obtain an OAuth client and a refresh token authorized by the intended YouTube channel/account with `https://www.googleapis.com/auth/youtube.upload` and offline access. Configure these as Worker **secrets** (encrypted), not plaintext Variables, using the provider dashboard or secure CLI prompts. `wrangler.jsonc` sets `keep_vars: true` so dashboard-only values are not wiped on deploy; secrets still persist either way:
 
 ```
 npx wrangler secret put YOUTUBE_CLIENT_ID --config wrangler.jsonc

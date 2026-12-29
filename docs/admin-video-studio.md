@@ -3,7 +3,7 @@
 ## Deployment/setup
 
 1. Deploy this revision with `bash build.sh` and the repository's root `wrangler.jsonc`. Keep `assets.run_worker_first: true`; the private asset must never bypass the Worker.
-2. Configure a **new strong unique** `ADMIN_PASSWORD` Worker secret through the provider dashboard or `npx wrangler secret put ADMIN_PASSWORD --config wrangler.jsonc`. Enter it only in that secure prompt/dashboard, never in chat or source files. Existing configured secrets can be used if they are not historically exposed; rotate exposed credentials.
+2. Configure a **new strong unique** `ADMIN_PASSWORD` Worker secret through the provider dashboard or `npx wrangler secret put ADMIN_PASSWORD --config wrangler.jsonc`. Enter it only in that secure prompt/dashboard, never in chat or source files. Existing configured secrets can be used if they are not historically exposed; rotate exposed credentials. In the dashboard, add credentials as **Secret** (encrypted), not plaintext Variable — and keep `keep_vars: true` in `wrangler.jsonc` so dashboard-only values are not deleted on the next deploy.
 3. If the existing orders/newsletter service uses a different admin password, configure a server-side `ORDERS_ADMIN_PASSWORD` secret (`npx wrangler secret put ORDERS_ADMIN_PASSWORD --config wrangler.jsonc`). It falls back to `ADMIN_PASSWORD` if unset. Do not share either value in chat. No changes to that upstream service are assumed.
 4. Keep the existing `VIDEOS` KV binding. No new KV store or public admin password is needed.
 5. Add an edge/WAF rate limit to `/admin/login` (or protect it with Access). The application's per-isolate throttle is only best-effort.

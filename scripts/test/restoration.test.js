@@ -22,7 +22,7 @@ test('identity corrections live in generators and reproducible Worker sources',(
   // patterns, not emitted identity assertions; its output is tested in workerd.
   const s=read(p).replace(/const normalizeRetailerResponseHtml = \(\(\) => \{[\s\S]*?return normalizeHtml;\n\}\)\(\);/, '');assert.doesNotMatch(s,/555-0199|Outlet Blvd|Registry Plaza|PerfumeRegistry LLC|\$\{BRAND_NAME\} LLC/,p);
  }
- const cfg=JSON.parse(read('wrangler.jsonc'));assert.equal(cfg.main,'_worker.js');assert.equal(cfg.assets.run_worker_first,true);assert.equal(cfg.vars.ADMIN_PASSWORD,undefined);assert.ok(cfg.kv_namespaces.some(b=>b.binding==='VIDEOS'));assert.ok(!fs.existsSync(path.join(root,'wrangler.toml')));
+ const cfg=JSON.parse(read('wrangler.jsonc'));assert.equal(cfg.main,'_worker.js');assert.equal(cfg.assets.run_worker_first,true);assert.equal(cfg.keep_vars,true);assert.equal(cfg.vars.ADMIN_PASSWORD,undefined);assert.ok(cfg.kv_namespaces.some(b=>b.binding==='VIDEOS'));assert.ok(!fs.existsSync(path.join(root,'wrangler.toml')));
  assert.match(read('.github/workflows/update-catalog.yml'),/bash build.sh/);assert.match(read('build.sh'),/^parallel_steps scripts\/add-guides-to-sitemap\.js /m);assert.doesNotMatch(read('.github/workflows/auto-index.yml'),/node scripts\/generate-feed.js/);
 });
 test('production Worker media auth, KV upload/read, queue, FAQ and latest product SEO run in workerd',async()=>{

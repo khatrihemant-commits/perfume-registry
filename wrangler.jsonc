@@ -12,6 +12,7 @@
     "run_worker_first": true
   },
   "main": "_worker.js",
+  "keep_vars": true,
   "triggers": {
     "crons": ["0 0,13,18 * * *"]
   },
