@@ -36,7 +36,7 @@ const profiles={
  indexing:['automation-fixes','indexing','indexnow-delta','submission-workflow','ci-budget']
 };
 // The bounded pilot build hook must retain the historical build guards.
-for(const tier of ['ci','catalog'])profiles[tier].push('answer-first-pilot-build-boundary');
+for(const tier of ['ci','catalog'])profiles[tier].push('answer-first-pilot-build-boundary','answer-first-pilot-retention');
 function filesFor(profile){
  const names=profile==='full'?fs.readdirSync(testDir).filter(f=>f.endsWith('.test.js')):profiles[profile]?.map(n=>n+'.test.js');
  if(!names?.length)throw Error('Unknown/empty test profile: '+profile);
@@ -50,6 +50,13 @@ function main(args){
  if(option==='--list'){console.log(files.map(f=>path.relative(root,f)).join('\n'));return 0;}
  if(option)throw Error('Usage: run-tests.cjs [ci|catalog|catalog-fast|indexing|full] [--list]');
  if(profile!=='indexing'&&!fs.existsSync(path.join(root,'public/index.html')))throw Error('Fresh fixtures required: run bash build.sh first');
+ if(['ci','catalog','full'].includes(profile)){
+  const cache=path.join(root,'.generated/spanish-retention-cache.json');
+  const audit=spawnSync(process.execPath,['--max-old-space-size=1536',path.join(__dirname,'audit-spanish-retention-records.cjs'),cache],{cwd:root,stdio:'inherit'});
+  if(audit.error)throw audit.error;if(audit.status!==0)return audit.status??1;
+  process.env.SPANISH_RETENTION_CACHE_FILE=cache;
+  process.env.SPANISH_RETENTION_CACHE_SHA256=require('node:crypto').createHash('sha256').update(fs.readFileSync(cache)).digest('hex');
+ }
  const options=['--test','--test-concurrency=1','--test-timeout=60000'];
  if(process.env.TEST_REPORT_DIR){fs.mkdirSync(process.env.TEST_REPORT_DIR,{recursive:true});options.push('--test-reporter=tap','--test-reporter-destination=stdout','--test-reporter=junit','--test-reporter-destination='+path.join(process.env.TEST_REPORT_DIR,'tests.xml'));}
  if(process.env.GITHUB_ACTIONS==='true'){

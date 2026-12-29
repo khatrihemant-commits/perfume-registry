@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: five exact approved transformations restore while unrelated page mutations fail
+ok 1 - five exact approved transformations restore while unrelated page mutations fail
+  ---
+  duration_ms: 1437.724649
+  type: 'test'
+  ...
+# Subtest: nine published aliases reject missing records and unrelated field changes
+ok 2 - nine published aliases reject missing records and unrelated field changes
+  ---
+  duration_ms: 242.719986
+  type: 'test'
+  ...
+# Subtest: historical catalog integration advances exactly the 68 supplier-missing records and preserves every other catalog field
+ok 3 - historical catalog integration advances exactly the 68 supplier-missing records and preserves every other catalog field
+  ---
+  duration_ms: 1099.501671
+  type: 'test'
+  ...
+# Subtest: integrated index boundary permits only the two authenticated catalog-derived blocks
+ok 4 - integrated index boundary permits only the two authenticated catalog-derived blocks
+  ---
+  duration_ms: 420.280181
+  type: 'test'
+  ...
+# Subtest: Cycle88 existing29owner scope has132verified contextual guide destinations and no new SKU pair
+ok 5 - Cycle88 existing29owner scope has132verified contextual guide destinations and no new SKU pair
+  ---
+  duration_ms: 6.671415
+  type: 'test'
+  ...
+# Subtest: Cycle88 guide-only missing footer hook is exact, idempotent and rejects partial shells
+ok 6 - Cycle88 guide-only missing footer hook is exact, idempotent and rejects partial shells
+  ---
+  duration_ms: 0.970875
+  type: 'test'
+  ...
+# Subtest: Cycle88 Iselin NAP normalization rejects missing, stale or duplicate contact across languages
+ok 7 - Cycle88 Iselin NAP normalization rejects missing, stale or duplicate contact across languages
+  ---
+  duration_ms: 202.571698
+  type: 'test'
+  ...
+# Subtest: Cycle88 contextual text escapes labels and adds no Product or FAQ facts
+ok 8 - Cycle88 contextual text escapes labels and adds no Product or FAQ facts
+  ---
+  duration_ms: 22.118198
+  type: 'test'
+  ...
+# Subtest: Cycle88 final built parity and all historical and queued daily guide contacts, with exact133stageinsertions
+ok 9 - Cycle88 final built parity and all historical and queued daily guide contacts, with exact133stageinsertions
+  ---
+  duration_ms: 28469.41374
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 32991.898039

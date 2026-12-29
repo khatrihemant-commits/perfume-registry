@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "sourceShards": 256,
+  "publishedShards": 256,
+  "inputSHA256": "b292b099dbea87abfd5eb6b1864864c86ec42ef2559b806342b2a63fe56b0005",
+  "errors": []
+}
