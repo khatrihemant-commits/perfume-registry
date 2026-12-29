@@ -46,6 +46,9 @@ jobs:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           MOZ_ACCESS_ID: ${{ secrets.MOZ_ACCESS_ID }}
           MOZ_SECRET_KEY: ${{ secrets.MOZ_SECRET_KEY }}
+          OPEN_PAGERANK_API_KEY: ${{ secrets.OPEN_PAGERANK_API_KEY }}
+          OPEN_PAGERANK_MIN: ${{ vars.OPEN_PAGERANK_MIN }}
+          TRANCO_MAX_RANK: ${{ vars.TRANCO_MAX_RANK }}
           OUTREACH_FROM_NAME: ${{ vars.OUTREACH_FROM_NAME }}
         run: python scripts/backlink_agent.py
       - name: Send capped outreach, check replies and follow up once

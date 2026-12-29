@@ -18,6 +18,7 @@ from __future__ import annotations
 import base64
 import csv
 import hashlib
+import io
 import json
 import os
 import re
@@ -48,7 +49,9 @@ SESSION.headers.update(HEADERS)
 MIN_DA = 50
 MAX_SPAM_SCORE = 15
 MIN_RELEVANCE = 2
-MAX_MOZ_LOOKUPS_PER_RUN = 30
+DEFAULT_OPEN_PAGERANK_MIN = 5.5
+DEFAULT_TRANCO_MAX_RANK = 200000
+MAX_AUTHORITY_LOOKUPS_PER_RUN = 40
 MAX_CONTACT_LOOKUPS_PER_RUN = 12
 MAX_LINK_CHECKS_PER_RUN = 15
 LINK_RECHECK_AFTER_DAYS = 3
@@ -333,6 +336,147 @@ def moz_metrics(url: str):
     return None
 
 
+def open_pagerank_score(domain: str):
+    """Open PageRank score 0-10 (needs a free OPEN_PAGERANK_API_KEY from domcop.com)."""
+    key = os.getenv("OPEN_PAGERANK_API_KEY", "").strip()
+    if not key:
+        return None
+    try:
+        r = SESSION.get("https://openpagerank.com/api/v1.0/getPageRank",
+                        headers={"API-OPR": key}, params={"domains[0]": domain}, timeout=25)
+        if not r.ok:
+            print(f"Open PageRank failed for {domain}: HTTP {r.status_code}", file=sys.stderr)
+            return None
+        rows = r.json().get("response", [])
+        if rows and rows[0].get("status_code") == 200:
+            return float(rows[0].get("page_rank_decimal") or 0)
+    except Exception as e:
+        print(f"Open PageRank failed for {domain}: {e}", file=sys.stderr)
+    return None
+
+
+TRANCO_ZIP_FILE = REPORTS / "tranco_top1m.zip"
+_moz_failed = False
+TRANCO_REFRESH_DAYS = 7
+_tranco_ranks = None
+
+
+def load_tranco_ranks():
+    """Load {domain: rank} from the public Tranco top-1M list. Downloads at most once a week.
+
+    The list is cached in the private Actions cache; lookups stay local so there is no
+    per-domain API call and no rate limit. Returns None when no list is available."""
+    global _tranco_ranks
+    if _tranco_ranks is not None:
+        return _tranco_ranks
+    fresh = TRANCO_ZIP_FILE.exists() and (time.time() - TRANCO_ZIP_FILE.stat().st_mtime) < TRANCO_REFRESH_DAYS * 86400
+    if not fresh:
+        try:
+            r = SESSION.get("https://tranco-list.eu/top-1m.csv.zip", timeout=120, allow_redirects=True)
+            r.raise_for_status()
+            content = r.content
+            if content[:2] == b"PK":  # valid zip file, not an HTML error page
+                TRANCO_ZIP_FILE.write_bytes(content)
+            else:
+                print("Tranco download looked empty; keeping any cached copy.", file=sys.stderr)
+        except Exception as e:
+            print(f"Tranco list download failed: {e}", file=sys.stderr)
+    if not TRANCO_ZIP_FILE.exists():
+        return None
+    try:
+        import zipfile
+        ranks = {}
+        with zipfile.ZipFile(TRANCO_ZIP_FILE) as zf:
+            names = [n for n in zf.namelist() if n.lower().endswith(".csv")]
+            if not names:
+                return None
+            with zf.open(names[0]) as fh:
+                for raw in io.TextIOWrapper(fh, encoding="utf-8", errors="ignore"):
+                    parts = raw.strip().split(",")
+                    if len(parts) == 2 and parts[0].isdigit():
+                        ranks[parts[1].lower()] = int(parts[0])
+        if not ranks:
+            return None
+        _tranco_ranks = ranks
+        return ranks
+    except Exception as e:
+        print(f"Tranco list read failed: {e}", file=sys.stderr)
+        return None
+
+
+def tranco_rank(domain: str):
+    """Free, no-account popularity rank from the Tranco research list. Lower is more popular.
+
+    Returns 0 when the domain is not in the list, None when the list is unavailable."""
+    ranks = load_tranco_ranks()
+    if ranks is None:
+        return None
+    return ranks.get(domain.lower().removeprefix("www."), 0)
+
+
+def authority_sources() -> list:
+    sources = []
+    if os.getenv("MOZ_ACCESS_ID") and os.getenv("MOZ_SECRET_KEY"):
+        sources.append("moz")
+    if os.getenv("OPEN_PAGERANK_API_KEY", "").strip():
+        sources.append("openpagerank")
+    try:
+        tranco_on = int(os.getenv("TRANCO_MAX_RANK", str(DEFAULT_TRANCO_MAX_RANK)) or 0) > 0
+    except ValueError:
+        tranco_on = True
+    if tranco_on:
+        sources.append("tranco")
+    return sources
+
+
+def authority_check(domain: str):
+    """Check authority with the first source that answers.
+
+    Returns (qualified, details). qualified is None when the source failed temporarily.
+    Sources in order: Moz DA (if a plan with quota is available), Open PageRank
+    (free API key), Tranco rank (free, no account, default top 200,000).
+    """
+    global _moz_failed
+    if not _moz_failed and os.getenv("MOZ_ACCESS_ID") and os.getenv("MOZ_SECRET_KEY"):
+        metrics = moz_metrics("https://" + domain + "/")
+        if metrics and metrics.get("domain_authority") is not None:
+            da = float(metrics.get("domain_authority") or 0)
+            spam = float(metrics.get("spam_score") or 0)
+            ok = da >= MIN_DA and spam <= MAX_SPAM_SCORE
+            return ok, {"authority_source": "moz", "authority_score": da, "domain_authority": da,
+                       "page_authority": metrics.get("page_authority", ""), "spam_score": spam,
+                       "reason": "" if ok else ("da_below_50" if da < MIN_DA else "spam_score")}
+        if not metrics:
+            _moz_failed = True  # do not retry a quota/credential error for every candidate this run
+            print("Moz did not answer (quota or credentials); using the next authority source for this run.", file=sys.stderr)
+    if os.getenv("OPEN_PAGERANK_API_KEY", "").strip():
+        try:
+            min_opr = float(os.getenv("OPEN_PAGERANK_MIN", str(DEFAULT_OPEN_PAGERANK_MIN)) or 5.5)
+        except ValueError:
+            min_opr = DEFAULT_OPEN_PAGERANK_MIN
+        score = open_pagerank_score(domain)
+        if score is None:
+            print("Open PageRank did not answer; trying the next authority source.", file=sys.stderr)
+        else:
+            ok = score >= min_opr
+            return ok, {"authority_source": "openpagerank", "authority_score": score, "domain_authority": "",
+                       "page_authority": "", "spam_score": "",
+                       "reason": "" if ok else "authority_below_threshold"}
+    try:
+        max_rank = int(os.getenv("TRANCO_MAX_RANK", str(DEFAULT_TRANCO_MAX_RANK)) or 0)
+    except ValueError:
+        max_rank = DEFAULT_TRANCO_MAX_RANK
+    if max_rank > 0:
+        rank = tranco_rank(domain)
+        if rank is None:
+            return None, {}  # temporary failure: retry on a later run
+        ok = 0 < rank <= max_rank
+        return ok, {"authority_source": "tranco", "authority_score": rank, "domain_authority": "",
+                   "page_authority": "", "spam_score": "",
+                   "reason": "" if ok else ("not_in_tranco_list" if rank == 0 else "authority_below_threshold")}
+    return None, {}
+
+
 def page_text(url: str) -> str:
     try:
         response = SESSION.get(url, timeout=8, allow_redirects=True)
@@ -403,7 +547,8 @@ def load_queue() -> dict:
 
 
 def save_queue(rows: dict) -> None:
-    fields = ["prospect_domain", "prospect_url", "contact_email", "contact_source_url", "verified_DA",
+    fields = ["prospect_domain", "prospect_url", "contact_email", "contact_source_url", "qualified",
+              "authority_source", "authority_score", "verified_DA",
               "spam_score", "relevance_score", "suggested_target_page", "outreach_subject", "outreach_draft"]
     write_csv(QUEUE_FILE, list(rows.values()), fields)
 
@@ -471,7 +616,7 @@ def main() -> None:
 
     new_candidates = [c for d, c in candidates.items() if d not in prospects]
     # 2) Qualification of unseen candidates
-    moz_lookups = contact_lookups = 0
+    auth_lookups = contact_lookups = 0
     qualified_rows = []
     for c in new_candidates:
         domain = c["domain"]
@@ -483,22 +628,19 @@ def main() -> None:
             prospects[domain] = {"status": "rejected", "reason": "irrelevant", "url": c["prospect_url"],
                                  "title": c["title"], "relevance": rel, "discovered_at": now_iso()}
             continue
-        if moz_lookups >= MAX_MOZ_LOOKUPS_PER_RUN or not (os.getenv("MOZ_ACCESS_ID") and os.getenv("MOZ_SECRET_KEY")):
+        if auth_lookups >= MAX_AUTHORITY_LOOKUPS_PER_RUN or not authority_sources():
             continue  # leave unseen for a later run; do not burn the API budget
-        moz_lookups += 1
-        metrics = moz_metrics("https://" + domain + "/")
-        if not metrics:
-            continue  # API error: retry on a later run
-        da = float(metrics.get("domain_authority") or 0)
-        spam = float(metrics.get("spam_score") or 0)
-        base = {"url": c["prospect_url"], "title": c["title"], "domain_authority": da,
-                "page_authority": metrics.get("page_authority", ""), "spam_score": spam,
-                "relevance": rel, "discovered_by": c["discovered_by"], "discovered_at": now_iso()}
-        if da < MIN_DA:
-            prospects[domain] = {**base, "status": "rejected", "reason": "da_below_50"}
-            continue
-        if spam > MAX_SPAM_SCORE:
-            prospects[domain] = {**base, "status": "rejected", "reason": "spam_score"}
+        auth_lookups += 1
+        ok, auth = authority_check(domain)
+        if ok is None:
+            continue  # authority source failed: retry on a later run
+        base = {"url": c["prospect_url"], "title": c["title"],
+                "authority_source": auth["authority_source"], "authority_score": auth["authority_score"],
+                "domain_authority": auth["domain_authority"], "page_authority": auth["page_authority"],
+                "spam_score": auth["spam_score"], "relevance": rel,
+                "discovered_by": c["discovered_by"], "discovered_at": now_iso()}
+        if not ok:
+            prospects[domain] = {**base, "status": "rejected", "reason": auth["reason"]}
             continue
         if contact_lookups >= MAX_CONTACT_LOOKUPS_PER_RUN:
             continue  # retry on a later run
@@ -516,7 +658,9 @@ def main() -> None:
         state.setdefault("_new_queue", {})[domain] = {
             "prospect_domain": domain, "prospect_url": c["prospect_url"],
             "contact_email": contact["contact_email"], "contact_source_url": contact["contact_source_url"],
-            "verified_DA": da, "spam_score": spam, "relevance_score": rel,
+            "qualified": "true", "authority_source": auth["authority_source"],
+            "authority_score": auth["authority_score"], "verified_DA": auth["domain_authority"],
+            "spam_score": auth["spam_score"], "relevance_score": rel,
             "suggested_target_page": target, "outreach_subject": subject, "outreach_draft": draft,
         }
 
@@ -550,8 +694,9 @@ def main() -> None:
             print(f"Live link found on {domain}")
 
     # 5) Reports (prospect CSV stays in the private cache because it holds contact emails)
-    fields = ["domain", "status", "reason", "domain_authority", "spam_score", "relevance",
-              "url", "title", "target_page", "discovered_at", "contacted_at", "linked_at"]
+    fields = ["domain", "status", "reason", "authority_source", "authority_score", "domain_authority",
+              "spam_score", "relevance", "url", "title", "target_page", "discovered_at",
+              "contacted_at", "linked_at"]
     write_csv(PROSPECTS_FILE, [{**v, "domain": k} for k, v in prospects.items()], fields)
     save_state(state)
 
@@ -562,7 +707,7 @@ def main() -> None:
         "run_at_utc": now_iso(), "site": SITE, "queries_used": queries,
         "gsc_connected": bool(os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON") or os.getenv("GSC_SERVICE_ACCOUNT_JSON")),
         "discovery_configured": bool(providers), "search_providers_configured": providers,
-        "da_check_configured": bool(os.getenv("MOZ_ACCESS_ID") and os.getenv("MOZ_SECRET_KEY")),
+        "authority_sources_configured": authority_sources(),
         "gsc_pages_reviewed": len(pages), "candidates_seen": len(candidates),
         "new_candidates": len(new_candidates), "qualified_this_run": len(qualified_rows),
         "queue_size": len(queue), "prospect_statuses": statuses,

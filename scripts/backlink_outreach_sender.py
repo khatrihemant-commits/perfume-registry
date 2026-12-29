@@ -228,9 +228,16 @@ def main() -> None:
             da = float(row.get("verified_DA") or 0)
             spam = float(row.get("spam_score") or 0)
             relevance = float(row.get("relevance_score") or 0)
+            authority_score = float(row.get("authority_score") or 0)
         except ValueError:
             continue
-        if not email or not domain or not source_url or da < 50 or spam > 15 or relevance < 2:
+        qualified = (row.get("qualified") or "").strip().lower() == "true"
+        authority_source = (row.get("authority_source") or "").strip().lower()
+        if not email or not domain or not source_url or not qualified or relevance < 2 or spam > 15:
+            continue
+        if authority_source == "moz" and (da < 50 or authority_score < 50):
+            continue
+        if authority_source not in ("moz", "openpagerank", "tranco") or authority_score <= 0:
             continue
         if domain in opt_out or domain in sent_domains:
             continue
@@ -257,6 +264,7 @@ def main() -> None:
             "kind": "initial", "subject": subject, "target_url": target, "sent_at_utc": now_iso(),
             "gmail_message_id": response.get("id", ""), "gmail_thread_id": response.get("threadId", ""),
             "contact_source_url": source_url, "verified_DA": da,
+            "authority_source": authority_source, "authority_score": authority_score,
         })
         sent_domains.add(domain)
         p = prospects.setdefault(domain, {})
