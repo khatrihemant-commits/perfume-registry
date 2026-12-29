@@ -41,6 +41,9 @@ jobs:
           GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
           GOOGLE_CSE_API_KEY: ${{ secrets.GOOGLE_CSE_API_KEY }}
           GOOGLE_CSE_ID: ${{ vars.GOOGLE_CSE_ID }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           MOZ_ACCESS_ID: ${{ secrets.MOZ_ACCESS_ID }}
           MOZ_SECRET_KEY: ${{ secrets.MOZ_SECRET_KEY }}
           OUTREACH_FROM_NAME: ${{ vars.OUTREACH_FROM_NAME }}

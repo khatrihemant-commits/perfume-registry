@@ -35,14 +35,19 @@ It is built for reputation, not link volume: no bought links, no comment or foru
 
 ### Secrets
 - `GOOGLE_SERVICE_ACCOUNT_JSON`: already used by the indexing workflow. No new value needed for Search Console.
-- `GOOGLE_CSE_API_KEY`: Google Programmable Search (Custom Search JSON API) key. Needed for prospect discovery. Without it, discovery is skipped.
+- `GOOGLE_CSE_API_KEY` (+ variable `GOOGLE_CSE_ID`): Google Programmable Search (Custom Search JSON API). One way to run discovery.
+- Search alternatives: the agent uses the first configured provider that answers. Add **one** of these instead of Google if Google says "This project does not have the access to Custom Search JSON API" (Google closed this API to new projects):
+  - `SERPER_API_KEY`: Google results through serper.dev.
+  - `BRAVE_SEARCH_API_KEY`: Brave Search API (own index, has a free tier).
+  - `SERPAPI_API_KEY`: Google results through serpapi.com.
+  Without any search provider, discovery is skipped.
 - `MOZ_ACCESS_ID`, `MOZ_SECRET_KEY`: Moz API credentials. Needed for verified DA 50+ and spam score checks. Without them, no candidate is queued.
 - `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`: Google OAuth client and refresh token for the mailbox that sends outreach. Authorize both scopes `https://www.googleapis.com/auth/gmail.send` and `https://www.googleapis.com/auth/gmail.readonly` (read scope is needed to detect replies). Without them, no email is sent.
 - `ZEROBOUNCE_API_KEY` (optional, recommended): validates each address before sending and protects sender reputation.
 
 ### Variables
 - `GSC_SITE_URL`: optional. Defaults to `sc-domain:perfumeregistry.com`.
-- `GOOGLE_CSE_ID`: Programmable Search Engine ID (whole-web search).
+- `GOOGLE_CSE_ID`: Programmable Search Engine ID (whole-web search), only for the Google provider.
 - `OUTREACH_POSTAL_ADDRESS`: required for sending. Your real business postal address. Every email includes it.
 - `OUTREACH_FROM_NAME`: optional. Defaults to `PerfumeRegistry`.
 - `ENABLE_AUTOMATED_OUTREACH`: optional. Leave unset to run automatically once the secrets above exist. Set to `false` as a kill switch to pause all sending.

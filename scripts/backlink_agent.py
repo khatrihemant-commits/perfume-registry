@@ -216,18 +216,103 @@ def discover_queries() -> list:
     return [QUERIES[(start + i) % len(QUERIES)] for i in range(QUERIES_PER_RUN)]
 
 
-def cse_search(query: str) -> list:
+def configured_search_providers() -> list:
+    providers = []
+    if os.getenv("GOOGLE_CSE_API_KEY") and os.getenv("GOOGLE_CSE_ID"):
+        providers.append("google_cse")
+    if os.getenv("SERPER_API_KEY"):
+        providers.append("serper")
+    if os.getenv("BRAVE_SEARCH_API_KEY"):
+        providers.append("brave")
+    if os.getenv("SERPAPI_API_KEY"):
+        providers.append("serpapi")
+    return providers
+
+
+def _normalize(items: list, link_key: str = "link", title_key: str = "title",
+               snippet_key: str = "snippet") -> list:
+    out = []
+    for it in items or []:
+        link = (it.get(link_key) or "").strip()
+        if link:
+            out.append({"link": link, "title": it.get(title_key, "") or "",
+                        "snippet": it.get(snippet_key, "") or ""})
+    return out
+
+
+def google_cse_search(query: str) -> list:
     key, cx = os.getenv("GOOGLE_CSE_API_KEY"), os.getenv("GOOGLE_CSE_ID")
     if not key or not cx:
         return []
     try:
         r = SESSION.get("https://www.googleapis.com/customsearch/v1",
                         params={"key": key, "cx": cx, "q": query, "num": 10}, timeout=25)
-        r.raise_for_status()
-        return r.json().get("items", [])
+        data = r.json()
+        if not r.ok:
+            msg = (data.get("error") or {}).get("message", r.text[:200])
+            print(f"Google Custom Search rejected the request: {msg}", file=sys.stderr)
+            return []
+        return _normalize(data.get("items", []))
     except Exception as e:
-        print(f"Custom Search failed for {query!r}: {e}", file=sys.stderr)
+        print(f"Google Custom Search failed for {query!r}: {e}", file=sys.stderr)
         return []
+
+
+def serper_search(query: str) -> list:
+    """Google results through serper.dev (SERPER_API_KEY)."""
+    key = os.getenv("SERPER_API_KEY")
+    if not key:
+        return []
+    try:
+        r = SESSION.post("https://google.serper.dev/search",
+                         headers={"X-API-KEY": key, "Content-Type": "application/json"},
+                         json={"q": query, "num": 10, "gl": "us", "hl": "en"}, timeout=25)
+        r.raise_for_status()
+        return _normalize(r.json().get("organic", []))
+    except Exception as e:
+        print(f"Serper failed for {query!r}: {e}", file=sys.stderr)
+        return []
+
+
+def brave_search(query: str) -> list:
+    """Brave independent web index (BRAVE_SEARCH_API_KEY)."""
+    key = os.getenv("BRAVE_SEARCH_API_KEY")
+    if not key:
+        return []
+    try:
+        r = SESSION.get("https://api.search.brave.com/res/v1/web/search",
+                        headers={"X-Subscription-Token": key, "Accept": "application/json"},
+                        params={"q": query, "count": 10}, timeout=25)
+        r.raise_for_status()
+        return _normalize(r.json().get("web", {}).get("results", []),
+                          link_key="url", snippet_key="description")
+    except Exception as e:
+        print(f"Brave Search failed for {query!r}: {e}", file=sys.stderr)
+        return []
+
+
+def serpapi_search(query: str) -> list:
+    """Google results through serpapi.com (SERPAPI_API_KEY)."""
+    key = os.getenv("SERPAPI_API_KEY")
+    if not key:
+        return []
+    try:
+        r = SESSION.get("https://serpapi.com/search.json",
+                        params={"engine": "google", "q": query, "num": 10, "api_key": key}, timeout=30)
+        r.raise_for_status()
+        return _normalize(r.json().get("organic_results", []))
+    except Exception as e:
+        print(f"SerpApi failed for {query!r}: {e}", file=sys.stderr)
+        return []
+
+
+def search_web(query: str) -> list:
+    """Use the first configured search provider that returns results."""
+    for provider in (google_cse_search, serper_search, brave_search, serpapi_search):
+        items = provider(query)
+        if items:
+            return items
+    return []
 
 
 def moz_metrics(url: str):
@@ -366,10 +451,14 @@ def main() -> None:
             p.setdefault("contacted_at", sent.get("sent_at_utc", ""))
 
     # 1) Discovery
+    providers = configured_search_providers()
+    if not providers:
+        print("No web search provider configured (GOOGLE_CSE_*, SERPER_API_KEY, "
+              "BRAVE_SEARCH_API_KEY or SERPAPI_API_KEY); discovery skipped this run.")
     queries = discover_queries()
     candidates = {}
     for q in queries:
-        for item in cse_search(q):
+        for item in search_web(q):
             link = item.get("link", "")
             host = urlparse(link).netloc.lower().removeprefix("www.")
             if not host or SITE_HOST in host or any(host == x or host.endswith("." + x) for x in BLOCKED_HOSTS):
@@ -379,8 +468,6 @@ def main() -> None:
             if q not in entry["discovered_by"]:
                 entry["discovered_by"] += " | " + q
         time.sleep(0.1)
-    if not os.getenv("GOOGLE_CSE_API_KEY"):
-        print("GOOGLE_CSE_API_KEY/GOOGLE_CSE_ID missing; discovery skipped this run.")
 
     new_candidates = [c for d, c in candidates.items() if d not in prospects]
     # 2) Qualification of unseen candidates
@@ -474,7 +561,7 @@ def main() -> None:
     summary = {
         "run_at_utc": now_iso(), "site": SITE, "queries_used": queries,
         "gsc_connected": bool(os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON") or os.getenv("GSC_SERVICE_ACCOUNT_JSON")),
-        "discovery_configured": bool(os.getenv("GOOGLE_CSE_API_KEY") and os.getenv("GOOGLE_CSE_ID")),
+        "discovery_configured": bool(providers), "search_providers_configured": providers,
         "da_check_configured": bool(os.getenv("MOZ_ACCESS_ID") and os.getenv("MOZ_SECRET_KEY")),
         "gsc_pages_reviewed": len(pages), "candidates_seen": len(candidates),
         "new_candidates": len(new_candidates), "qualified_this_run": len(qualified_rows),
