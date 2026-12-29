@@ -1,0 +1,65 @@
+TAP version 13
+# Subtest: catalog integration advances exactly the 68 supplier-missing records and preserves every other catalog field
+not ok 1 - catalog integration advances exactly the 68 supplier-missing records and preserves every other catalog field
+  ---
+  duration_ms: 109.677942
+  type: 'test'
+  location: '/home/user/perfume-registry/.git/pilot-main/scripts/test/catalog-integration-retention.test.js:4:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '14c644230c40e3b531f6f87271700d86b5b48d586cb42559d6b7e13060f32d1b'
+    - '0215785b0baf9f15c4f9b25ad4db080f64d7b1531e49f5538995a63b132c8ed0'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '0215785b0baf9f15c4f9b25ad4db080f64d7b1531e49f5538995a63b132c8ed0'
+  actual: '14c644230c40e3b531f6f87271700d86b5b48d586cb42559d6b7e13060f32d1b'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/perfume-registry/.git/pilot-main/scripts/test/catalog-integration-retention.test.js:5:228)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: integrated index boundary permits only the two authenticated catalog-derived blocks
+not ok 2 - integrated index boundary permits only the two authenticated catalog-derived blocks
+  ---
+  duration_ms: 6.525881
+  type: 'test'
+  location: '/home/user/perfume-registry/.git/pilot-main/scripts/test/catalog-integration-retention.test.js:9:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Unreviewed integrated index change
+    + actual - expected
+    
+    + '05e3b246e51e4dcf9d88cce44fbed095eedb70c3d3b2479e8309dde0d3390135'
+    - 'c91a832ac704fc4aba9609d731dfed70ae8defa2b71acf5cd38101d933799c8d'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'c91a832ac704fc4aba9609d731dfed70ae8defa2b71acf5cd38101d933799c8d'
+  actual: '05e3b246e51e4dcf9d88cce44fbed095eedb70c3d3b2479e8309dde0d3390135'
+  operator: 'strictEqual'
+  stack: |-
+    restore (/home/user/perfume-registry/.git/pilot-main/scripts/lib/catalog-integration-index.cjs:4:100)
+    TestContext.<anonymous> (/home/user/perfume-registry/.git/pilot-main/scripts/test/catalog-integration-retention.test.js:10:125)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 312.731062

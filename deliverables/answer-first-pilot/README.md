@@ -28,3 +28,7 @@ No indexing recovery, ranking change or live deployment is demonstrated or promi
 ## Approval follow up
 
 After the original full builds, the owner approved the before and after copy and explicitly authorized removing notices from exactly the five pilot pages. The finalizer was rerun on the isolated built candidate; focused tests, the complete local Worker comparison and ten browser checks passed again. A new full build was not run for this notice only follow up. The renderer removes the inherited pending notices and its own proposal notice, while retaining bylines, source limitations and commerce disclosures. Nonpilot inputs remain byte identical. The before and after document and evidence now reflect the approved output.
+
+## Subsequent CI repair request
+
+See `CI-REPAIR-STATUS.md`. The exact build hook boundary issue is fixed and nine focused tests pass, but the complete regression job remains blocked by pilot content retention integration and separately reproduced upstream catalog and count failures. Do not infer merge readiness from the earlier local pilot checks.

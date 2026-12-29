@@ -35,6 +35,8 @@ const profiles={
  // run only protocol/workflow contracts so they do not need a storefront build.
  indexing:['automation-fixes','indexing','indexnow-delta','submission-workflow','ci-budget']
 };
+// The bounded pilot build hook must retain the historical build guards.
+for(const tier of ['ci','catalog'])profiles[tier].push('answer-first-pilot-build-boundary');
 function filesFor(profile){
  const names=profile==='full'?fs.readdirSync(testDir).filter(f=>f.endsWith('.test.js')):profiles[profile]?.map(n=>n+'.test.js');
  if(!names?.length)throw Error('Unknown/empty test profile: '+profile);
