@@ -21,3 +21,6 @@ private-worker-backups/
 
 # Disposable content addressed build snapshots, never source artifacts.
 .cache/
+
+# Backlink autopilot runtime state (may contain contact emails; never commit)
+reports/backlink-autopilot/
