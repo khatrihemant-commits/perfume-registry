@@ -1,0 +1,33 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{execFileSync}=require('node:child_process');
+const {check}=require('../url-freeze-guard.cjs');
+const url='https://www.perfumeregistry.com/products/a-one';
+const base={
+ 'sitemap.xml':'<urlset><url><loc>'+url+'</loc></url></urlset>',
+ 'products.json':JSON.stringify([{id:'1',slug:'a-one'}]),
+ '_redirects':'/old /new 301\n'
+};
+function repo(){
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'freeze-'));
+ const git=(...a)=>execFileSync('git',['-C',root,...a],{stdio:'pipe'});
+ for(const [f,t]of Object.entries(base))fs.writeFileSync(path.join(root,f),t);
+ git('init','-q');git('add','.');git('-c','user.name=t','-c','user.email=t@example.com','commit','-qm','base');
+ return root;
+}
+const run=(changes={})=>{const root=repo();try{for(const [f,t]of Object.entries(changes))fs.writeFileSync(path.join(root,f),t);return check(root,'HEAD').failures;}finally{fs.rmSync(root,{recursive:true,force:true});}};
+
+test('unchanged and additive revisions pass',()=>{
+ assert.deepEqual(run(),[]);
+ assert.deepEqual(run({'products.json':JSON.stringify([{id:'1',slug:'a-one'},{id:'2',slug:'b-two'}])}),[]);
+});
+test('rename, removal and redirect loss fail',()=>{
+ assert.match(run({'products.json':JSON.stringify([{id:'1',slug:'a-uno'}])})[0],/product SKU and slug missing/);
+ assert.match(run({'sitemap.xml':'<urlset></urlset>'})[0],/EN sitemap URL missing/);
+ assert.match(run({'_redirects':''})[0],/redirect rule missing/);
+});
+test('casing and trailing-slash drift are named',()=>{
+ for(const value of [url+'/',url.replace('a-one','A-One')])assert.match(run({'sitemap.xml':base['sitemap.xml'].replace(url,value)})[0],/drift/);
+});
+test('an unknown base revision throws instead of passing',()=>{
+ const root=repo();try{assert.throws(()=>check(root,'does-not-exist'));}finally{fs.rmSync(root,{recursive:true,force:true});}
+});

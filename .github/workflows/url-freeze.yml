@@ -1,0 +1,39 @@
+name: URL freeze guard
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.ref == 'refs/heads/main' && github.run_id || 'branch' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref != 'refs/heads/main' }}
+jobs:
+  url-freeze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /sitemap.xml
+            /sitemap-es.xml
+            /products.json
+            /_redirects
+            /scripts/url-freeze-guard.cjs
+            /scripts/data/product-url-history.json
+            /deliverables/spanish-ranking-protection/protected-pages.csv
+      - name: Fetch the base revision
+        run: git fetch --no-tags --depth=1 origin "$BASE_SHA"
+      - name: Block removed, renamed or drifted URLs
+        run: node scripts/url-freeze-guard.cjs "$BASE_SHA"
