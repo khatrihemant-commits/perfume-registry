@@ -25,7 +25,7 @@ test('nested retailer schemas have a canonical URL without altering manufacturer
 test('public routes retain canonical/alternates and do not emit quiz or collection Product markup',async()=>{
  const catalog=JSON.parse(read('products.json')),product=catalog.find(p=>p.slug==='calvin-klein-obsession-eau-de-toilette-spray-6-7-oz');
  const mf=createWorker(req=>{const p=new URL(req.url).pathname;
- if(/^\/assets\/(?:pdp-depth|brand-pages)\//.test(p))return require('../audit-route-rendering.cjs').assets(req);
+ if(/^\/assets\/(?:(?:pdp-depth|brand-pages)\/|organic-growth-hubs\.json$)/.test(p))return require('../audit-route-rendering.cjs').assets(req);
   if(p==='/products.json')return Response.json(catalog);
   if(/^\/assets\/spanish-seo\/[a-f0-9]{2}\.json$/.test(p))return new Response(read(p.slice(1)),{headers:{'content-type':'application/json'}});
   return new Response(read('index.html'),{headers:{'content-type':'text/html'}});

@@ -8,8 +8,18 @@ def validate(directory):
     root = pathlib.Path(directory)
     manifest = json.loads((root / 'assets/sitemap-manifest.json').read_text())
     shards = manifest['shards']
-    expected = [('sitemap-en-1.xml', 'en', 10000), ('sitemap-en-2.xml', 'en', 2502), ('sitemap-es-1.xml', 'es', 10000), ('sitemap-es-2.xml', 'es', 2502)]
-    assert [(s['file'], s['language'], s['urls']) for s in shards] == expected, 'Published shard inventory changed'
+    # The catalog grows and shrinks; validate the manifest's structure and
+    # each shard's actual contents rather than freezing a historical count.
+    assert isinstance(shards, list) and shards, 'Missing shard inventory'
+    for language in ('en', 'es'):
+        group = [s for s in shards if s['language'] == language]
+        assert group, 'Missing language shards'
+        for number, shard in enumerate(group, 1):
+            assert shard['file'] == f'sitemap-{language}-{number}.xml', 'Invalid shard name or order'
+            assert type(shard['urls']) is int and 0 < shard['urls'] <= 10000, 'Invalid shard count'
+    assert all(s['language'] in ('en', 'es') for s in shards), 'Invalid shard language'
+    assert len({s['file'] for s in shards}) == len(shards), 'Duplicate shard'
+    assert [s['language'] for s in shards] == sorted(s['language'] for s in shards), 'Invalid language order'
     def parse(file):
         raw = (root / file).read_bytes()
         assert len(raw) < 50000000, 'XML exceeds strict size limit'
@@ -38,11 +48,13 @@ def validate(directory):
             assert len(links) == 3 and set(pairs) == {'en', 'es', 'x-default'}, 'Invalid language links'
             assert pairs[shard['language']] == url and pairs['x-default'] == pairs['en'], 'Invalid self/default alternate'
             pages[url] = pairs
-    assert len(pages) == manifest['total'] == 25004, 'Total changed'
+    assert len(pages) == manifest['total'] == sum(s['urls'] for s in shards), 'Total changed'
     for url, pairs in pages.items():
         for target in pairs.values():
             assert target in pages and pages[target] == pairs, 'Nonreciprocal alternate'
-    return {'total': len(pages), 'languages': {'en': 12502, 'es': 12502}, 'shards': shards, 'pages': pages}
+    languages = {language: sum(s['urls'] for s in shards if s['language'] == language) for language in ('en', 'es')}
+    assert languages['en'] == languages['es'], 'Language inventory differs'
+    return {'total': len(pages), 'languages': languages, 'shards': shards, 'pages': pages}
 
 if __name__ == '__main__':
     print(json.dumps(validate(sys.argv[1])))

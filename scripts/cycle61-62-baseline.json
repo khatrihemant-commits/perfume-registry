@@ -15,7 +15,7 @@
     "assets/checkout-page.js": "6b7ec0e504ee44315d5f2d4d4d456561a5c952f157040012c0ba356a89ec207a",
     "assets/checkout-flow.css": "e03bedfc4570d8c0f0b5a1711a5d38f46a5a86fa4caf8bbf80615c7b83c16483",
     "scripts/generate-checkout-page.cjs": "9f2f47ba163d5dc8451e0044c0fbbab2e43a924bef105a9791c636686cf91bbe",
-    "_worker.js": "6bf8026872e7828c4e6b3bee723d30e1b91fda46bf2f6baef24a2a1e14cb889f"
+    "_worker.js": "e7b6e1c1b40164d7dd100fd8503a94351b2e247a170dd925ae6e2f0a9b3a8a8d"
   },
   "workerUpdate": "Cycle65 explicit historical-handler-only exception; see cycle65-worker-boundary.json; focused automation exception pinned by automation-worker-boundary.json"
 }

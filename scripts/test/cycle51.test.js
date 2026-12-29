@@ -1,12 +1,13 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto'),{JSDOM}=require('jsdom');
 const paa=require('../lib/brand-paa.cjs'),catalog=require('../../products.json'),policy=require('../../assets/catalog-policy.js'),unit=require('../../assets/product-unit-value.js'),snapshot=require('../lib/brand-catalog-snapshot.cjs');
-const read=p=>fs.readFileSync(p,'utf8'),c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(read('assets/config.js'),c);
+const read=p=>fs.readFileSync(p,'utf8'),c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(read('.generated/catalog-config.js'),c);
 const hubs=c.window.BRAND_HUBS,facts=require('../../assets/brand-paa-facts.json'),snapshots=require('../../assets/brand-paa-snapshots.json');
 
 test('Cycle51 preserves the merged Cycle50 EN/ES ten-PAA contract byte-for-byte',()=>{
  const expected={en:'e4af9389696ed9af0d7212f87600753922952e0ec868e69041324bf1cf98c72c',es:'d1edbaa39bdf7149143566330df5bc16f216f71466f176260ca7e467023d1933'};
- for(const [lang,pairs]of Object.entries({en:c.window.BRAND_FAQS,es:c.window.BRAND_FAQS.spanish})){assert.equal(crypto.createHash('sha256').update(JSON.stringify(pairs)).digest('hex'),expected[lang]);assert.equal(Object.keys(pairs).length,141);for(const rows of Object.values(pairs)){assert.equal(rows.length,10);assert.equal(new Set(rows.map(r=>r[0])).size,10);}}
+ const authored=(()=>{const a={window:{},document:{getElementById(){},addEventListener(){}}};require('node:vm').runInNewContext(require('node:fs').readFileSync('assets/config.js','utf8'),a);return a.window;})();
+ for(const [lang,pairs]of Object.entries({en:authored.BRAND_FAQS,es:authored.BRAND_FAQS.spanish})){assert.equal(crypto.createHash('sha256').update(JSON.stringify(pairs)).digest('hex'),expected[lang]);assert.equal(Object.keys(pairs).length,141);for(const rows of Object.values(pairs)){assert.equal(rows.length,10);assert.equal(new Set(rows.map(r=>r[0])).size,10);}}
 });
 
 test('Cycle51 pre-indexed aggregates and value selections equal full exact-match catalog scans for all hubs',()=>{
@@ -15,7 +16,7 @@ test('Cycle51 pre-indexed aggregates and value selections equal full exact-match
   const matchers=new Set(hub.matchers.map(paa.key)),scan=catalog.filter(p=>matchers.has(paa.key(p.brand))&&p.active!==false&&p.status!=='archived');
   assert.deepEqual(paa.itemsFor(hub,index).map(p=>p.id).sort(),[...new Set(scan.map(p=>p.id))].sort());assert.deepEqual(paa.facts(hub,scan),facts[slug]);
   const f=facts[slug],priced=scan.filter(p=>Number.isFinite(Number(p.price))&&Number(p.price)>0).sort((a,b)=>policy.retailPrice(a.price)-policy.retailPrice(b.price)||String(a.id).localeCompare(String(b.id)));
-  assert.equal(f.entry?.id??null,priced[0]?.id??null);const confirmed=priced.filter(p=>p.in_stock===true);assert.equal(f.lowestInStock?.id??null,confirmed[0]?.id??null);assert.equal(f.stock.unknown,scan.length,'current catalog has no stock fields, not sold-out evidence');
+  assert.equal(f.entry?.id??null,priced[0]?.id??null);const confirmed=priced.filter(p=>p.in_stock===true);assert.equal(f.lowestInStock?.id??null,confirmed[0]?.id??null);assert.equal(f.stock.unknown,scan.filter(p=>p.catalog_status!=='missing_from_supplier').length,'only supplier-missing listings carry stock fields');
   const values=priced.map(p=>({p,u:unit.facts(p,policy.retailPrice(p.price))})).filter(v=>v.u).sort((a,b)=>a.u.perOunce-b.u.perOunce||String(a.p.id).localeCompare(String(b.p.id)));assert.equal(f.lowestUnit?.id??null,values[0]?.p.id??null);
   for(const p of [f.entry,f.lowestUnit,...f.sets].filter(Boolean)){const original=scan.find(row=>String(row.id)===p.id);assert.ok(original);assert.equal(p.condition,String(original.condition||'').replace(/\s+/g,' ').trim());assert.deepEqual(p.packaging,paa.packaging(original));}
   checked++;

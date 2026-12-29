@@ -62,7 +62,8 @@ function loadData(){
  for(const d of require('./cycle74-guides.cjs').specs)delete routes['/guides/'+d.slug];
  for(const d of require('../data/cycle73-candidates.json'))delete routes[d.en];
  for(const d of [...require('./cycle68-guides.cjs').definitions,...require('./cycle70-guides.cjs').definitions,...require('./cycle71-guides.cjs').specs])delete routes['/guides/'+d.slug];
- const available=Object.values(guides).filter(g=>!g.editorialWithdrawn&&!g.cycle68Guide&&!g.cycle70Guide&&!g.cycle71Guide&&!g.cycle74NewGuide&&!g.cycle75NewGuide&&!g.cycle76NewGuide&&!g.cycle78NewGuide),manifest=require('../brand-question-guide-manifest.json');
+ const retired=new Set(require('../data/retired-guide-routes.json').map(r=>r.slug));for(const slug of retired)delete routes['/guides/'+slug];
+ const available=Object.values(guides).filter(g=>!g.editorialWithdrawn&&!retired.has(g.slug)&&!g.cycle68Guide&&!g.cycle70Guide&&!g.cycle71Guide&&!g.cycle74NewGuide&&!g.cycle75NewGuide&&!g.cycle76NewGuide&&!g.cycle78NewGuide),manifest=require('../brand-question-guide-manifest.json');
  const link=g=>({href:'/guides/'+g.slug,label:g.title});
  for(const g of available)for(const id of g.featuredSkus||[])(bySku[id]??=[]).push(link(g));
  const brands=Object.entries(c.window.BRAND_HUBS).filter(([slug])=>slug!=='mfk').map(([slug,b])=>({path:'/brand/'+(aliases[slug]||slug),names:(b.matchers||[b.name]).map(n=>n.toLowerCase()),guides:manifest.filter(g=>g.shoppingPath==='/brand/'+(aliases[slug]||slug)).map(g=>guides[g.slug]).filter(g=>g&&!g.editorialWithdrawn).map(link)}));

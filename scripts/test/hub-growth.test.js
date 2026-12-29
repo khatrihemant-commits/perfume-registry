@@ -7,10 +7,15 @@ test('growth hub allowlist excludes every protected chain; exact SKU links use t
  for(const [path,p]of Object.entries(rows)){assert.ok(!protectedPaths.has(path));assert.ok(p.title.length<=60);assert.ok(p.description.length<=155);for(const link of p.links.filter(l=>l.sku)){const product=require('../../products.json').find(p=>String(p.id)===link.sku);assert.ok(product);assert.equal(link.href,(path.startsWith('/es/')?'/es/productos/':'/products/')+product.slug);}}
 });
 test('eligible hub metadata and contextual discovery render; all mapped destinations are direct 200',async()=>{
+ const {CATALOG_BRAND_HUBS}=await import('../../assets/catalog-brand-data.mjs'),seo=require('../lib/seo-presentation.cjs').createSeoPresentation();
  const mf=require('../audit-route-rendering.cjs').createWorker(),targets=new Set();try{
  for(const [path,p]of Object.entries(rows)){
   const r=await mf.dispatchFetch(base+path,{redirect:'manual'});assert.equal(r.status,200,path);const dom=new JSDOM(await r.text());try{const d=dom.window.document;
-   const planned=require('../../deliverables/buyer-roadmap-pairs-61-65/hub-plan.json').hubs[path];assert.equal(d.title,planned?planned.title:p.title,path);assert.equal(d.querySelector('meta[name=description]').content,planned?planned.description:p.description);assert.equal(d.querySelector('link[rel=canonical]').href,base+path);
+   const planned=require('../../deliverables/buyer-roadmap-pairs-61-65/hub-plan.json').hubs[path];
+   // The later brand-head presentation layer intentionally owns brand metadata.
+   const brand=path.match(/^\/(?:brand|es\/(?:brand|marca))\/([^/]+)$/),hub=brand&&CATALOG_BRAND_HUBS[brand[1]];
+   const meta=hub?seo.brandMeta(hub.name,path.startsWith('/es/')):(planned||p);
+   assert.equal(d.title,meta.title,path);assert.equal(d.querySelector('meta[name=description]').content,meta.description,path);assert.equal(d.querySelector('link[rel=canonical]').href,base+path);
    const nav=d.querySelector('[data-organic-growth]');assert.ok(nav,path);assert.ok(!nav.textContent.includes('-'));assert.ok([...d.querySelectorAll('h1')].some(el=>el.textContent===p.heading),path+' H1');
    assert.deepEqual(JSON.parse(d.querySelector('[data-organic-growth-schema]').textContent),p.schema);
    for(const l of p.links){assert.ok(nav.querySelector('a[href="'+l.href+'"]'));targets.add(l.href);}

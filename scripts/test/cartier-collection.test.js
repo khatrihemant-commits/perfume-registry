@@ -22,7 +22,7 @@ test('Cartier is a real bilingual shopping hub with exact catalog links, schema 
 });
 test('Cartier browser hydration preserves the authored heading and metadata rather than generic discount claims',()=>{
  const dom=new JSDOM('<div id="brandHeroWrap"></div><meta id="metaDescription"><meta id="ogTitle"><meta id="ogDescription"><meta id="ogUrl"><link id="canonicalLink">',{url:'https://www.perfumeregistry.com/brand/cartier',runScripts:'outside-only'});
- try{const w=dom.window;w.eval(fs.readFileSync(path.join(root,'assets/config.js'),'utf8'));w.eval(fs.readFileSync(path.join(root,'assets/view.js'),'utf8'));w.escapeHtml=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');w.state={brand:{slug:'',notes:new Set()}};w.brandFilteredList=()=>products;w.renderBrandGrid=()=>{};w.renderBrandHub('cartier');assert.equal(w.document.title,config().BRAND_HUBS.cartier.metaTitle);assert.equal(w.document.querySelector('h1').textContent,'Cartier Perfume & Cologne');assert.match(w.document.querySelector('#brandHeroWrap').textContent,/not Cartier’s official website/);
+ try{const w=dom.window;w.eval(fs.readFileSync(path.join(root,'.generated/catalog-config.js'),'utf8'));w.eval(fs.readFileSync(path.join(root,'assets/view.js'),'utf8'));w.escapeHtml=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');w.state={brand:{slug:'',notes:new Set()}};w.brandFilteredList=()=>products;w.renderBrandGrid=()=>{};w.renderBrandHub('cartier');assert.equal(w.document.title,config().BRAND_HUBS.cartier.metaTitle);assert.equal(w.document.querySelector('h1').textContent,'Cartier Perfume & Cologne');assert.match(w.document.querySelector('#brandHeroWrap').textContent,/not Cartier’s official website/);
  }finally{dom.window.close();}
 });
 

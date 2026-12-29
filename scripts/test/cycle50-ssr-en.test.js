@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{JSDOM}=require('jsdom');
 const paa=require('../lib/brand-paa.cjs'),catalog=require('../../products.json'),policy=require('../../assets/catalog-policy.js'),origin='https://www.perfumeregistry.com',read=p=>fs.readFileSync(p,'utf8');
-function config(){const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(read('assets/config.js'),c);return c.window;}
+function config(){const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(read('.generated/catalog-config.js'),c);return c.window;}
 const c=config(),generated=paa.generate(c.BRAND_HUBS,catalog),aliases={montblanc:'mont-blanc','dolce-gabbana':'dolce-and-gabbana'},routes={window:{}};vm.runInNewContext(read('assets/spanish-routes.js'),routes);
 function nodes(x,t){return !x||typeof x!=='object'?[]:[...(x['@type']===t?[x]:[]),...Object.values(x).flatMap(v=>Array.isArray(v)?v.flatMap(y=>nodes(y,t)):nodes(v,t))];}
 function schemas(d){return [...d.querySelectorAll('script[type="application/ld+json"]')].flatMap(s=>nodes(JSON.parse(s.textContent),'FAQPage'));}

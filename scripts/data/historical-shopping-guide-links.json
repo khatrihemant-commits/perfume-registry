@@ -1,0 +1,98 @@
+{
+  "sourceCommit": "e6d83a0ff91f0b657f7aeb1d6773b2ad9fb0516a",
+  "owners": {
+    "best-mfk-gift": {
+      "historicalSHA256": "3aea5378259ec9204306fb2f4497c8be0b32ab9835b70db3d3945f2e926f2635",
+      "links": [
+        {
+          "href": "/brand/maison-francis-kurkdjian",
+          "label": "Compare Maison Francis Kurkdjian fragrances"
+        },
+        {
+          "href": "/shop/womens-perfume",
+          "label": "Women’s perfume"
+        },
+        {
+          "href": "/shop/unisex-fragrances",
+          "label": "Unisex fragrances"
+        }
+      ]
+    },
+    "gucci-perfume-questions-and-buying-guide": {
+      "historicalSHA256": "1568f759f30f75b832c6b2d4d5064fcf524f59b17dd579ce70ab45c63674592a",
+      "links": [
+        {
+          "href": "/brand/gucci",
+          "label": "Compare Gucci fragrances"
+        },
+        {
+          "href": "/shop/mens-cologne",
+          "label": "Men’s cologne"
+        },
+        {
+          "href": "/shop/womens-perfume",
+          "label": "Women’s perfume"
+        }
+      ]
+    },
+    "is-mfk-authentic-how-to-verify": {
+      "historicalSHA256": "65c728d8260f91449daa1716cb15a74b4c7c66000416ea1f6091441ef27efe7b",
+      "links": [
+        {
+          "href": "/brand/maison-francis-kurkdjian",
+          "label": "Compare Maison Francis Kurkdjian fragrances"
+        },
+        {
+          "href": "/shop/womens-perfume",
+          "label": "Women’s perfume"
+        },
+        {
+          "href": "/shop/unisex-fragrances",
+          "label": "Unisex fragrances"
+        }
+      ]
+    },
+    "top-10-office-safe-fragrances": {
+      "historicalSHA256": "138c155e7864f14e65d6392ee695b3e9d30fa3c0f7c15bfaa6a663fbde5f6e92",
+      "links": [
+        {
+          "href": "/brand/calvin-klein",
+          "label": "Compare Calvin Klein fragrances"
+        },
+        {
+          "href": "/brand/burberry",
+          "label": "Compare Burberry fragrances"
+        },
+        {
+          "href": "/brand/gucci",
+          "label": "Compare Gucci fragrances"
+        },
+        {
+          "href": "/shop/gift-sets",
+          "label": "Fragrance gift sets"
+        },
+        {
+          "href": "/shop/mens-cologne",
+          "label": "Men’s cologne"
+        }
+      ]
+    },
+    "long-lasting-office-fragrances": {
+      "historicalSHA256": "7ba67bc5eb470dd32d55cfba43a5897676435160c0191282d44bfde3eb184468",
+      "links": [
+        {
+          "href": "/brand/prada",
+          "label": "Compare Prada fragrances"
+        },
+        {
+          "href": "/brand/mont-blanc",
+          "label": "Compare Montblanc fragrances"
+        },
+        {
+          "href": "/shop/mens-cologne",
+          "label": "Men’s cologne"
+        }
+      ]
+    }
+  }
+}

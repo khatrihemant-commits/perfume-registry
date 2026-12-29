@@ -4,8 +4,8 @@ These settings apply to the Perfume Registry checkout. GitHub schedules run from
 
 | Workflow | Automatic schedule (UTC) | Expensive work |
 | --- | --- | --- |
-| Update Fragrance Catalog | `17 6 */2 * *` — odd calendar dates at 06:17 | Supplier/identity checks always run. Translation, Node setup/install, catalog build, tests, and publication run only when supplier artifacts change or a manual `force_refresh` is requested. Automatic changed/forced runs use a five-minute core command guard; `full_build=true` explicitly selects the complete editorial build and catalog regression tier. |
-| Search engine submissions | `47 8 * * 1,4` — Monday and Thursday at 08:47 | One runner validates both live sitemaps and attempts English and Spanish Google submissions. The full rendered IndexNow scan is manual opt-in only (`indexnow=true`). |
+| Update Fragrance Catalog | `0 0 * * *` — daily at 00:00 UTC | Supplier/identity checks always run. Translation, Node setup/install, catalog build, tests, and publication run only when supplier artifacts change or a manual `force_refresh` is requested. Automatic changed/forced runs use a five-minute core command guard; `full_build=true` explicitly selects the complete editorial build and catalog regression tier. |
+| Search engine submissions | `0 1 * * *` — daily at 01:00 UTC | One runner validates both live sitemaps and attempts English and Spanish Google submissions. The full rendered IndexNow scan is manual opt-in only (`indexnow=true`). |
 | Storefront regression checks | Pull requests to `main` (docs/Markdown ignored); no automatic push trigger | One production build and the lean CI tier. Full tests and the browser/CLS lab are manual opt-ins. |
 | Production route rendering validation | Pushes to `main` (docs/Markdown ignored) | Bounded live route sample; exhaustive live sweep is manual opt-in. |
 

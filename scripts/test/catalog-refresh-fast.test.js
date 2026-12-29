@@ -14,6 +14,13 @@ test('catalog-only Spanish generator exactly matches every existing source produ
  const result=spanish.mergeShards(path.join(root,'assets/spanish-seo'),catalog,generated,{write:false});assert.equal(result.changed,0);assert.equal(result.updated,0);assert.equal(result.added,0);
 });
 
+test('published Spanish product shards exactly match catalog-backed projections and paired aliases',()=>{
+ const generated=require('../lib/catalog-spanish-products.cjs').records(catalog,translations),seen=new Set(),aliases=new Set();
+ for(let i=0;i<256;i++){const file=path.join(root,'public/assets/spanish-seo',i.toString(16).padStart(2,'0')+'.json'),shard=JSON.parse(fs.readFileSync(file));for(const [key,value] of Object.entries(shard)){if(key.startsWith('/products/')){assert.deepEqual(value,generated.get(key),'Published product drift: '+key);seen.add(key);}else if(key.startsWith('/productos/')){const en='/products/'+key.slice('/productos/'.length);assert.deepEqual(value,generated.get(en),'Published product alias drift: '+key);aliases.add(en);}}}
+ assert.equal(seen.size,catalog.length);assert.deepEqual(aliases,seen);assert.equal(generated.size,seen.size);
+ const unavailable=catalog.find(p=>p.catalog_status==='missing_from_supplier'&&p.orderable===false),product=generated.get('/products/'+unavailable.slug);assert.equal(product.schema.offers.availability,'https://schema.org/OutOfStock');assert.match(product.product.availabilityText,/Agotado/);const bad=structuredClone(product);bad.schema.offers.availability='https://schema.org/InStock';assert.notDeepEqual(bad,product);
+});
+
 test('Spanish merger preserves historical and editorial bytes and merges source/public independently',()=>{
  const dir=fixture();try{
   const current=[{id:'1',slug:'new'}],generated=new Map([['/products/new',record('1','new',{title:'updated'})]]),editorial='  "/guides/editorial" : { "html" : "A } \\" quote", "index":true }';
@@ -79,7 +86,7 @@ test('public product refresh overwrites changed or stale samples with exact depl
 });
 
 test('catalog sitemap pairs reuse verified source links and fall back rather than guessing missing owners',()=>{
- const coverage=require('../sitemap-canonical-coverage.cjs'),pairs=coverage.catalogPairs(root);assert.equal(pairs.length,13870);const lookup=new Map(pairs);assert.equal(lookup.get('/products/'+catalog[0].slug),'/es/productos/'+catalog[0].slug);assert.equal(lookup.get('/discover/scale-index'),'/es/descubrir/scale-index');assert.equal(lookup.get('/guides/compare-fragrance-formats-prices-policies'),'/es/guias/comparar-presentaciones-precios-politicas');
+ const coverage=require('../sitemap-canonical-coverage.cjs'),pairs=coverage.catalogPairs(root);const lookup=new Map(pairs);assert.ok(pairs.length>=13870,'Catalog sitemap pairs fell below the recorded baseline');for(const p of catalog)assert.equal(lookup.get('/products/'+p.slug),'/es/productos/'+p.slug);assert.equal(pairs.filter(([en])=>en.startsWith('/products/')).length,catalog.length);assert.equal(lookup.get('/products/'+catalog[0].slug),'/es/productos/'+catalog[0].slug);assert.equal(lookup.get('/discover/scale-index'),'/es/descubrir/scale-index');assert.equal(lookup.get('/guides/compare-fragrance-formats-prices-policies'),'/es/guias/comparar-presentaciones-precios-politicas');
  const dir=fixture();try{const header='<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',tail='</urlset>';fs.writeFileSync(path.join(dir,'sitemap.xml'),header+'<url><loc>'+base+'/products/new</loc></url>'+tail);fs.writeFileSync(path.join(dir,'sitemap-es.xml'),header+'<url><loc>'+base+'/es/productos/new</loc></url>'+tail);assert.equal(coverage.catalogPairs(dir),null);const key='/products/new';set(dir,'assets/spanish-seo',key,record('1','new'));set(dir,'assets/spanish-seo','/productos/new',record('1','new'));assert.deepEqual(coverage.catalogPairs(dir),[['/fragrance-price-index','/es/indice-precios-perfumes'],['/products/new','/es/productos/new']].sort(([a],[b])=>a.localeCompare(b)));fs.writeFileSync(path.join(dir,'sitemap.xml'),header+'<url><loc>'+base+'/products/new</loc><xhtml:link rel="alternate" hreflang="en" href="'+base+'/products/wrong"/></url>'+tail);assert.throws(()=>coverage.catalogPairs(dir),/Conflicting source sitemap canonical/);}finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
 

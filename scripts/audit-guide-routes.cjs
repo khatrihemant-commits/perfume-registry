@@ -12,7 +12,21 @@ async function audit({dir=path.join(root,'public'),origin}={}){
  const records={};for(let i=0;i<256;i++)Object.assign(records,JSON.parse(fs.readFileSync(path.join(dir,'assets/spanish-seo',i.toString(16).padStart(2,'0')+'.json'),'utf8')));
  const catalogHubRoutes=new Set(JSON.parse(fs.readFileSync(path.join(dir,'hub-content/manifest.json'),'utf8')).hubs.filter(h=>h.count>=12).map(h=>h.es));
  for(const h of require('./lib/curated-collections.cjs').definitions)catalogHubRoutes.add(h.es);
- let checked=0;for(const slug of allSlugs())for(const lang of ['en','es']){
+ let checked=0;const retiredSlugsAudit=new Set(Object.keys(retiredTargets).filter(k=>k.startsWith('/guides/')).map(k=>k.slice(8)));
+ for(const slug of allSlugs())for(const lang of ['en','es']){
+  if(retiredSlugsAudit.has(slug)){
+   const rdata=require('./data/retired-guide-routes.json').find(r=>r.slug===slug);
+   const rurl=lang==='en'?rdata.en:rdata.es,rtarget=retiredTargets[rurl];
+   if(files[lang==='en'?0:1].has(domain+rurl))throw Error('Retired guide still in sitemap: '+rurl);
+   if(origin)for(const method of ['GET','HEAD']){
+    const attempt={url:new URL(rurl,origin).href,method};deployedRequests.push(attempt);
+    const response=await fetch(new URL(rurl,origin),{method,redirect:'manual',signal:AbortSignal.timeout(20000),headers:{'User-Agent':'PerfumeRegistry-Guide-Deployment-Audit/1.0'}});
+    attempt.status=response.status;attempt.contentType=response.headers.get('content-type');attempt.contentLanguage=response.headers.get('content-language');
+    if(response.status!==301||response.headers.get('location')!==new URL(rtarget,origin).href)throw Error('Incorrect retired guide redirect: '+rurl);
+    if(method==='HEAD'&&(await response.text())!=='')throw Error('Redirect HEAD returned a body: '+rurl);
+   }
+   checked++;continue;
+  }
   const url=lang==='en'?'/guides/'+slug:routes['/guides/'+slug];if(!url)throw Error('Missing route: '+slug);
   const own=files[lang==='en'?0:1],other=files[lang==='en'?1:0];
   const withdrawn=require('./withdrawn-guide-manifest.json').includes(slug);

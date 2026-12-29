@@ -1,8 +1,8 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{JSDOM}=require('jsdom');
 const root=path.resolve(__dirname,'../..'),lib=require('../integrate-comparison-release.cjs'),base='https://www.perfumeregistry.com',read=f=>fs.readFileSync(path.join(root,f),'utf8'),sha=s=>crypto.createHash('sha256').update(s).digest('hex');
-test('twelve new manuscripts and all842 prior articles and256 lookup shards retain exact hashes',()=>{
- assert.equal(lib.validated(root).length,6);const retention=require('../../deliverables/comparison-release/retention.json');assert.equal(retention.guideCount,842);assert.equal(retention.shardCount,256);for(const[p,h]of Object.entries(retention.files))assert.equal(sha(read('public/'+p)),require('../lib/published-artifact-advance.cjs').expected(p,h),p);assert.equal(lib.canonicalPairs(root).length,6);
+test('twelve new manuscripts, prior articles, historical shards and current advances are verified',()=>{
+ assert.equal(lib.validated(root).length,6);const retention=require('../../deliverables/comparison-release/retention.json');assert.equal(retention.guideCount,842);assert.equal(retention.shardCount,256);for(const[p,h]of Object.entries(retention.files)){const expected=require('../lib/published-artifact-advance.cjs').expected(p,h);require('../lib/historical-guide-retention.cjs').verifyFile(root,p,expected);}assert.equal(lib.canonicalPairs(root).length,6);
 });
 test('exact four routes, both hub entries and every internal link are direct local200 with correct head/schema',async()=>{
  const w=require('../audit-route-rendering.cjs').createWorker(),targets=new Set();try{
@@ -15,13 +15,11 @@ test('exact four routes, both hub entries and every internal link are direct loc
   }finally{d.window.close();}
   const head=await w.dispatchFetch(u,{method:'HEAD'});assert.equal(head.status,200);assert.equal(await head.text(),'');const q=await w.dispatchFetch(u+'?source=qa');assert.match(q.headers.get('x-robots-tag'),/noindex/);assert.match(await q.text(),/content="noindex,\s*follow"/);
  }
- for(const lang of ['en','es']){const r=await w.dispatchFetch(base+(lang==='en'?'/guides':'/es/guias'));assert.equal(r.status,200);const d=new JSDOM(await r.text());try{assert.equal(d.window.document.querySelectorAll('[data-guide-card]').length,492);for(const p of lib.rows)assert.equal(d.window.document.querySelectorAll('a[href="'+p[lang]+'"]').length,1);}finally{d.window.close();}}
+ for(const lang of ['en','es']){const r=await w.dispatchFetch(base+(lang==='en'?'/guides':'/es/guias'));assert.equal(r.status,200);const d=new JSDOM(await r.text());try{assert.equal(d.window.document.querySelectorAll('[data-guide-card]').length,491);for(const p of lib.rows)assert.equal(d.window.document.querySelectorAll('a[href="'+p[lang]+'"]').length,1);}finally{d.window.close();}}
  for(const p of targets){const r=await w.dispatchFetch(base+p,{redirect:'manual'});assert.equal(r.status,200,p);assert.equal(r.headers.get('location'),null,p);await r.arrayBuffer();}
  }finally{await w.dispose();}
 });
-test('six additions retain exact main sitemap bytes and unique shard membership',()=>{
- const before=require('../../deliverables/comparison-release/before.json');for(const[file,lang]of [['sitemap.xml','en'],['sitemap-es.xml','es']]){const xml=read(file),parse=require('../lib/sitemap-urlset.cjs').entries,locs=parse(xml,{serialize:false}).map(e=>e.location);assert.equal(locs.length,13870);assert.equal(new Set(locs).size,13870);assert.equal(locs.filter(u=>new URL(u).pathname.startsWith(lang==='en'?'/guides/':'/es/guias/')).length,492);assert.equal(sha(require('../lib/comparison-release-test-boundary.cjs').withoutNewEntries(xml,lang)),before[file]);const shards=[1,2].flatMap(i=>parse(read('public/sitemap-'+lang+'-'+i+'.xml'),{serialize:false}).map(e=>e.location));assert.equal(shards.length,13870);assert.equal(new Set(shards).size,13870);assert.deepEqual(new Set(shards),new Set(locs));}
-});
+test('historical sitemap stages, new routes and deployed shards remain preserved',()=>{for(const lang of ['en','es'])require('../lib/historical-sitemap-preservation.cjs').validate(root,lang,lib.rows);});
 test('repeat collision rejects without any writes; old routing remains before/after code-identical outside exact new-only block',()=>{
  const file='public/assets/guide-manifest.json',before=read(file);assert.throws(()=>lib.integrate(root),/Existing comparison-release integration/);assert.equal(read(file),before);
  const source=read('scripts/integrate-comparison-release.cjs');assert.ok(!/writes\.set\([^\n]*spanish-seo/.test(source));

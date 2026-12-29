@@ -2,9 +2,9 @@
   "scope": "Local source/build editorial audit. Owner-supplied priorities, no GSC query/CTR/position export or measured gain.",
   "requestedExtraitPath": "/guides/extrait-de-parfum-vs-elixir-vs-eau-de-parfum",
   "canonicalExtraitUsed": "/guides/extrait-vs-elixir-vs-eau-de-parfum",
-  "guideOwners": 286,
-  "hubReachable": 286,
-  "brandMatchedOwners": 236,
+  "guideOwners": 285,
+  "hubReachable": 285,
+  "brandMatchedOwners": 235,
   "brandNeutralOwners": [
     "longest-lasting-summer-perfumes",
     "top-winter-fragrances-for-women",
@@ -57,7 +57,7 @@
     "coffee-perfume-roasted-beans-or-sweet-latte",
     "musk-names-skin-scent-buying-checklist"
   ],
-  "brandSourcePairs": 51,
+  "brandSourcePairs": 52,
   "rows": [
     {
       "slug": "best-office-colognes-for-men",
@@ -74,6 +74,15 @@
           "esLinkedBefore": true
         },
         {
+          "slug": "jacques-bogart",
+          "en": "/brand/jacques-bogart",
+          "es": "/es/brand/jacques-bogart",
+          "name": "Jacques Bogart",
+          "reason": "exact catalog product already linked in article",
+          "enLinkedBefore": false,
+          "esLinkedBefore": false
+        },
+        {
           "slug": "yves-saint-laurent",
           "en": "/brand/yves-saint-laurent",
           "es": "/es/marca/yves-saint-laurent",
@@ -87,15 +96,6 @@
           "en": "/brand/oscar-de-la-renta",
           "es": "/es/brand/oscar-de-la-renta",
           "name": "Oscar de la Renta",
-          "reason": "exact catalog product already linked in article",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        },
-        {
-          "slug": "lanvin",
-          "en": "/brand/lanvin",
-          "es": "/es/brand/lanvin",
-          "name": "Lanvin",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": false,
           "esLinkedBefore": false
@@ -1618,7 +1618,7 @@
           "en": "/brand/chanel",
           "es": "/es/marca/chanel",
           "name": "Chanel",
-          "reason": "exact catalog product already linked in article",
+          "reason": "explicit brand in guide slug",
           "enLinkedBefore": false,
           "esLinkedBefore": false
         },
@@ -1662,19 +1662,19 @@
           "esLinkedBefore": true
         },
         {
-          "slug": "yves-saint-laurent",
-          "en": "/brand/yves-saint-laurent",
-          "es": "/es/marca/yves-saint-laurent",
-          "name": "Yves Saint Laurent",
+          "slug": "jacques-bogart",
+          "en": "/brand/jacques-bogart",
+          "es": "/es/brand/jacques-bogart",
+          "name": "Jacques Bogart",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": false,
           "esLinkedBefore": false
         },
         {
-          "slug": "oscar-de-la-renta",
-          "en": "/brand/oscar-de-la-renta",
-          "es": "/es/brand/oscar-de-la-renta",
-          "name": "Oscar de la Renta",
+          "slug": "yves-saint-laurent",
+          "en": "/brand/yves-saint-laurent",
+          "es": "/es/marca/yves-saint-laurent",
+          "name": "Yves Saint Laurent",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": false,
           "esLinkedBefore": false
@@ -1934,41 +1934,20 @@
           "esLinkedBefore": true
         },
         {
-          "slug": "yves-saint-laurent",
-          "en": "/brand/yves-saint-laurent",
-          "es": "/es/marca/yves-saint-laurent",
-          "name": "Yves Saint Laurent",
+          "slug": "jacques-bogart",
+          "en": "/brand/jacques-bogart",
+          "es": "/es/brand/jacques-bogart",
+          "name": "Jacques Bogart",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": false,
           "esLinkedBefore": false
         },
         {
-          "slug": "oscar-de-la-renta",
-          "en": "/brand/oscar-de-la-renta",
-          "es": "/es/brand/oscar-de-la-renta",
-          "name": "Oscar de la Renta",
+          "slug": "yves-saint-laurent",
+          "en": "/brand/yves-saint-laurent",
+          "es": "/es/marca/yves-saint-laurent",
+          "name": "Yves Saint Laurent",
           "reason": "exact catalog product already linked in article",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        }
-      ],
-      "brandNeutral": false,
-      "hubReachableBefore": {
-        "en": true,
-        "es": true
-      }
-    },
-    {
-      "slug": "difference-between-edt-edp-parfum",
-      "en": "/guides/difference-between-edt-edp-parfum",
-      "es": "/es/guias/diferencias-entre-edt-edp-y-parfum",
-      "sources": [
-        {
-          "slug": "versace",
-          "en": "/brand/versace",
-          "es": "/es/marca/versace",
-          "name": "Versace",
-          "reason": "existing editorial relatedBrandUrl; explicit aliases canonicalized",
           "enLinkedBefore": false,
           "esLinkedBefore": false
         }
@@ -6094,19 +6073,19 @@
           "esLinkedBefore": true
         },
         {
-          "slug": "hugo-boss",
-          "en": "/brand/hugo-boss",
-          "es": "/es/marca/hugo-boss",
-          "name": "Hugo Boss",
+          "slug": "calvin-klein",
+          "en": "/brand/calvin-klein",
+          "es": "/es/marca/calvin-klein",
+          "name": "Calvin Klein",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": true,
           "esLinkedBefore": true
         },
         {
-          "slug": "calvin-klein",
-          "en": "/brand/calvin-klein",
-          "es": "/es/marca/calvin-klein",
-          "name": "Calvin Klein",
+          "slug": "elizabeth-arden",
+          "en": "/brand/elizabeth-arden",
+          "es": "/es/brand/elizabeth-arden",
+          "name": "Elizabeth Arden",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": true,
           "esLinkedBefore": true
@@ -6289,6 +6268,15 @@
           "esLinkedBefore": false
         },
         {
+          "slug": "jacques-bogart",
+          "en": "/brand/jacques-bogart",
+          "es": "/es/brand/jacques-bogart",
+          "name": "Jacques Bogart",
+          "reason": "exact catalog product already linked in article",
+          "enLinkedBefore": false,
+          "esLinkedBefore": false
+        },
+        {
           "slug": "oscar-de-la-renta",
           "en": "/brand/oscar-de-la-renta",
           "es": "/es/brand/oscar-de-la-renta",
@@ -6378,15 +6366,6 @@
       "es": "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026",
       "sources": [
         {
-          "slug": "riiffs",
-          "en": "/brand/riiffs",
-          "es": "/es/brand/riiffs",
-          "name": "Riiffs",
-          "reason": "exact catalog product already linked in article",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        },
-        {
           "slug": "paris-corner",
           "en": "/brand/paris-corner",
           "es": "/es/brand/paris-corner",
@@ -6409,6 +6388,15 @@
           "en": "/brand/khadlaj",
           "es": "/es/brand/khadlaj",
           "name": "Khadlaj",
+          "reason": "exact catalog product already linked in article",
+          "enLinkedBefore": false,
+          "esLinkedBefore": false
+        },
+        {
+          "slug": "armaf",
+          "en": "/brand/armaf",
+          "es": "/es/marca/armaf",
+          "name": "Armaf",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": false,
           "esLinkedBefore": false
@@ -7022,7 +7010,7 @@
       },
       "after": {
         "title": "Fragrance Guides: Compare Editions & Verify Listings",
-        "description": "Browse 286 guides by brand and edition. Check listings and evidence limits. Free US shipping at $50.00+; $7.95 under $50.00."
+        "description": "Browse 285 guides by brand and edition. Check listings and evidence limits. Free US shipping at $50.00+; $7.95 under $50.00."
       }
     },
     {
@@ -7034,7 +7022,7 @@
       },
       "after": {
         "title": "Guías de perfumes: comparar versiones y comprobar fichas",
-        "description": "Explora 286 guías por marca y edición. Comprueba fichas y límites. Envío EE. UU.: gratis $50.00+; $7.95 por debajo."
+        "description": "Explora 285 guías por marca y edición. Comprueba fichas y límites. Envío EE. UU.: gratis $50.00+; $7.95 por debajo."
       }
     }
   ]

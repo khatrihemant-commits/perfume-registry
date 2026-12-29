@@ -1,5 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom');
+const {retired,liveSlugs}=require('./live-guide-slugs.cjs');
 const root=path.resolve(__dirname,'../..'),read=f=>fs.readFileSync(path.join(root,f),'utf8'),tick=()=>new Promise(r=>setTimeout(r,180));
 function analytics(url='/products/a',store){const dom=new JSDOM('<!doctype html><p>Analytics mock</p>',{url:'https://example.test'+url,runScripts:'outside-only'}),w=dom.window,events=[];if(store)for(const [k,v]of Object.entries(store))w.localStorage.setItem(k,v);w.gtag=(...args)=>events.push(args);w.trackEvent=(event,p)=>w.gtag('event',event,p);w.cart={a:2};w.state={byId:{a:{id:'a',name:'Exact tester 3.4 oz',price:20}}};w.eval(read('assets/ecommerce.js'));return {dom,w,events};}
 test('Cycle40 four GA4 payloads have item arrays; repeated renders dedup but A -> shop -> A counts a new view',()=>{
@@ -45,10 +46,10 @@ test('Cycle40 real gateway purchase dispatcher emits GA4 items and one Ads conve
  const {dom,w,events}=analytics();try{w.setInterval=()=>0;w.eval(read('assets/checkout-gateways.js'));w.fireMultiPixelPurchase('stripe-inline',40,[{id:'a',name:'Exact Tester',price:20,quantity:2}]);w.fireMultiPixelPurchase('stripe-inline',40,[{id:'a',name:'Exact Tester',price:20,quantity:2}]);w.trackEvent('purchase',{transaction_id:'stripe-inline',value:40,items:[{id:'a',price:20,quantity:2}]});assert.equal(events.filter(e=>e[1]==='purchase').length,1);assert.equal(events.filter(e=>e[1]==='conversion').length,1);const i=events.find(e=>e[1]==='purchase')[2].items[0];assert.deepEqual(JSON.parse(JSON.stringify(i)),{item_id:'a',item_name:'Exact Tester',price:20,currency:'USD',quantity:2});}finally{dom.window.close();}
 });
 test('Cycle40 generated article language links work in both directions across the full guide library',()=>{
- const {load,allSlugs}=require('../generate-citation-guides.cjs'),routes=require('../spanish-route-map.json');let count=0;for(const slug of allSlugs()){
+ const {load,allSlugs}=require('../generate-citation-guides.cjs'),routes=require('../spanish-route-map.json');let count=0;for(const slug of liveSlugs()){
   const en=read('public/guide-content/'+slug+'.html'),es=read('public/guide-content-es/'+slug+'.html');
   assert.ok(en.includes('href="'+routes['/guides/'+slug]+'"'),slug+' EN->ES');assert.ok(es.includes('href="/guides/'+slug+'"'),slug+' ES->EN');assert.match(en,/<html lang="en">/);assert.match(es,/<html lang="es">/);count++;
- }assert.equal(count,Object.keys(load()).length);
+ }assert.equal(count,Object.keys(load()).length-retired.size);
 });
 test('Cycle40 Stripe processing request, Elements and confirm arguments remain byte-identical to Cycle39',()=>{
  const s=read('assets/checkout-gateways.js'),hash=require('node:crypto').createHash;

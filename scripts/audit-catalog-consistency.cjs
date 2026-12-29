@@ -4,13 +4,21 @@ const fs=require('node:fs'),{JSDOM}=require('jsdom');
 const {products:merchantProducts,inspect:inspectMerchant}=require('./audit-merchant-schema.cjs');
 const origin=process.env.AUDIT_ORIGIN||'https://www.perfumeregistry.com';
 async function get(route){const r=await fetch(origin+route,{signal:AbortSignal.timeout(30000),headers:{'Cache-Control':'no-cache'}});if(!r.ok)throw Error(route+': HTTP '+r.status);return r.text();}
+const xml=text=>new JSDOM(text,{contentType:'application/xml'}).window.document;
+// The deployed sitemap is an index of shards; return every page URL behind it.
+async function sitemapUrls(route,depth=0){
+ const doc=xml(await get(route)),root=doc.documentElement.localName,locs=[...doc.getElementsByTagName('loc')].map(n=>n.textContent.trim());
+ if((root!=='urlset'&&root!=='sitemapindex')||!locs.length)throw Error(route+': missing XML sitemap URLs');
+ if(root==='urlset')return locs;
+ if(depth>2)throw Error(route+': sitemap index nested too deeply');
+ return (await Promise.all(locs.map(loc=>sitemapUrls(new URL(loc).pathname,depth+1)))).flat();
+}
 (async()=>{
  const results=[];
  try{
-  const [listing,full,feed,robots,enMap,esMap]=await Promise.all(['/catalog/page/1','/llms-full.txt','/feed.xml','/robots.txt','/sitemap.xml','/sitemap-es.xml'].map(get));
-  const xml=text=>{const dom=new JSDOM(text,{contentType:'application/xml'});return dom.window.document;};
-  const feedDoc=xml(feed),english=xml(enMap),spanish=xml(esMap);
-  if(!english.querySelector('urlset')||!spanish.querySelector('urlset'))throw Error('Missing XML sitemap urlset');
+  const [listing,full,feed,robots]=await Promise.all(['/catalog/page/1','/llms-full.txt','/feed.xml','/robots.txt'].map(get));
+  const [english,spanish]=(await Promise.all(['/sitemap.xml','/sitemap-es.xml'].map(route=>sitemapUrls(route)))).map(urls=>new Set(urls));
+  const feedDoc=xml(feed);
   if(!/User-agent: \*/.test(robots))throw Error('Missing wildcard robots group');
   const directory=new JSDOM(listing).window.document;
   const links=[...directory.querySelectorAll('li a[href^="/products/"]')].slice(0,3);
@@ -38,7 +46,7 @@ async function get(route){const r=await fetch(origin+route,{signal:AbortSignal.t
    const item=[...feedDoc.querySelectorAll('item')].find(x=>x.getElementsByTagName('g:link')[0]?.textContent===origin+en);
    if(Number(item?.getElementsByTagName('g:price')[0]?.textContent.split(' ')[0])!==listed)errors.push('Feed price differs');
    if(!full.includes('$'+listed.toFixed(2)+' | '+origin+en+' | '+origin+es))errors.push('Bilingual catalog price/URLs differ');
-   if(!english.documentElement.textContent.includes(origin+en)||!spanish.documentElement.textContent.includes(origin+es))errors.push('Product missing from sitemap');
+   if(!english.has(origin+en)||!spanish.has(origin+es))errors.push('Product missing from sitemap');
    results.push({route:en,price:listed,errors});
   }
   if(!links.length)throw Error('Directory has no product links');

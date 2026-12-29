@@ -1,5 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {retired,liveSlugs}=require('./live-guide-slugs.cjs');
 const {JSDOM}=require('jsdom'),{allSlugs}=require('../generate-citation-guides.cjs'),routes=require('../spanish-route-map.json');
 const root=path.resolve(__dirname,'../..'),base='https://www.perfumeregistry.com';let canonical;function pairs(){return canonical||(canonical=require('../sitemap-canonical-coverage.cjs').canonicalPairs(root));}
 for(const [lang,file]of [['en','sitemap.xml'],['es','sitemap-es.xml']])test(file+' contains every canonical '+lang+' guide exactly once with reciprocal alternates',()=>{
@@ -7,7 +8,7 @@ for(const [lang,file]of [['en','sitemap.xml'],['es','sitemap-es.xml']])test(file
  assert.equal(doc.documentElement.namespaceURI,'http://www.sitemaps.org/schemas/sitemap/0.9');
  const guideNodes=[...doc.getElementsByTagNameNS('http://www.sitemaps.org/schemas/sitemap/0.9','url')].filter(n=>/^https:\/\/www\.perfumeregistry\.com\/(?:guides\/|es\/(?:guias|guides)\/)/.test(n.getElementsByTagName('loc')[0]?.textContent||''));
  const guidePairs=pairs().filter(([en,es])=>en.startsWith('/guides/')&&/^\/es\/(?:guias|guides)\//.test(es)),expected=guidePairs.map(pair=>base+pair[lang==='en'?0:1]).sort();
- for(const slug of allSlugs().filter(s=>!require('../withdrawn-guide-manifest.json').includes(s)))assert.ok(expected.includes(base+(lang==='en'?'/guides/'+slug:routes['/guides/'+slug])),slug);
+ for(const slug of liveSlugs().filter(s=>!require('../withdrawn-guide-manifest.json').includes(s)))assert.ok(expected.includes(base+(lang==='en'?'/guides/'+slug:routes['/guides/'+slug])),slug);
  const actual=guideNodes.map(n=>n.getElementsByTagName('loc')[0].textContent).sort();assert.deepEqual(actual,expected);assert.equal(new Set(actual).size,expected.length);
  for(const n of guideNodes){const loc=n.getElementsByTagName('loc')[0].textContent,pair=guidePairs.find(p=>loc===base+p[lang==='en'?0:1]);assert.ok(pair,loc);
   const links=[...n.getElementsByTagNameNS('http://www.w3.org/1999/xhtml','link')];assert.equal(links.length,3);

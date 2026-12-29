@@ -52,15 +52,15 @@
         "kind": "hub"
       },
       {
-        "en": "/discover/scale-cycle68-under-100",
-        "es": "/es/descubrir/scale-cycle68-under-100",
-        "key": "scale-cycle68-under-100",
-        "kind": "hub"
-      },
-      {
         "en": "/discover/price-25-50",
         "es": "/es/descubrir/price-25-50",
         "key": "price-25-50",
+        "kind": "hub"
+      },
+      {
+        "en": "/discover/scale-cycle68-under-100",
+        "es": "/es/descubrir/scale-cycle68-under-100",
+        "key": "scale-cycle68-under-100",
         "kind": "hub"
       },
       {

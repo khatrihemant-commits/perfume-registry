@@ -1,0 +1,11 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),zlib=require('node:zlib'),crypto=require('node:crypto'),catalog=require('../../products.json');
+const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+test('catalog integration advances exactly the 68 supplier-missing records and preserves every other catalog field',()=>{
+ const bytes=fs.readFileSync('scripts/data/catalog-integration-spanish.json.gz');assert.equal(sha(bytes),'fd331a074ea52efd3cac49404fda43cdec5cd38349760451e2ab1b01ab89b057');const proof=JSON.parse(zlib.gunzipSync(bytes));assert.equal(sha(JSON.stringify(catalog)),proof.catalogAfter);assert.equal(proof.unavailable.length,68);const before=structuredClone(catalog),byId=new Map(before.map(p=>[String(p.id),p])),seen=new Set();for(const {id,old} of proof.unavailable){assert.ok(!seen.has(id));seen.add(id);const p=byId.get(id);assert.ok(p);assert.equal(p.catalog_status,'missing_from_supplier');assert.equal(p.orderable,false);assert.equal(p.in_stock,false);assert.equal(p.availability,'out_of_stock');assert.equal(old.catalog_status,'active_feed');assert.equal(old.orderable,true);for(const key of ['catalog_status','orderable','in_stock','availability']){delete p[key];if(Object.hasOwn(old,key))p[key]=old[key];}}// Preserve original property order as JSON object order is part of the catalog hash.
+ const original=proof.oldOrder.map(id=>{const p=byId.get(id),current=catalog.find(x=>x.id===id);assert.ok(p&&current);return Object.fromEntries(Object.keys(current).filter(k=>Object.hasOwn(p,k)).map(k=>[k,p[k]]));});assert.equal(new Set(proof.oldOrder).size,catalog.length);
+ assert.equal(sha(JSON.stringify(original)),proof.catalogBefore,'Integrated catalog changed beyond the reviewed availability transitions');
+});
+test('integrated index boundary permits only the two authenticated catalog-derived blocks',()=>{
+ const restore=require('../lib/catalog-integration-index.cjs').restore,source=fs.readFileSync('index.html','utf8'),restored=restore(source);assert.notEqual(restored,source);assert.equal(restore(restored),restored);assert.throws(()=>restore(source.replace('id="categoryGrid"','id="unexpectedGrid"')),/Unreviewed integrated index change/);assert.throws(()=>restore(source+'\n<!-- unreviewed -->'),/Unreviewed integrated index change/);
+});

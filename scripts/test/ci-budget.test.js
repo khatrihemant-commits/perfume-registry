@@ -5,12 +5,12 @@ const workflows=Object.fromEntries(fs.readdirSync(dir).filter(n=>n.endsWith('.ym
 test('all workflows parse, have bounded jobs/caches and safe revision concurrency',()=>{
  for(const [name,w]of Object.entries(workflows)){
   assert.ok(w.concurrency,name);
-  if(!['auto-index.yml','update-catalog.yml'].includes(name)){
+  if(!['auto-index.yml','update-catalog.yml','daily-guide.yml'].includes(name)){
    assert.match(w.concurrency.group,/github.run_id/,name);
    assert.match(w.concurrency['cancel-in-progress'],/github.ref != 'refs\/heads\/main'/,name);
   }else {assert.match(w.concurrency.group,/github.ref/,name);assert.match(w.concurrency['cancel-in-progress'],/github.ref != 'refs\/heads\/main'/,name);}
   for(const [jobName,job]of Object.entries(w.jobs)){
-   const cap=(name==='regression-checks.yml'&&jobName==='regression')||(name==='auto-index.yml'&&jobName==='indexnow')||(name==='update-catalog.yml'&&jobName==='update-catalog')?35:15;
+   const cap=(name==='regression-checks.yml'&&jobName==='regression')||(name==='auto-index.yml'&&jobName==='indexnow')||(name==='update-catalog.yml'&&jobName==='update-catalog')||(name==='daily-guide.yml'&&jobName==='daily-guide')?35:15;
    if(name==='auto-index.yml'&&jobName==='indexnow')assert.equal(job.if,"github.event_name == 'workflow_dispatch' && inputs.indexnow");
    assert.ok(job['timeout-minutes']<=cap,name+' / '+jobName);
    const steps=job.steps;
@@ -25,15 +25,18 @@ test('automatic events avoid duplicate CI builds, browser labs, daily sweeps and
  assert.equal(regression.jobs.regression.steps.filter(s=>s.run==='bash build.sh').length,1);
  for(const name of ['ai-crawlability','crawl-availability','ranked-product-monitor'])assert.deepEqual(Object.keys(workflows[name+'.yml'].on),['workflow_dispatch'],name);
  for(const w of Object.values(workflows))for(const trigger of ['push','pull_request'])if(w.on[trigger])assert.deepEqual(w.on[trigger]['paths-ignore'],['**/*.md','docs/**']);
- const catalog=workflows['update-catalog.yml'];assert.deepEqual(catalog.on.schedule,[{cron:'17 6 */2 * *'}]);
+ const catalog=workflows['update-catalog.yml'];assert.deepEqual(catalog.on.schedule,[{cron:'0 0 * * *'}]);
  assert.equal(catalog.on.workflow_dispatch.inputs.force_refresh.default,false);
- assert.deepEqual(workflows['auto-index.yml'].on.schedule,[{cron:'47 8 * * 1,4'}]);
+ assert.deepEqual(workflows['auto-index.yml'].on.schedule,[{cron:'0 1 * * *'}]);
  const route=workflows['route-validation.yml'];assert.equal(route.on.workflow_dispatch.inputs.full_audit.default,false);
  assert.ok(!route.jobs['validate-production'].steps.some(s=>/chromium|playwright/.test(s.run||'')));
 });
 test('historical retention advances only the two reviewed workflow revisions',()=>{
  const boundary=require('../lib/workflow-retention-boundary.cjs'),pins=require('../data/workflow-retention-boundary.json');
- for(const [file,pin] of Object.entries(pins)){const source=fs.readFileSync(path.join(root,file));assert.equal(boundary.verify(file,source),source);assert.equal(boundary.expected(file,pin.beforeSHA256),pin.afterSHA256);assert.throws(()=>boundary.verify(file,Buffer.concat([source,Buffer.from('\n# unrelated\n')])));assert.throws(()=>boundary.expected(file,'wrong historical pin'));}
+ for(const [file,pin] of Object.entries(pins)){assert.equal(boundary.expected(file,pin.beforeSHA256),pin.afterSHA256);assert.throws(()=>boundary.expected(file,'wrong historical pin'));
+  // Current bytes are locked for workflows only: catalog data such as Spanish SEO shards changes on every refresh.
+  if(!file.startsWith('.github/workflows/'))continue;
+  const source=fs.readFileSync(path.join(root,file));assert.equal(boundary.verify(file,source),source);assert.throws(()=>boundary.verify(file,Buffer.concat([source,Buffer.from('\n# unrelated\n')])));}
  assert.equal(boundary.expected('other.txt','historical'),'historical');
 });
 test('test tiers have real unique files and preserve commerce, localization and schema safeguards',()=>{

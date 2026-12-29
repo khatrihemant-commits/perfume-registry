@@ -3,8 +3,7 @@ name: Search engine submissions
 # Manual runs retain exact-deployment gating and accepted-baseline safety.
 on:
   schedule:
-    # Monday and Thursday at 08:47 UTC; no automatic rendered build.
-    - cron: '47 8 * * 1,4'
+    - cron: '0 1 * * *'
   workflow_dispatch:
     inputs:
       indexnow:

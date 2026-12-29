@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{JSDOM}=require('jsdom');
 const read=p=>fs.readFileSync(p,'utf8'),paa=require('../lib/brand-paa.cjs'),policy=require('../lib/store-policy-schema.cjs'),unit=require('../../assets/product-unit-value.js'),catalog=require('../../products.json'),facts=require('../../assets/brand-paa-facts.json');
-const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(read('assets/config.js'),c);
+const c={window:{},document:{getElementById(){},addEventListener(){}}};vm.runInNewContext(read('.generated/catalog-config.js'),c);
 
 test('Cycle53 search and retrieval robots groups allow all canonical hubs, product and sitemap routes',()=>{
  const allowed=require('../audit-post-merge.cjs').robotsAllowed;assert.equal(typeof allowed,'function');const text=read('robots.txt');
@@ -41,7 +41,7 @@ test('Cycle53 actual Worker brand SSR succeeds with product catalog asset access
 
 test('Cycle53 EN/ES hydration keeps the verified main collection and deduplicates route schemas',()=>{
  const slug='chanel',page=JSON.parse(read('public/assets/brand-pages/'+slug+'.json'));
- for(const es of [false,true]){const dom=new JSDOM('<head><script type="application/ld+json">'+page.schemaJSON+'</script></head><body></body>',{url:'https://www.perfumeregistry.com'+(es?'/es/marca/':'/brand/')+slug,runScripts:'outside-only'});try{const w=dom.window;w.eval(read('assets/config.js'));w.eval(read('assets/spanish-routes.js'));w.eval(read('assets/collection-schema.js'));for(let i=0;i<2;i++)w.injectCollectionSchema('brand',slug,'Chanel',catalog);const graphs=[...w.document.querySelectorAll('script[type="application/ld+json"]')].flatMap(el=>JSON.parse(el.textContent)['@graph']||[]),collections=graphs.filter(n=>n['@type']==='CollectionPage'),lists=graphs.filter(n=>n['@type']==='ItemList');assert.equal(collections.length,1);assert.equal(lists.length,1);assert.equal(lists[0].numberOfItems,0);assert.equal(collections[0].mainEntity['@id'],lists[0]['@id']);assert.equal(collections[0].inLanguage,es?'es':'en');assert.equal(graphs.filter(n=>n['@type']==='FAQPage').length,1);}finally{dom.window.close();}}
+ for(const es of [false,true]){const dom=new JSDOM('<head><script type="application/ld+json">'+page.schemaJSON+'</script></head><body></body>',{url:'https://www.perfumeregistry.com'+(es?'/es/marca/':'/brand/')+slug,runScripts:'outside-only'});try{const w=dom.window;w.eval(read('.generated/catalog-config.js'));w.eval(read('assets/spanish-routes.js'));w.eval(read('assets/collection-schema.js'));for(let i=0;i<2;i++)w.injectCollectionSchema('brand',slug,'Chanel',catalog);const graphs=[...w.document.querySelectorAll('script[type="application/ld+json"]')].flatMap(el=>JSON.parse(el.textContent)['@graph']||[]),collections=graphs.filter(n=>n['@type']==='CollectionPage'),lists=graphs.filter(n=>n['@type']==='ItemList');assert.equal(collections.length,1);assert.equal(lists.length,1);assert.equal(lists[0].numberOfItems,0);assert.equal(collections[0].mainEntity['@id'],lists[0]['@id']);assert.equal(collections[0].inLanguage,es?'es':'en');assert.equal(graphs.filter(n=>n['@type']==='FAQPage').length,1);}finally{dom.window.close();}}
 });
 
 test('Cycle53 EN/ES initial PDP category and offer facts preserve the established listing policy',async()=>{

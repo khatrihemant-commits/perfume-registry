@@ -7,7 +7,7 @@ const en='https://www.perfumeregistry.com/sitemap.xml',es='https://www.perfumere
 test('manual submissions gate rendered delta on fresh build and preserve accepted baseline ordering',()=>{
  const w=workflow();
  assert.deepEqual(Object.keys(w.on),['schedule','workflow_dispatch']);
- assert.deepEqual(w.on.schedule,[{cron:'47 8 * * 1,4'}]);
+ assert.deepEqual(w.on.schedule,[{cron:'0 1 * * *'}]);
  assert.equal(w.on.workflow_dispatch.inputs.indexnow.default,false);
  assert.equal(w.jobs.indexnow.steps.find(s=>s.name==='Wait for this revision to be live').if,"github.event_name == 'workflow_dispatch' && inputs.indexnow");
  const steps=w.jobs.indexnow.steps,find=n=>steps.findIndex(s=>s.name===n);

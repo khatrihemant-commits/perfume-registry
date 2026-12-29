@@ -14,14 +14,16 @@ test('all generated Spanish articles survive real Worker GET/HEAD without SPA hy
   if(p.startsWith('/guide-content-es/')){
    if(fault==='missing')return new Response('missing',{status:404});
    if(fault==='spa')return new Response('<html lang="es"><body>SPA fallback</body></html>',{headers:{'Content-Type':'text/html'}});
-   let file=path.join(temp,p.split('/').pop()+'.html');if(fault==='wrong-guide')file=path.join(temp,'index.html');
+   let file=path.join(temp,(p.split('/').pop()||'index')+'.html');if(fault==='wrong-guide')file=path.join(temp,'index.html');
    return new Response(fs.readFileSync(file),{headers:{'Content-Type':'text/html'}});
   }
+  if(p==='/assets/organic-growth-hubs.json')return new Response(read(p.slice(1)),{headers:{'Content-Type':'application/json'}});
   throw Error('Unexpected shell/SPA fetch: '+p);
  }}});
  try{
   for(const slug of allSlugs()){
    const canonical=routes['/guides/'+slug];
+   if(!canonical){assert.ok(require('../data/retired-guide-routes.json').some(r=>r.slug===slug),slug);continue;}
    for(const method of ['GET','HEAD']){
     const response=await mf.dispatchFetch('https://www.perfumeregistry.com'+canonical,{method,redirect:'manual'});if(require('../retired-guide-redirects.json')[canonical]){assert.equal(response.status,301);assert.equal(new URL(response.headers.get('location')).pathname,require('../retired-guide-redirects.json')[canonical]);continue;}assert.equal(response.status,200,canonical);assert.equal(response.headers.get('content-language'),'es');assert.equal(response.headers.get('x-guide-content'),'spanish-static-v1');
     const html=await response.text();if(method==='HEAD'){assert.equal(html,'');continue;}

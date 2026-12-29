@@ -1,0 +1,152 @@
+name: Daily guides
+
+# Publishes pre-written EN+ES guides from scripts/data/daily-guides-queue.json
+# into scripts/data/daily-guides.json — 5 per day, no model API at runtime
+# (the old Groq engine schedule is retired; tools/daily-guide.mjs is unused).
+# Committing to main triggers the normal build/deploy path, and the final
+# step verifies the new guide URLs are live. If the queue runs dry the
+# publisher exits non-zero and this run fails visibly.
+#
+# Schedule: about 8:07 AM America/New_York (12:07/13:07 UTC crons cover
+# EDT/EST). GitHub frequently starts schedule runs 5-10 hours late, so the
+# guard must NOT demand an exact New York hour — it publishes whenever the
+# current New York date has no guides yet (late is fine; the date check, in
+# both the guard and the publisher, guarantees exactly one batch per day).
+# A 21:07 UTC fallback cron covers days when both morning runs are dropped.
+
+on:
+  schedule:
+    - cron: '7 12 * * *'
+    - cron: '7 13 * * *'
+    - cron: '7 21 * * *'
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'Guides to publish this run (default 5)'
+        required: false
+        default: '5'
+      dry_run:
+        description: 'Dry run: validate and list what would publish, change nothing'
+        required: false
+        type: boolean
+        default: false
+      force:
+        description: 'Publish even if guides for today already exist'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-guide-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  daily-guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+
+      - run: npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
+
+      - name: Guard (once per New York day, delay-tolerant)
+        id: guard
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            TODAY="$(TZ=America/New_York date +%F)"
+            if grep -q "\"date\": \"$TODAY\"" scripts/data/daily-guides.json 2>/dev/null; then
+              echo "Guides already published today ($TODAY); skipping."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Publish queued guides
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          COUNT: ${{ inputs.count || '5' }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          FORCE: ${{ inputs.force && '1' || '' }}
+        run: |
+          ARGS="--count=${COUNT:-5}"
+          [ -n "$DRY_RUN" ] && ARGS="$ARGS --dry-run"
+          [ -n "$FORCE" ] && ARGS="$ARGS --force"
+          node scripts/publish-daily-guide-queue.cjs $ARGS
+
+      - name: Validate published set
+        if: steps.guard.outputs.skip != 'true' && !inputs.dry_run
+        run: node scripts/generate-daily-guides.cjs --check
+
+      - name: Commit published guides (queue + daily data only, with retry)
+        if: steps.guard.outputs.skip != 'true' && !inputs.dry_run
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Preserve the just-published data files across any fetch/reset, then
+          # refresh the root sitemaps onto the FRESH copies (the catalog bot may
+          # have pushed in between; its product URLs must never be reverted).
+          cp scripts/data/daily-guides.json /tmp/daily-guides.json
+          cp scripts/data/daily-guides-queue.json /tmp/daily-guides-queue.json
+          for attempt in 1 2 3; do
+            git fetch origin
+            git reset --hard origin/${{ github.ref_name }}
+            cp /tmp/daily-guides.json scripts/data/daily-guides.json
+            cp /tmp/daily-guides-queue.json scripts/data/daily-guides-queue.json
+            node scripts/generate-daily-guides.cjs
+            git add scripts/data/daily-guides.json scripts/data/daily-guides-queue.json sitemap.xml sitemap-es.xml
+            if git diff --cached --quiet; then
+              echo "Nothing new to commit."
+              break
+            fi
+            TODAY="$(TZ=America/New_York date +%F)"
+            SLUGS=$(TODAY="$TODAY" node -e "const d=require('./scripts/data/daily-guides.json');console.log(d.filter(g=>g.date===process.env.TODAY).map(g=>g.slug).join(', ')||'(today)')")
+            git commit -m "Publish queued daily guides $TODAY: $SLUGS"
+            if git push origin HEAD:${{ github.ref_name }}; then
+              echo "Pushed."
+              break
+            fi
+            echo "Push race on attempt $attempt; retrying after fetch..."
+            sleep 10
+          done
+
+      - name: Verify live guide URLs (main only)
+        if: github.ref == 'refs/heads/main' && steps.guard.outputs.skip != 'true' && !inputs.dry_run
+        run: |
+          TODAY="$(TZ=America/New_York date +%F)"
+          URLS=$(TODAY="$TODAY" node -e "const d=require('./scripts/data/daily-guides.json');for(const g of d.filter(x=>x.date===process.env.TODAY)){console.log('https://www.perfumeregistry.com/guides/'+g.slug);console.log('https://www.perfumeregistry.com/es/guias/'+g.esSlug);}")
+          if [ -z "$URLS" ]; then
+            echo "::error::No guides dated $TODAY found to verify."
+            exit 1
+          fi
+          FAIL=0
+          for u in $URLS; do
+            CODE=000
+            for i in $(seq 1 40); do
+              CODE=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 "$u" || echo 000)
+              [ "$CODE" = "200" ] && break
+              echo "$u not live yet (HTTP $CODE), retry $i/40 in 30s..."
+              sleep 30
+            done
+            if [ "$CODE" != "200" ]; then
+              echo "::error::$u returned HTTP $CODE after ~20 minutes."
+              FAIL=1
+            else
+              echo "LIVE $u"
+            fi
+          done
+          exit $FAIL
