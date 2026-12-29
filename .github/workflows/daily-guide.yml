@@ -7,16 +7,18 @@ name: Daily guides
 # step verifies the new guide URLs are live. If the queue runs dry the
 # publisher exits non-zero and this run fails visibly.
 #
-# Schedule: about 8:07 AM America/New_York. GitHub cron is UTC-only and New
-# York observes DST, so two crons fire (12:07 and 13:07 UTC) and the guard
-# step only proceeds when the New York hour is 08 — exactly one run publishes
-# per day, year-round. The publisher also exits cleanly if today's guides
-# were already published (e.g. after long schedule delays).
+# Schedule: about 8:07 AM America/New_York (12:07/13:07 UTC crons cover
+# EDT/EST). GitHub frequently starts schedule runs 5-10 hours late, so the
+# guard must NOT demand an exact New York hour — it publishes whenever the
+# current New York date has no guides yet (late is fine; the date check, in
+# both the guard and the publisher, guarantees exactly one batch per day).
+# A 21:07 UTC fallback cron covers days when both morning runs are dropped.
 
 on:
   schedule:
     - cron: '7 12 * * *'
     - cron: '7 13 * * *'
+    - cron: '7 21 * * *'
   workflow_dispatch:
     inputs:
       count:
@@ -59,18 +61,12 @@ jobs:
 
       - run: npm ci --prefix scripts --include=dev --ignore-scripts --no-audit --no-fund
 
-      - name: Guard (8 AM New York twin-cron + once-per-day)
+      - name: Guard (once per New York day, delay-tolerant)
         id: guard
         env:
           EVENT: ${{ github.event_name }}
         run: |
           if [ "$EVENT" = "schedule" ]; then
-            NYHOUR="$(TZ=America/New_York date +%H)"
-            if [ "$NYHOUR" != "08" ]; then
-              echo "New York hour is $NYHOUR (DST twin run); skipping."
-              echo "skip=true" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
             TODAY="$(TZ=America/New_York date +%F)"
             if grep -q "\"date\": \"$TODAY\"" scripts/data/daily-guides.json 2>/dev/null; then
               echo "Guides already published today ($TODAY); skipping."
