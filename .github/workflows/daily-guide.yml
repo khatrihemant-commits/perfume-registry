@@ -136,14 +136,14 @@ jobs:
           FAIL=0
           for u in $URLS; do
             CODE=000
-            for i in $(seq 1 20); do
+            for i in $(seq 1 40); do
               CODE=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 "$u" || echo 000)
               [ "$CODE" = "200" ] && break
-              echo "$u not live yet (HTTP $CODE), retry $i/20 in 30s..."
+              echo "$u not live yet (HTTP $CODE), retry $i/40 in 30s..."
               sleep 30
             done
             if [ "$CODE" != "200" ]; then
-              echo "::error::$u returned HTTP $CODE after ~10 minutes."
+              echo "::error::$u returned HTTP $CODE after ~20 minutes."
               FAIL=1
             else
               echo "LIVE $u"
