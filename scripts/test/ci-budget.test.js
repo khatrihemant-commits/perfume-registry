@@ -5,7 +5,13 @@ const workflows=Object.fromEntries(fs.readdirSync(dir).filter(n=>n.endsWith('.ym
 test('all workflows parse, have bounded jobs/caches and safe revision concurrency',()=>{
  for(const [name,w]of Object.entries(workflows)){
   assert.ok(w.concurrency,name);
-  if(!['auto-index.yml','update-catalog.yml','daily-guide.yml'].includes(name)){
+  // Outreach shares one mutable state cache. Serialize all runs globally so
+  // simultaneous manual/scheduled runs cannot send duplicate messages.
+  if(name==='backlink-opportunity-research.yml'){
+   assert.deepEqual(w.concurrency,{group:'backlink-autopilot','cancel-in-progress':false},name);
+   assert.ok(w.jobs.autopilot.steps.some(s=>s.uses==='actions/cache/restore@v4'&&s.with.path==='reports/backlink-autopilot'));
+   assert.ok(w.jobs.autopilot.steps.some(s=>s.uses==='actions/cache/save@v4'&&s.with.path==='reports/backlink-autopilot'));
+  }else if(!['auto-index.yml','update-catalog.yml','daily-guide.yml'].includes(name)){
    assert.match(w.concurrency.group,/github.run_id/,name);
    assert.match(w.concurrency['cancel-in-progress'],/github.ref != 'refs\/heads\/main'/,name);
   }else {assert.match(w.concurrency.group,/github.ref/,name);assert.match(w.concurrency['cancel-in-progress'],/github.ref != 'refs\/heads\/main'/,name);}

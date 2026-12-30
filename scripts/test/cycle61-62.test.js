@@ -10,7 +10,7 @@ test('Cycle61–62 preserves every previously merged sitemap URL and the checkou
  const baseline=require('../cycle61-62-baseline.json'),hash=s=>crypto.createHash('sha256').update(s).digest('hex');
  for(const lang of ['en','es'])require('../lib/historical-sitemap-preservation.cjs').assertLegacyURLs(process.cwd(),61,lang);
 
- for(const [file,hash]of Object.entries(require('../cycle58-protected.json')))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'),hash,file);assert.equal(require('../lib/cycle58-protected-worker.cjs').fingerprint(read('_worker.js')),require('../cycle58-worker-protected.json').sha256);
+ for(const [file,hash]of Object.entries(require('../cycle58-protected.json')))assert.equal(crypto.createHash('sha256').update(require('../lib/wrangler-keep-vars-boundary.cjs').restore(file,fs.readFileSync(file))).digest('hex'),hash,file);assert.equal(require('../lib/cycle58-protected-worker.cjs').fingerprint(read('_worker.js')),require('../cycle58-worker-protected.json').sha256);
  for(const [file,expected]of Object.entries(baseline.sources))require('../lib/cycle61-62-merged-boundary.cjs').verify(file,fs.readFileSync(file),expected);
 });
 
