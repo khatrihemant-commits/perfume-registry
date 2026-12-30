@@ -7,11 +7,11 @@ const {allSlugs}=require('../generate-citation-guides.cjs');
 const byId=new Map(require('../../products.json').map(p=>[String(p.id),p]));
 const avail=require('../lib/product-feed.cjs').availability;
 
-test('Daily guides data validates (unique slugs/keywords, >=1000 words each language, links, catalog SKUs)',()=>{
+test('Daily guides data validates (unique slugs/keywords, >=1200 words each language, links, catalog SKUs)',()=>{
   assert.deepEqual(engine.validate(guides),[]);
   for(const g of guides){
     assert.ok(!allSlugs().includes(g.slug),g.slug+' must not collide with existing guides');
-    assert.ok(engine.guideWords(g,'en')>=1000&&engine.guideWords(g,'es')>=1000,g.slug+' >=1000 words per language');
+    assert.ok(engine.guideWords(g,'en') >=1200&&engine.guideWords(g,'es')>=1200,g.slug+' >=1200 words per language');
   }
 });
 

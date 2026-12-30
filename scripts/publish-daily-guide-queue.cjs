@@ -1,5 +1,5 @@
 'use strict';
-// Publishes queued daily guides: moves up to N entries (default 5) from
+// Publishes reviewed queued daily guides: moves up to N entries (default 1) from
 // scripts/data/daily-guides-queue.json into scripts/data/daily-guides.json.
 // No model API is involved — the queue was authored ahead of time (see
 // tools/build-guide-queue.cjs). The daily-guide GitHub Actions job commits
@@ -7,17 +7,17 @@
 //
 // Exit codes: 0 = published (or already published today with --force off),
 // 1 = queue empty or validation failed (run fails visibly in Actions).
-// Flags: --count=N (default 5), --dry-run, --force, --date=YYYY-MM-DD
+// Flags: --count=N (default 1), --dry-run, --force, --date=YYYY-MM-DD
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 const engine=require('./generate-daily-guides.cjs');
 
 const args=process.argv.slice(2);
-const opt={count:5,dryRun:false,force:false,date:null};
+const opt={count:1,dryRun:false,force:false,date:null};
 for(const a of args){
   if(a==='--dry-run')opt.dryRun=true;
   else if(a==='--force')opt.force=true;
-  else if(a.startsWith('--count='))opt.count=Math.max(1,parseInt(a.slice(8),10)||5);
+  else if(a.startsWith('--count='))opt.count=Math.max(1,parseInt(a.slice(8),10)||1);
   else if(a.startsWith('--date='))opt.date=a.slice(7);
 }
 function nyToday(){

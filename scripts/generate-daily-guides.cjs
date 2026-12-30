@@ -10,6 +10,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.resolve(__dirname,'..'),domain='https://www.perfumeregistry.com';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const routes=require('./spanish-route-map.json');
+const editorial=require('./lib/daily-guide-editorial.cjs');
 const retiredSlugs=new Set(require('./data/retired-guide-routes.json').map(r=>r.slug));
 const SLUG=/^[a-z0-9]+(-[a-z0-9]+){2,9}$/;
 function dataPath(){return process.env.DAILY_GUIDES_FILE||path.join(__dirname,'data/daily-guides.json');}
@@ -42,7 +43,7 @@ function validate(guides){
     for(const lang of ['en','es']){const sec=lang==='en'?g.sectionsEn:g.sectionsEs;
       if(!Array.isArray(sec)||sec.length<3)bad(lang+' needs at least 3 sections');
       else for(const s of sec)if(!s.heading||!Array.isArray(s.paragraphs)||!s.paragraphs.length||s.paragraphs.some(p=>!String(p||'').trim()))bad(lang+' section missing heading or paragraphs');
-      if(guideWords(g,lang)<1000)bad(lang+' body under 1000 words ('+guideWords(g,lang)+')');}
+      if(guideWords(g,lang)<editorial.MIN_BODY_WORDS)bad(lang+' body under '+editorial.MIN_BODY_WORDS+' words ('+guideWords(g,lang)+')');}
     const fe=g.faqsEn||[],fs=g.faqsEs||[];
     if(fe.length<5||fe.length>6||fs.length!==fe.length)bad('need matching 5-6 FAQs per language');
     else if([...fe,...fs].some(f=>!f.q||!f.a))bad('FAQ missing q or a');
@@ -53,6 +54,7 @@ function validate(guides){
     if(!/^\d{4}-\d{2}-\d{2}/.test(g.date||''))bad('date missing (YYYY-MM-DD)');
     for(const s of g.sources||[])if(!/^https:\/\//.test(s.url||'')||!s.labelEn)bad('source needs https url and labelEn');
   }
+  errors.push(...editorial.validateEditorial(guides));
   return errors;
 }
 function render(g,lang,ctx){

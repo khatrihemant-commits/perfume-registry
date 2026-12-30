@@ -22,7 +22,12 @@ function textOf(g){
     ...(Array.isArray(g.tips)?g.tips.map(t=>(t&&(t.label+' '+t.text))||''):[]),
     ...(Array.isArray(g.faq)?g.faq.map(f=>(f&&(f.q+' '+f.a))||''):[]),
     ...(g.content?[stripHtml(g.content)]:[]),
-    ...(Array.isArray(g.prose)?g.prose:[])];
+    ...(Array.isArray(g.prose)?g.prose:[]),
+    ...(g.directAnswerEn?[g.directAnswerEn]:[]),...(g.directAnswerEs?[g.directAnswerEs]:[]),
+    ...(Array.isArray(g.sectionsEn)?g.sectionsEn.flatMap(s=>[s.heading,...(s.paragraphs||[])]):[]),
+    ...(Array.isArray(g.sectionsEs)?g.sectionsEs.flatMap(s=>[s.heading,...(s.paragraphs||[])]):[]),
+    ...(Array.isArray(g.faqsEn)?g.faqsEn.flatMap(f=>[f.q,f.a]):[]),
+    ...(Array.isArray(g.faqsEs)?g.faqsEs.flatMap(f=>[f.q,f.a]):[])];
   return parts.filter(Boolean).join(' ');
 }
 
@@ -108,13 +113,17 @@ async function main(){
   try{guides=load();}catch(error){console.error('Could not load guide library (run from a full worktree): '+error.message);process.exit(2);}
   const report=auditGuides(guides,{family});
   const vs=auditGuides(guides,{family:'vs'});
-  const out={generatedAt:new Date().toISOString(),family:report.family,guideCount:report.guideCount,stats:report.stats,vsFamily:{guideCount:vs.guideCount,stats:vs.stats},clusters:report.clusters,topPairs:report.topPairs};
+  let dailyGuides={};try{const daily=JSON.parse(fs.readFileSync(path.join(root,'scripts/data/daily-guides.json'),'utf8'));for(const g of daily)dailyGuides[g.slug]=g;}catch{}
+  const daily=auditGuides(dailyGuides,{});
+  const out={generatedAt:new Date().toISOString(),family:report.family,guideCount:report.guideCount,stats:report.stats,vsFamily:{guideCount:vs.guideCount,stats:vs.stats},dailyGuides:{guideCount:daily.guideCount,stats:daily.stats,clusters:daily.clusters,topPairs:daily.topPairs.slice(0,10)},clusters:report.clusters,topPairs:report.topPairs};
   const dir=path.join(root,'reports');fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(dir,'guide-duplication-audit.json'),JSON.stringify(out,null,2));
   console.log(`guide duplication audit: ${out.guideCount} guides (${out.family}), mean pairwise 8-gram Jaccard ${out.stats.mean}`);
   console.log(`vs family: ${vs.guideCount} guides, mean ${vs.stats.mean}, median ${vs.stats.median}, pairs>=0.5: ${vs.stats.pairsAboveHalf}/${vs.stats.pairs}`);
   console.log(`clusters >=0.5: ${out.clusters.length}; report: reports/guide-duplication-audit.json`);
+  console.log(`daily guides: ${daily.guideCount} guides, mean ${daily.stats.mean}, max ${daily.stats.max}, pairs>=0.5: ${daily.stats.pairsAboveHalf}/${daily.stats.pairs}`);
   if(enforce&&vs.stats.mean>=0.5){console.error('ENFORCE FAIL: vs family mean similarity '+vs.stats.mean+' >= 0.5');process.exit(1);}
+  if(enforce&&(daily.stats.max>=0.30||daily.stats.mean>=0.15)){console.error('ENFORCE FAIL: daily guide duplication mean '+daily.stats.mean+' / max '+daily.stats.max+' exceeds the daily threshold');process.exit(1);}
 }
 
 module.exports={stripHtml,textOf,shingles,jaccard,clusters,familyOf,pairwise,summarize,auditGuides};
