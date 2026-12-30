@@ -6,7 +6,7 @@ const {retailPrice}=require('../assets/catalog-policy.js');
 const {lastmod}=require('./guide-sitemap-date.cjs');
 const routes=require('./spanish-route-map.json'),products=require('../products.json'),title=require('../assets/spanish-product-title.js').title;
 const retiredBySlug=new Map(require('./data/retired-guide-routes.json').map(r=>[r.slug,r]));
-const dict={...require('../assets/spanish-ui-dictionary.json'),...require('../assets/spanish-ui-overrides.json')};
+const dict={...require('../assets/spanish-ui-dictionary.json'),...require('../assets/spanish-ui-overrides.json'),...require('./lib/brand-template-rewrites.cjs').translations()};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function tr(s){s=String(s??'').trim();if(!s||!/[a-zA-Z]/.test(s))return s;if(!Object.hasOwn(dict,s))throw Error('Missing Spanish guide translation: '+s.slice(0,140));return dict[s];}
 function localizedHTML(html){return clean(String(html||'').split(/(<[^>]*>)/g).map(part=>part.startsWith('<')?part:(part.trim()?' '+esc(tr(part))+' ':part)).join('').replace(/href="(\/[^"]*)"/g,(all,p)=>{

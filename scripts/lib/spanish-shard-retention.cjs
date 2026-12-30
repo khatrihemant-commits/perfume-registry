@@ -46,7 +46,7 @@ function currentAdvance(stage,name,key,before,after,state){
 }
 function records(stage,name,intermediate,bytes,state){
  header(stage,name,intermediate);
- const old=original(stage,name,intermediate),text=require('./answer-first-pilot-retention.cjs').restoreShard(stage,name,bytes).toString(),now=JSON.parse(text);
+ const old=original(stage,name,intermediate),restored=require('./brand-template-rewrite-retention.cjs').restoreShard(stage,name,bytes),text=require('./answer-first-pilot-retention.cjs').restoreShard(stage,name,restored).toString(),now=JSON.parse(text);
  assert.equal(text,JSON.stringify(now)+'\n','Noncanonical Spanish shard serialization: '+name);
  const approved=evidence.deltas[stage+'/'+name];assert.ok(approved);const observed=new Set(),expectedProducts=state.buckets[parseInt(name,16)],seenProducts=new Set();let bad=false;
  for(const key of new Set([...Object.keys(old),...Object.keys(now)])){

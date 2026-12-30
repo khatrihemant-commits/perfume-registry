@@ -1,0 +1,123 @@
+'use strict';
+// Final source-owned projection for brand template batch 1. Runs after every
+// historical article writer through the answer-first-pilot final stage.
+const fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom');
+const {batchSlugs,validate,renderAll,data}=require('./lib/brand-template-rewrites.cjs');
+const routes=require('./spanish-route-map.json');
+const {inject}=require('./lib/brand-directory.cjs');
+const canonicalize=require('./canonicalize-internal-links.cjs');
+const headings=require('./normalize-page-headings.cjs');
+const identity=require('./normalize-business-identity.cjs');
+const BASE='https://www.perfumeregistry.com';
+const metaSelectors=[['meta[name="description"]','content'],['meta[property="og:title"]','content'],['meta[property="og:description"]','content'],['meta[name="twitter:title"]','content'],['meta[name="twitter:description"]','content']];
+function rewritePage(existing,fresh,fallbackBridge='',lang='en'){
+ const dom=new JSDOM(existing),fdoc=new JSDOM(fresh);try{
+  const d=dom.window.document,f=fdoc.window.document,main=d.querySelector('main'),fmain=f.querySelector('main');
+  if(!main||!fmain)throw Error('Missing main content');
+  const bridges=[...main.children].filter(n=>n.hasAttribute('data-curated-bridge')).map(n=>n.cloneNode(true));
+  main.innerHTML='';
+  for(const child of [...fmain.children]){
+   if(child.id==='siteBrandDirectory'||child.hasAttribute('data-curated-bridge'))continue;
+   main.append(d.importNode(child,true));
+  }
+  if(!bridges.length&&fallbackBridge){const tpl=d.createElement('template');tpl.innerHTML=fallbackBridge;for(const node of [...tpl.content.children])bridges.push(node);}
+  for(const bridge of bridges)main.append(d.importNode(bridge,true));
+  const article=main.querySelector('article')||main,notice=d.createElement('p');
+  notice.setAttribute('data-editorial-transparency','');notice.textContent=data.transparency[lang];
+  const firstHeading=article.querySelector('h2');if(firstHeading)firstHeading.before(notice);else article.append(notice);
+  d.title=f.title;
+  for(const [selector,attr] of metaSelectors){
+   const from=f.querySelector(selector),to=d.querySelector(selector);
+   if(from){if(to)to.setAttribute(attr,from.getAttribute(attr));else{const meta=d.createElement('meta');meta.setAttribute(selector.startsWith('meta[property')?'property':'name',selector.match(/["']([^"']+)["']/)[1]);meta.setAttribute(attr,from.getAttribute(attr));d.head.append(meta);}}
+  }
+  for(const node of [...d.head.querySelectorAll('script[type="application/ld+json"]')])node.remove();
+  for(const node of [...f.head.querySelectorAll('script[type="application/ld+json"]')])d.head.append(d.importNode(node,true));
+  return dom.serialize();
+ }finally{dom.window.close();fdoc.window.close();}
+}
+function applySitePipeline(html,slug){
+ html=inject(html);
+ html=canonicalize.html(html);
+ html=headings.normalize(html,slug);
+ html=identity.normalizeHtml(html);
+ return html;
+}
+function recordFromPage(html,base){
+ const dom=new JSDOM(html);try{
+  const d=dom.window.document;
+  const schema={'@context':'https://schema.org','@graph':[...d.querySelectorAll('script[type="application/ld+json"]')].flatMap(n=>{const v=JSON.parse(n.textContent);return v['@graph']||[v];})};
+  return {...base,
+   title:d.title,
+   description:d.querySelector('meta[name="description"]').content,
+   html:d.querySelector('main').innerHTML,
+   schema
+  };
+ }finally{dom.window.close();}
+}
+function escXml(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
+function updateListings(root){
+ const pages=data.pages,result={hubPages:0,feedFiles:0,feedItems:0,llmsLinks:0};
+ for(const [file,lang,target] of [['public/guide-content/index.html','en',s=>'/guides/'+s],['public/guide-content-es/index.html','es',s=>routes['/guides/'+s]]]){
+  const pathName=path.join(root,file);if(!fs.existsSync(pathName))continue;const dom=new JSDOM(fs.readFileSync(pathName,'utf8'));let changed=false;try{
+   const d=dom.window.document;
+   for(const slug of batchSlugs){
+    const p=pages[slug],href=target(slug),links=[...d.querySelectorAll('li[data-guide-card] a[href]')].filter(a=>a.getAttribute('href')===href);
+    for(const a of links){const card=a.closest('li');a.textContent=p.title[lang];const desc=card.querySelector('p');if(desc)desc.textContent=p.metaDescription[lang];card.setAttribute('data-search',p.title[lang].toLowerCase()+' '+slug);changed=true;}
+   }
+   if(changed){fs.writeFileSync(pathName,dom.serialize());result.hubPages++;}
+  }finally{dom.window.close();}
+ }
+ const hubDir=path.join(root,'public/hub-content');
+ if(fs.existsSync(hubDir))for(const name of fs.readdirSync(hubDir).filter(n=>n.endsWith('.html')).sort()){
+  const pathName=path.join(hubDir,name),raw=fs.readFileSync(pathName,'utf8');if(!batchSlugs.some(slug=>raw.includes('/guides/'+slug)||raw.includes(routes['/guides/'+slug])))continue;
+  const dom=new JSDOM(raw);let changed=false;try{const d=dom.window.document;for(const a of d.querySelectorAll('a[href]')){
+    const href=a.getAttribute('href');for(const slug of batchSlugs){const p=pages[slug];
+     if(href==='/guides/'+slug){a.textContent=p.title.en;changed=true;}
+     else if(href===routes['/guides/'+slug]){a.textContent=p.title.es;changed=true;}
+    }
+   }if(changed){fs.writeFileSync(pathName,dom.serialize());result.hubPages++;}}finally{dom.window.close();}
+ }
+ for(const [file,lang,target] of [['public/guides-feed.xml','en',s=>'/guides/'+s],['public/guides-es-feed.xml','es',s=>routes['/guides/'+s]],['public/guides-es.xml','es',s=>routes['/guides/'+s]]]){
+  const pathName=path.join(root,file);if(!fs.existsSync(pathName))continue;let xml=fs.readFileSync(pathName,'utf8'),changed=false;
+  for(const slug of batchSlugs){const p=pages[slug],url=BASE+target(slug);
+   xml=xml.replace(/<item>[\s\S]*?<\/item>/g,item=>{if(!item.includes('<guid isPermaLink="true">'+url+'</guid>')&&!item.includes('<link>'+url+'</link>'))return item;const next=item.replace(/<title>[\s\S]*?<\/title>/,'<title>'+escXml(p.title[lang])+'</title>').replace(/<description>[\s\S]*?<\/description>/,'<description>'+escXml(p.metaDescription[lang])+'</description>');if(next!==item){changed=true;result.feedItems++;}return next;});
+  }
+  if(changed){fs.writeFileSync(pathName,xml);result.feedFiles++;}
+ }
+ for(const file of ['public/llms.txt','public/llms-full.txt']){
+  const pathName=path.join(root,file);if(!fs.existsSync(pathName))continue;let text=fs.readFileSync(pathName,'utf8'),changed=false;
+  for(const slug of batchSlugs){const p=pages[slug],url=BASE+'/guides/'+slug,escaped=url.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),re=new RegExp('- \\[[^\\]]*\\]\\('+escaped+'\\)','g');text=text.replace(re,()=>{changed=true;result.llmsLinks++;return '- ['+p.title.en+']('+url+')';});}
+  if(changed)fs.writeFileSync(pathName,text);
+ }
+ return result;
+}
+function finalize(root=path.resolve(__dirname,'..')){
+ validate();
+ const rendered=renderAll();
+ const bridgeFile=path.join(root,'public/assets/curated-bridge.json');
+ const bridgeAsset=fs.existsSync(bridgeFile)?JSON.parse(fs.readFileSync(bridgeFile,'utf8')):{};
+ const out={};
+ for(const slug of batchSlugs){
+  const existingEn=fs.readFileSync(path.join(root,'public','guide-content',slug+'.html'),'utf8');
+  const existingEs=fs.readFileSync(path.join(root,'public','guide-content-es',slug+'.html'),'utf8');
+  const en=applySitePipeline(rewritePage(existingEn,rendered[slug].en,bridgeAsset.en||'','en'),slug);
+  const es=applySitePipeline(rewritePage(existingEs,rendered[slug].es,bridgeAsset.es||'','es'),slug);
+  fs.writeFileSync(path.join(root,'public','guide-content',slug+'.html'),en);
+  fs.writeFileSync(path.join(root,'public','guide-content-es',slug+'.html'),es);
+  out[slug]=es;
+ }
+ let shards=0,records=0;
+ for(let i=0;i<256;i++){
+  const file=path.join(root,'public/assets/spanish-seo',i.toString(16).padStart(2,'0')+'.json');
+  const input=fs.readFileSync(file,'utf8'),bucket=JSON.parse(input);let dirty=false;
+  for(const key of Object.keys(bucket)){
+   const current=bucket[key],slug=String(current?.englishPath||'').startsWith('/guides/')?current.englishPath.slice('/guides/'.length):null;
+   if(!slug||!batchSlugs.includes(slug))continue;
+   Object.assign(current,recordFromPage(out[slug],current));dirty=true;records++;
+  }
+  if(dirty){fs.writeFileSync(file,JSON.stringify(bucket)+'\n');shards++;}
+ }
+ const listings=updateListings(root);
+ return {scope:'Brand Topic Pages batch 1, generated public projections only',pages:batchSlugs.length,spanishShardsUpdated:shards,spanishLookupRecordsUpdated:records,listings};
+}
+module.exports={finalize,rewritePage,applySitePipeline,recordFromPage,updateListings};if(require.main===module)console.log(JSON.stringify(finalize()));

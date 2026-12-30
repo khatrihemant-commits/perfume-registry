@@ -27,6 +27,7 @@ function restoreShard(stage,name,bytes){
 }
 function restoreBaseline(file,source){
  if(file!=='scripts/data/spanish-ranking-baseline.json')return source;
+ source=require('./brand-template-rewrite-retention.cjs').restoreBaseline(file,source);
  const pin=require('../data/answer-first-pilot-baseline-advance.json'),sha=s=>require('node:crypto').createHash('sha256').update(s).digest('hex');source=source.toString();if(sha(source)===pin.beforeSHA256)return source;assert.equal(sha(source),pin.afterSHA256,'Unreviewed pilot observation baseline change');const data=JSON.parse(source);assert.equal(pin.pages.length,3);for(const row of pin.pages){assert.deepEqual(data.pages[row.index],row.after);assert.equal(row.before.url,row.after.url);assert.ok(pilot.data.pages[new URL(row.before.url).pathname]);data.pages[row.index]=row.before;}const restored=JSON.stringify(data,null,2)+'\n';assert.equal(sha(restored),pin.beforeSHA256,'Historical observation baseline differs outside three approved pages');return restored;
 }
 module.exports={restoreGuide,restoreShard,restoreBaseline};

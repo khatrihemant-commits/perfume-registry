@@ -22,11 +22,11 @@ test('nine published aliases reject missing records and unrelated field changes'
  }
  assert.equal(count,9);
 });
-test('only three approved observation entries can restore to the original complete baseline',()=>{
+test('only approved observation entries can restore to the original complete baseline',()=>{
  const file='scripts/data/spanish-ranking-baseline.json',source=fs.readFileSync(path.join(__dirname,'../..',file),'utf8'),restored=retention.restoreBaseline(file,source),before=JSON.parse(restored),after=JSON.parse(source);
  assert.equal(before.pages.length,205);assert.equal(after.pages.length,205);
- assert.equal(before.pages.filter((r,i)=>JSON.stringify(r)!==JSON.stringify(after.pages[i])).length,3);
+ assert.equal(before.pages.filter((r,i)=>JSON.stringify(r)!==JSON.stringify(after.pages[i])).length,4);
  assert.equal(retention.restoreBaseline(file,restored),restored);
- assert.throws(()=>retention.restoreBaseline(file,source+' '),/Unreviewed pilot observation/);
- const bad=JSON.parse(source);bad.pages[3].observed={};assert.throws(()=>retention.restoreBaseline(file,JSON.stringify(bad,null,2)+'\n'),/Unreviewed pilot observation/);
+ assert.throws(()=>retention.restoreBaseline(file,source+' '),/Unreviewed .* observation baseline change/);
+ const bad=JSON.parse(source);bad.pages[3].observed={};assert.throws(()=>retention.restoreBaseline(file,JSON.stringify(bad,null,2)+'\n'),/Unreviewed .* observation baseline change/);
 });
