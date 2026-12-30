@@ -16,7 +16,7 @@
   "robots.txt": "c288c294c79b0c511218736c844be5d3b7d6dc29aee92677319cc562ce47f034",
   "_headers": "12f438b2df9c5a849493a58a72aff0706c5ddb82bbf6c47862dd22ef20a8b7dc",
   "_redirects": "e62e06bb344a9ff86183972f9e780abbb6bf2293c1d5431c591343fd423c6b9e",
-  "wrangler.jsonc": "1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b",
+  "wrangler.jsonc": "2ec999eb63f9118f497ed83951a963c0e9be8ff2037691f7c02a90b4754ffd05",
   "wrangler.preview.jsonc": "7138f242fec8fcdb34320026060ad79cae841fab37964296d72d0517d0dfd1f9",
   "wrangler.seo-staging.jsonc": "559f5d682c32399e0f3d60f1127ec4707040648adbda1cb6e551ade172618583",
   "scripts/package.json": "b12cfd17ea112a8f499facf8339a43e18e373395cb6831caa954cf2332dd34f8",

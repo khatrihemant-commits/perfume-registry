@@ -10,7 +10,7 @@ const headings=require('./normalize-page-headings.cjs');
 const identity=require('./normalize-business-identity.cjs');
 const BASE='https://www.perfumeregistry.com';
 const metaSelectors=[['meta[name="robots"]','content'],['meta[name="description"]','content'],['meta[property="og:title"]','content'],['meta[property="og:description"]','content'],['meta[name="twitter:title"]','content'],['meta[name="twitter:description"]','content']];
-function rewritePage(existing,fresh,fallbackBridge='',lang='en'){
+function rewritePage(existing,fresh,fallbackBridge='',lang='en',transparency=data.transparency){
  const dom=new JSDOM(existing),fdoc=new JSDOM(fresh);try{
   const d=dom.window.document,f=fdoc.window.document,main=d.querySelector('main'),fmain=f.querySelector('main');
   if(!main||!fmain)throw Error('Missing main content');
@@ -23,7 +23,7 @@ function rewritePage(existing,fresh,fallbackBridge='',lang='en'){
   if(!bridges.length&&fallbackBridge){const tpl=d.createElement('template');tpl.innerHTML=fallbackBridge;for(const node of [...tpl.content.children])bridges.push(node);}
   for(const bridge of bridges)main.append(d.importNode(bridge,true));
   const article=main.querySelector('article')||main,notice=d.createElement('p');
-  notice.setAttribute('data-editorial-transparency','');notice.textContent=data.transparency[lang];
+  notice.setAttribute('data-editorial-transparency','');notice.textContent=transparency[lang];
   const firstHeading=article.querySelector('h2');if(firstHeading)firstHeading.before(notice);else article.append(notice);
   d.title=f.title;
   for(const [selector,attr] of metaSelectors){
@@ -119,8 +119,9 @@ function finalize(root=path.resolve(__dirname,'..')){
    const rendered=renderer.renderSlug(slug);
    const existingEn=fs.readFileSync(path.join(root,'public','guide-content',slug+'.html'),'utf8');
    const existingEs=fs.readFileSync(path.join(root,'public','guide-content-es',slug+'.html'),'utf8');
-   const en=applySitePipeline(rewritePage(existingEn,rendered.en,bridgeAsset.en||'','en'),slug);
-   const es=applySitePipeline(rewritePage(existingEs,rendered.es,bridgeAsset.es||'','es'),slug);
+   const transparency=batchSlugs.includes(slug)?data.transparency:data.legacyTransparency;
+   const en=applySitePipeline(rewritePage(existingEn,rendered.en,bridgeAsset.en||'','en',transparency),slug);
+   const es=applySitePipeline(rewritePage(existingEs,rendered.es,bridgeAsset.es||'','es',transparency),slug);
    fs.writeFileSync(path.join(root,'public','guide-content',slug+'.html'),en);
    fs.writeFileSync(path.join(root,'public','guide-content-es',slug+'.html'),es);
    out[slug]=es;

@@ -4,7 +4,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const data=require('../data/brand-template-rewrites.json'),legacyData=require('../data/legacy-guide-rewrites.json');
 const legacySlugs=Object.keys(legacyData.pages).sort(),allPages={...data.pages,...legacyData.pages},allSlugs=[...Object.keys(data.pages),...legacySlugs].sort();
-const root=path.resolve(__dirname,'../..');
+const root=path.resolve(__dirname,'../..'),proseDateSlugs=new Set(require('../integrate-comparison-release.cjs').rows.map(r=>r.en.slice('/guides/'.length)));
 const batchSlugs=Object.keys(data.pages).sort();
 const officialHosts=new Set(["afnanperfumes.com","armaf.com","armafperfume.com","carolinaherrera.com","chanel.com","creedboutique.com","dior.com","lattafa.com","manceraparfums.us","us.afnan.com","us.burberry.com","world.dolcegabbana.com","www.afnanperfumes.com","www.armaf.com","www.armafperfume.com","www.armani.com","www.burberry.com","www.bvlgari.com","www.calvinklein.co.uk","www.calvinklein.com","www.calvinklein.us","www.carolinaherrera.com","www.chanel.com","www.creedfragrance.com","www.dior.com","www.dolcegabbana.com","www.franciskurkdjian.com","www.giorgioarmanibeauty-usa.com","www.givenchy.com","www.givenchybeauty.com","www.gucci.com","www.hugoboss.com","www.lattafa.com","www.manceraparfums.com","www.montaleparfums.com","www.montblanc.com","www.prada-beauty.com","www.prada.com","www.pradabeauty.com","www.rabanne.com","www.tomfordbeauty.com","www.versace.com","www.yslbeautyus.com"]);
 const banned=/universally liked|foolproof|6[–-]8 hours|3[–-]5 hours|30[–-]60%|100% genuine|confirm authenticity|mismo familia|cuartos cercanos|jugo más rico|código.*confirma la autenticidad/i;
@@ -128,7 +128,7 @@ function baseFromHtml(slug){
  const file=path.join(root,'public','guide-content',slug+'.html');assert.ok(fs.existsSync(file),'Missing existing guide page: '+slug);
  const html=fs.readFileSync(file,'utf8'),{JSDOM}=require('jsdom'),dom=new JSDOM(html);let author='Perfume Registry Editorial Team',publishDate='2026-01-01',modifiedDate='2026-12-30';
  try{const d=dom.window.document;for(const n of d.querySelectorAll('script[type="application/ld+json"]')){try{const v=JSON.parse(n.textContent),arr=v['@graph']||[v];for(const x of arr)if(x['@type']==='Article'){if(typeof x.author?.name==='string')author=x.author.name;if(typeof x.datePublished==='string')publishDate=x.datePublished;if(typeof x.dateModified==='string')modifiedDate=x.dateModified;}}catch(e){}}}finally{dom.window.close();}
- return {slug,title:slug,metaDescription:'',author,publishDate,modifiedDate,intro:[],items:[],faq:[],sources:[],featuredSkus:[]};
+ return {slug,title:slug,metaDescription:'',author,publishDate,modifiedDate,intro:[],items:[],faq:[],sources:[],featuredSkus:[],...(proseDateSlugs.has(slug)?{proseNoDashes:true}:{})};
 }
 function makeRenderer(){
  const {load,slugs:audited,render}=require('../generate-citation-guides.cjs');
@@ -141,7 +141,8 @@ function makeRenderer(){
   backups[slug]={...base};const next=guide(base,slug);for(const key of legacyMarkers)delete base[key];Object.assign(base,next);
   if(!audited.includes(slug)){audited.push(slug);added.push(slug);}
  }
- function renderSlug(slug){const g=guides[slug];assert.ok(g,'Missing guide base: '+slug);const r=record(g);return {en:render(g,catalog),es:page(r),record:r};}
+ const anchorTargets={'bottle-size-tester-gift-set-buying-checklist':['unboxed','size-3-4','size-1-7','size-6-7'],'compare-fragrance-formats-prices-policies':['listed-oz']};
+ function renderSlug(slug){const g=guides[slug];assert.ok(g,'Missing guide base: '+slug);const r=record(g),anchors=anchorTargets[slug]||[],mark=html=>anchors.length?html.replace(/<article\b[^>]*>/,m=>m+anchors.map(a=>'<span id="'+a+'"></span>').join('')):html;return {en:mark(render(g,catalog)),es:mark(page(r)),record:r};}
  function close(){for(const slug of allSlugs){const base=guides[slug];if(!base)continue;for(const key of Object.keys(base))delete base[key];Object.assign(base,backups[slug]);}for(const slug of synthetic)delete guides[slug];for(const slug of added){const i=audited.lastIndexOf(slug);if(i>=0)audited.splice(i,1);}}
  return {renderSlug,close};
 }
