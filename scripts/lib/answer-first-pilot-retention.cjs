@@ -2,7 +2,7 @@
 // Restore only the exact five page transformation, never arbitrary pilot markup.
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict');
 const raw=fs.readFileSync(path.join(__dirname,'../data/answer-first-pilot-predecessors.json.gz'));
-assert.equal(require('node:crypto').createHash('sha256').update(raw).digest('hex'),'d7523574e7a979cec97a2188209322344a12884377e576955a35962160f841f8','Pilot predecessor archive changed');
+assert.equal(require('node:crypto').createHash('sha256').update(raw).digest('hex'),'4142acdc3c9551d4846eee8901b590c6f087d44b12a3ab9c14fb60cd17bccd71','Pilot predecessor archive changed');
 const evidence=JSON.parse(zlib.gunzipSync(raw));
 const pilot=require('./answer-first-pilot.cjs');
 function specFor(file){return Object.values(pilot.data.pages).find(s=>file==='guide-content'+(s.language==='es'?'-es':'')+'/'+s.slug+'.html');}

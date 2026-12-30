@@ -3,7 +3,7 @@
 // predecessor bytes before historical retention verification runs.
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const raw=fs.readFileSync(path.join(__dirname,'../data/brand-template-rewrite-predecessors.json.gz'));
-assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'1b274b3895748d891c8765bf66e7a9ddd26771958d949b315eb69eebcc3d86dc','Brand rewrite predecessor archive changed');
+assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'19f9a2573726b453f79a51fe9e1057f5a84ab9f887ae11a0c86f7f8f11349f41','Brand rewrite predecessor archive changed');
 const evidence=JSON.parse(zlib.gunzipSync(raw)),sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 function restoreGuide(file,source){
  const row=evidence.guides[file];if(!row)return source;
@@ -33,4 +33,5 @@ function restoreBaseline(file,source){
  for(const row of pin.pages){assert.deepEqual(data.pages[row.index],row.after);assert.equal(row.before.url,row.after.url);assert.ok(row.before.url.startsWith('https://www.perfumeregistry.com/es/guias/'));data.pages[row.index]=row.before;}
  const restored=JSON.stringify(data,null,2)+'\n';assert.equal(sha(restored),pin.beforeSHA256,'Historical observation baseline differs outside approved brand rewrite page');return restored;
 }
-module.exports={evidence,restoreGuide,restoreShard,restoreBaseline};
+function isRewritten(file,source){const row=evidence.guides[file];if(!row)return false;return sha(String(source))===row.afterSHA256;}
+module.exports={evidence,restoreGuide,restoreShard,restoreBaseline,isRewritten};

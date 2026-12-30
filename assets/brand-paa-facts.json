@@ -47,13 +47,13 @@
       "inStock": 0,
       "outOfStock": 9,
       "other": 0,
-      "unknown": 42
+      "unknown": 43
     },
     "formatCounts": {
       "Eau de Cologne": 34,
       "Body Spray": 1,
       "Deodorant": 1,
-      "Not supplied": 8,
+      "Not supplied": 9,
       "Cologne": 6,
       "After Shave": 1
     },
@@ -61,7 +61,7 @@
     "travelSizes": [],
     "sets": [],
     "sizeCounts": {
-      "--": 1,
+      "--": 2,
       "1.7 oz": 1,
       "10 oz": 2,
       "13.5 oz": 1,
@@ -111,14 +111,14 @@
       "perOunce": 2.6996296296296296
     },
     "name": "4711",
-    "count": 51,
+    "count": 52,
     "categories": {
       "mens": 4,
-      "unisex": 39,
+      "unisex": 40,
       "womens": 8
     },
     "genders": {
-      "Men": 28,
+      "Men": 29,
       "Women": 23
     },
     "formats": [
@@ -128,7 +128,7 @@
       "Deodorant",
       "Eau de Cologne"
     ],
-    "formatMissing": 8,
+    "formatMissing": 9,
     "ranges": {
       "oz": [
         1.7,
@@ -136,7 +136,7 @@
       ]
     },
     "validSizes": 50,
-    "sizeMissing": 1,
+    "sizeMissing": 2,
     "examples": [
       "4711 Acqua Colonia Blood Orange & Basil Eau De Cologne Spray (Unisex) 5.7 oz",
       "4711 Acqua Colonia Blood Orange & Basil Shower Gel 6.8 oz"
@@ -146,7 +146,7 @@
       "unboxed": 4,
       "boxed": 0,
       "set": 0,
-      "unknown": 34
+      "unknown": 35
     },
     "price": [
       5.99,
@@ -360,11 +360,11 @@
         "stock": "unknown"
       },
       "unboxed": {
-        "id": "491357",
-        "slug": "boucheron-eau-de-parfum-spray-unboxed-3-4-oz",
-        "title": "Boucheron Eau De Parfum Spray (unboxed) 3.4 oz",
-        "type": "Eau De Parfum Spray (unboxed) 3.4 oz",
-        "size": "3.4 oz",
+        "id": "563369",
+        "slug": "boucheron-serpent-boheme-eau-de-parfum-spray-unboxed-3-oz",
+        "title": "Boucheron Serpent Boheme Eau De Parfum Spray (Unboxed) 3 oz",
+        "type": "Eau De Parfum Spray (Unboxed) 3 oz",
+        "size": "3 oz",
         "condition": "",
         "packaging": {
           "tester": false,
@@ -373,9 +373,9 @@
           "set": false,
           "unknown": false
         },
-        "price": 75.59,
+        "price": 51.29,
         "stock": "unknown",
-        "perOunce": 22.232352941176472
+        "perOunce": 17.096666666666668
       }
     },
     "bestUnitValue": null,
@@ -385,9 +385,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 2,
+      "outOfStock": 4,
       "other": 0,
-      "unknown": 28
+      "unknown": 26
     },
     "formatCounts": {
       "Eau de Parfum": 22,
@@ -689,9 +689,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 14,
+      "outOfStock": 13,
       "other": 0,
-      "unknown": 49
+      "unknown": 50
     },
     "formatCounts": {
       "Eau de Parfum": 45,
@@ -734,9 +734,9 @@
         "set": false,
         "unknown": true
       },
-      "price": 22.48,
+      "price": 25.48,
       "stock": "unknown",
-      "perOunce": 68.12121212121212
+      "perOunce": 77.2121212121212
     },
     "lowestInStock": null,
     "topInStock": [],
@@ -793,7 +793,7 @@
       "unknown": 47
     },
     "price": [
-      22.48,
+      25.48,
       110.69
     ]
   },
@@ -861,17 +861,17 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 1,
+      "outOfStock": 2,
       "other": 0,
       "unknown": 56
     },
     "formatCounts": {
-      "Eau de Parfum": 48,
+      "Eau de Parfum": 49,
       "Eau de Toilette": 7,
       "Not supplied": 1,
       "Extrait de Parfum": 1
     },
-    "travelCount": 12,
+    "travelCount": 13,
     "travelSizes": [
       ".8 oz",
       "0.17 oz",
@@ -888,7 +888,7 @@
       "0.17 oz": 1,
       "0.34 oz": 1,
       "0.8 oz": 1,
-      "1 oz": 7,
+      "1 oz": 8,
       "1.0 oz": 1,
       "1.7 oz": 14,
       "2.5 oz": 6,
@@ -935,13 +935,13 @@
       "perOunce": 34.556
     },
     "name": "Lancome",
-    "count": 57,
+    "count": 58,
     "categories": {
       "unisex": 2,
-      "womens": 55
+      "womens": 56
     },
     "genders": {
-      "Women": 57
+      "Women": 58
     },
     "formats": [
       "Eau de Parfum",
@@ -955,7 +955,7 @@
         5
       ]
     },
-    "validSizes": 54,
+    "validSizes": 55,
     "sizeMissing": 3,
     "examples": [
       "Lancome Absolue I Flamed A Rose Eau De Parfum Spray (Unisex) 3.4 oz",
@@ -963,7 +963,7 @@
     ],
     "pack": {
       "tester": 3,
-      "unboxed": 3,
+      "unboxed": 4,
       "boxed": 0,
       "set": 0,
       "unknown": 51
@@ -1181,12 +1181,12 @@
       "inStock": 0,
       "outOfStock": 17,
       "other": 0,
-      "unknown": 57
+      "unknown": 59
     },
     "formatCounts": {
-      "Eau de Toilette": 37,
+      "Eau de Toilette": 38,
       "Eau de Parfum": 27,
-      "Parfum": 4,
+      "Parfum": 5,
       "Not supplied": 2,
       "Cologne": 4
     },
@@ -1211,8 +1211,9 @@
       "2.4 oz": 1,
       "2.5 oz": 13,
       "3.4 oz": 11,
+      "3.7 oz": 1,
       "4 oz": 4,
-      "4.2 oz": 17,
+      "4.2 oz": 18,
       "5 oz": 1,
       "6.7 oz": 4,
       "8 oz": 1
@@ -1237,31 +1238,31 @@
     "lowestInStock": null,
     "topInStock": [],
     "lowestUnit": {
-      "id": "401237",
-      "slug": "ralph-lauren-safari-eau-de-toilette-spray-4-2-oz",
-      "title": "Ralph Lauren Safari Eau De Toilette Spray 4.2 oz",
-      "type": "Eau De Toilette Spray 4.2 oz",
+      "id": "565834",
+      "slug": "ralph-lauren-polo-sport-fresh-eau-de-toilette-spray-unboxed-4-2-oz",
+      "title": "Ralph Lauren Polo Sport Fresh Eau De Toilette Spray (Unboxed) 4.2 oz",
+      "type": "Fresh Eau De Toilette Spray (Unboxed) 4.2 oz",
       "size": "4.2 oz",
       "condition": "",
       "packaging": {
         "tester": false,
-        "unboxed": false,
+        "unboxed": true,
         "boxed": false,
         "set": false,
-        "unknown": true
+        "unknown": false
       },
-      "price": 51.29,
+      "price": 40.48,
       "stock": "unknown",
-      "perOunce": 12.211904761904762
+      "perOunce": 9.638095238095238
     },
     "name": "Ralph Lauren",
-    "count": 74,
+    "count": 76,
     "categories": {
-      "mens": 52,
+      "mens": 54,
       "womens": 22
     },
     "genders": {
-      "Men": 52,
+      "Men": 54,
       "Women": 22
     },
     "formats": [
@@ -1277,7 +1278,7 @@
         8
       ]
     },
-    "validSizes": 72,
+    "validSizes": 74,
     "sizeMissing": 2,
     "examples": [
       "Ralph Lauren Polo Cologne Intense",
@@ -1285,10 +1286,10 @@
     ],
     "pack": {
       "tester": 8,
-      "unboxed": 7,
+      "unboxed": 8,
       "boxed": 0,
       "set": 0,
-      "unknown": 59
+      "unknown": 60
     },
     "price": [
       4.49,
@@ -1330,7 +1331,7 @@
           "unknown": false
         },
         "price": 29.98,
-        "stock": "unknown",
+        "stock": "outOfStock",
         "perOunce": 8.81764705882353
       }
     },
@@ -1341,9 +1342,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 0,
+      "outOfStock": 1,
       "other": 0,
-      "unknown": 11
+      "unknown": 10
     },
     "formatCounts": {
       "Eau de Toilette": 11
@@ -1447,7 +1448,7 @@
           "unknown": false
         },
         "price": 198.44,
-        "stock": "unknown",
+        "stock": "outOfStock",
         "perOunce": 60.13333333333333
       },
       "travel": {
@@ -1476,9 +1477,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 2,
+      "outOfStock": 3,
       "other": 0,
-      "unknown": 25
+      "unknown": 24
     },
     "formatCounts": {
       "Eau de Toilette": 11,
@@ -1593,9 +1594,9 @@
           "set": false,
           "unknown": true
         },
-        "price": 140.39,
+        "price": 147.14,
         "stock": "unknown",
-        "perOunce": 140.39
+        "perOunce": 147.14
       },
       "unboxed": {
         "id": "554777",
@@ -1623,12 +1624,12 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 4,
+      "outOfStock": 5,
       "other": 0,
       "unknown": 71
     },
     "formatCounts": {
-      "Eau de Parfum": 59,
+      "Eau de Parfum": 60,
       "Perfume": 1,
       "Body Spray": 2,
       "Parfum": 6,
@@ -1643,7 +1644,7 @@
       ".33 oz": 1,
       "1 oz": 7,
       "1.7 oz": 32,
-      "3.4 oz": 31,
+      "3.4 oz": 32,
       "4 oz": 2,
       "5 oz": 2
     },
@@ -1685,14 +1686,14 @@
       "perOunce": 53.6
     },
     "name": "Tom Ford",
-    "count": 75,
+    "count": 76,
     "categories": {
-      "mens": 25,
+      "mens": 26,
       "unisex": 18,
       "womens": 32
     },
     "genders": {
-      "Men": 31,
+      "Men": 32,
       "Women": 44
     },
     "formats": [
@@ -1709,7 +1710,7 @@
         5
       ]
     },
-    "validSizes": 74,
+    "validSizes": 75,
     "sizeMissing": 1,
     "examples": [
       "Tom Ford Bitter Peach Eau De Parfum Spray (Unisex) 1.7 oz",
@@ -1717,7 +1718,7 @@
     ],
     "pack": {
       "tester": 0,
-      "unboxed": 4,
+      "unboxed": 5,
       "boxed": 0,
       "set": 0,
       "unknown": 71
@@ -1809,11 +1810,11 @@
       "inStock": 0,
       "outOfStock": 21,
       "other": 0,
-      "unknown": 127
+      "unknown": 128
     },
     "formatCounts": {
       "Eau de Toilette": 63,
-      "Eau de Parfum": 50,
+      "Eau de Parfum": 51,
       "Not supplied": 10,
       "Deodorant": 10,
       "Parfum": 9,
@@ -1872,7 +1873,7 @@
       "1 oz": 11,
       "1.7 oz": 28,
       "2.5 oz": 9,
-      "3 oz": 15,
+      "3 oz": 16,
       "3.4 oz": 48,
       "6.7 oz": 13,
       "6.8 oz": 2,
@@ -1916,16 +1917,16 @@
       "perOunce": 10.192
     },
     "name": "Versace",
-    "count": 148,
+    "count": 149,
     "categories": {
       "gift-sets": 3,
       "mens": 74,
       "unisex": 4,
-      "womens": 67
+      "womens": 68
     },
     "genders": {
       "Men": 74,
-      "Women": 74
+      "Women": 75
     },
     "formats": [
       "After Shave",
@@ -1941,7 +1942,7 @@
         8.4
       ]
     },
-    "validSizes": 130,
+    "validSizes": 131,
     "sizeMissing": 18,
     "examples": [
       "Versace Eros Eau De Parfum Spray (Tester) 3.4 oz",
@@ -1949,7 +1950,7 @@
     ],
     "pack": {
       "tester": 23,
-      "unboxed": 4,
+      "unboxed": 5,
       "boxed": 0,
       "set": 3,
       "unknown": 121
@@ -1970,11 +1971,11 @@
       "inStock": 0,
       "outOfStock": 3,
       "other": 0,
-      "unknown": 8
+      "unknown": 9
     },
     "formatCounts": {
       "Eau de Parfum": 5,
-      "Eau de Toilette": 6
+      "Eau de Toilette": 7
     },
     "travelCount": 0,
     "travelSizes": [],
@@ -1983,7 +1984,7 @@
       "1.2 oz": 1,
       "1.7 oz": 5,
       "3.3 oz": 1,
-      "3.4 oz": 2,
+      "3.4 oz": 3,
       "5 oz": 2
     },
     "entry": {
@@ -2025,13 +2026,13 @@
       "perOunce": 77.75800000000001
     },
     "name": "Chanel",
-    "count": 11,
+    "count": 12,
     "categories": {
-      "mens": 2,
+      "mens": 3,
       "womens": 9
     },
     "genders": {
-      "Men": 2,
+      "Men": 3,
       "Women": 9
     },
     "formats": [
@@ -2045,7 +2046,7 @@
         5
       ]
     },
-    "validSizes": 11,
+    "validSizes": 12,
     "sizeMissing": 0,
     "examples": [
       "Chanel 19 Poudre Eau De Parfum Spray 3.4 oz",
@@ -2056,7 +2057,7 @@
       "unboxed": 0,
       "boxed": 0,
       "set": 0,
-      "unknown": 11
+      "unknown": 12
     },
     "price": [
       229.49,
@@ -2127,10 +2128,10 @@
       "inStock": 0,
       "outOfStock": 11,
       "other": 0,
-      "unknown": 90
+      "unknown": 91
     },
     "formatCounts": {
-      "Eau de Toilette": 45,
+      "Eau de Toilette": 46,
       "Eau de Parfum": 28,
       "After Shave": 3,
       "Deodorant": 4,
@@ -2139,11 +2140,12 @@
       "Cologne": 3,
       "Eau de Cologne": 1
     },
-    "travelCount": 12,
+    "travelCount": 13,
     "travelSizes": [
       "--",
       "0.17 oz",
       "0.25 oz",
+      "0.34 oz",
       "1 oz",
       "1.0 oz"
     ],
@@ -2172,6 +2174,7 @@
       ".67 oz": 2,
       "0.17 oz": 1,
       "0.25 oz": 1,
+      "0.34 oz": 1,
       "1 oz": 8,
       "1.0 oz": 1,
       "1.1 oz": 1,
@@ -2229,14 +2232,14 @@
       "perOunce": 40.300000000000004
     },
     "name": "Dior",
-    "count": 101,
+    "count": 102,
     "categories": {
       "gift-sets": 1,
-      "mens": 47,
+      "mens": 48,
       "womens": 53
     },
     "genders": {
-      "Men": 47,
+      "Men": 48,
       "Women": 54
     },
     "formats": [
@@ -2255,7 +2258,7 @@
         6.8
       ]
     },
-    "validSizes": 97,
+    "validSizes": 98,
     "sizeMissing": 4,
     "examples": [
       "Christian Dior Jadore Parfum D'eau",
@@ -2266,7 +2269,7 @@
       "unboxed": 2,
       "boxed": 0,
       "set": 1,
-      "unknown": 99
+      "unknown": 100
     },
     "price": [
       13.48,
@@ -2337,9 +2340,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 4,
+      "outOfStock": 5,
       "other": 0,
-      "unknown": 54
+      "unknown": 53
     },
     "formatCounts": {
       "Eau de Parfum": 45,
@@ -2500,12 +2503,12 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 13,
+      "outOfStock": 14,
       "other": 0,
       "unknown": 73
     },
     "formatCounts": {
-      "Eau de Toilette": 22,
+      "Eau de Toilette": 23,
       "Deodorant": 1,
       "Eau de Parfum": 50,
       "Parfum": 11,
@@ -2534,7 +2537,7 @@
       "3 oz": 20,
       "3.04 oz": 2,
       "3.3 oz": 9,
-      "3.4 oz": 10,
+      "3.4 oz": 11,
       "4.2 oz": 1,
       "5 oz": 1,
       "6.8 oz": 1
@@ -2578,13 +2581,13 @@
       "perOunce": 35.99761904761905
     },
     "name": "Yves Saint Laurent",
-    "count": 86,
+    "count": 87,
     "categories": {
-      "mens": 37,
+      "mens": 38,
       "womens": 49
     },
     "genders": {
-      "Men": 37,
+      "Men": 38,
       "Women": 49
     },
     "formats": [
@@ -2601,7 +2604,7 @@
         6.8
       ]
     },
-    "validSizes": 85,
+    "validSizes": 86,
     "sizeMissing": 1,
     "examples": [
       "Yves Saint Laurent Black Opium Le Parfum",
@@ -2612,7 +2615,7 @@
       "unboxed": 4,
       "boxed": 0,
       "set": 0,
-      "unknown": 80
+      "unknown": 81
     },
     "price": [
       41.84,
@@ -2867,11 +2870,11 @@
       "inStock": 0,
       "outOfStock": 14,
       "other": 0,
-      "unknown": 143
+      "unknown": 146
     },
     "formatCounts": {
       "Body Spray": 5,
-      "Eau de Toilette": 84,
+      "Eau de Toilette": 87,
       "After Shave": 4,
       "Deodorant": 9,
       "Eau de Parfum": 34,
@@ -2934,11 +2937,11 @@
       "1 oz": 8,
       "1.6 oz": 1,
       "1.7 oz": 21,
-      "10 oz": 1,
+      "10 oz": 2,
       "2.5 oz": 3,
       "2.6 oz": 6,
-      "3.3 oz": 10,
-      "3.4 oz": 56,
+      "3.3 oz": 11,
+      "3.4 oz": 57,
       "4 oz": 2,
       "4.2 oz": 1,
       "5 oz": 6,
@@ -2986,16 +2989,16 @@
       "perOunce": 5.370149253731343
     },
     "name": "Calvin Klein",
-    "count": 157,
+    "count": 160,
     "categories": {
       "gift-sets": 3,
       "mens": 73,
-      "unisex": 30,
-      "womens": 51
+      "unisex": 32,
+      "womens": 52
     },
     "genders": {
-      "Men": 88,
-      "Women": 69
+      "Men": 90,
+      "Women": 70
     },
     "formats": [
       "After Shave",
@@ -3012,7 +3015,7 @@
         10
       ]
     },
-    "validSizes": 146,
+    "validSizes": 149,
     "sizeMissing": 11,
     "examples": [
       "Calvin Klein Ck Be Eau De Toilette Spray (Unisex) 1.7 oz",
@@ -3020,10 +3023,10 @@
     ],
     "pack": {
       "tester": 15,
-      "unboxed": 12,
+      "unboxed": 14,
       "boxed": 0,
       "set": 3,
-      "unknown": 130
+      "unknown": 131
     },
     "price": [
       2.98,
@@ -3064,9 +3067,9 @@
           "set": false,
           "unknown": true
         },
-        "price": 37.48,
+        "price": 31.48,
         "stock": "unknown",
-        "perOunce": 37.48
+        "perOunce": 31.48
       },
       "unboxed": {
         "id": "559373",
@@ -3094,9 +3097,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 13,
+      "outOfStock": 12,
       "other": 0,
-      "unknown": 111
+      "unknown": 112
     },
     "formatCounts": {
       "Eau de Cologne": 3,
@@ -3279,13 +3282,13 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 12,
+      "outOfStock": 11,
       "other": 0,
-      "unknown": 86
+      "unknown": 88
     },
     "formatCounts": {
       "Eau de Toilette": 34,
-      "Eau de Parfum": 54,
+      "Eau de Parfum": 55,
       "Not supplied": 1,
       "Parfum": 9
     },
@@ -3309,7 +3312,7 @@
       "2.9 oz": 1,
       "3 oz": 7,
       "3.3 oz": 16,
-      "3.4 oz": 26,
+      "3.4 oz": 27,
       "5.0 oz": 1,
       "6.7 oz": 1
     },
@@ -3351,14 +3354,14 @@
       "perOunce": 12.34705882352941
     },
     "name": "Burberry",
-    "count": 98,
+    "count": 99,
     "categories": {
       "mens": 33,
-      "womens": 65
+      "womens": 66
     },
     "genders": {
       "Men": 33,
-      "Women": 65
+      "Women": 66
     },
     "formats": [
       "Eau de Parfum",
@@ -3372,7 +3375,7 @@
         6.7
       ]
     },
-    "validSizes": 92,
+    "validSizes": 93,
     "sizeMissing": 6,
     "examples": [
       "Burberry Brit Eau De Toilette Spray 1.7 oz",
@@ -3380,7 +3383,7 @@
     ],
     "pack": {
       "tester": 13,
-      "unboxed": 6,
+      "unboxed": 7,
       "boxed": 0,
       "set": 0,
       "unknown": 79
@@ -3454,9 +3457,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 12,
+      "outOfStock": 10,
       "other": 0,
-      "unknown": 73
+      "unknown": 75
     },
     "formatCounts": {
       "Eau de Toilette": 21,
@@ -3632,12 +3635,12 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 14,
+      "outOfStock": 13,
       "other": 0,
-      "unknown": 96
+      "unknown": 98
     },
     "formatCounts": {
-      "Eau de Toilette": 26,
+      "Eau de Toilette": 27,
       "Eau de Parfum": 70,
       "Parfum": 11,
       "Deodorant": 2,
@@ -3664,7 +3667,7 @@
       "2.5 oz": 6,
       "2.6 oz": 1,
       "3 oz": 7,
-      "3.3 oz": 9,
+      "3.3 oz": 10,
       "3.4 oz": 21,
       "4.2 oz": 5,
       "5 oz": 1,
@@ -3709,13 +3712,13 @@
       "perOunce": 23.423529411764708
     },
     "name": "Giorgio Armani",
-    "count": 110,
+    "count": 111,
     "categories": {
-      "mens": 58,
+      "mens": 59,
       "womens": 52
     },
     "genders": {
-      "Men": 58,
+      "Men": 59,
       "Women": 52
     },
     "formats": [
@@ -3732,7 +3735,7 @@
         6.7
       ]
     },
-    "validSizes": 105,
+    "validSizes": 106,
     "sizeMissing": 5,
     "examples": [
       "Giorgio Armani Acqua Di Gio Eau De Toilette Spray 3.3 oz",
@@ -3740,7 +3743,7 @@
     ],
     "pack": {
       "tester": 5,
-      "unboxed": 6,
+      "unboxed": 7,
       "boxed": 0,
       "set": 0,
       "unknown": 99
@@ -3766,9 +3769,9 @@
           "set": false,
           "unknown": false
         },
-        "price": 40.48,
+        "price": 41.98,
         "stock": "unknown",
-        "perOunce": 11.905882352941175
+        "perOunce": 12.34705882352941
       },
       "unboxed": {
         "id": "535938",
@@ -3830,9 +3833,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 16,
+      "outOfStock": 15,
       "other": 0,
-      "unknown": 137
+      "unknown": 138
     },
     "formatCounts": {
       "Eau de Toilette": 43,
@@ -3919,9 +3922,9 @@
         "set": false,
         "unknown": false
       },
-      "price": 40.48,
+      "price": 41.98,
       "stock": "unknown",
-      "perOunce": 11.905882352941175
+      "perOunce": 12.34705882352941
     },
     "name": "Paco Rabanne",
     "count": 153,
@@ -3983,9 +3986,9 @@
           "set": false,
           "unknown": false
         },
-        "price": 68.84,
+        "price": 70.19,
         "stock": "unknown",
-        "perOunce": 16.39047619047619
+        "perOunce": 16.711904761904762
       },
       "travel": {
         "id": "569715",
@@ -4033,11 +4036,11 @@
       "inStock": 0,
       "outOfStock": 19,
       "other": 0,
-      "unknown": 122
+      "unknown": 123
     },
     "formatCounts": {
       "Eau de Toilette": 45,
-      "Eau de Parfum": 80,
+      "Eau de Parfum": 81,
       "Parfum": 7,
       "Not supplied": 9
     },
@@ -4064,7 +4067,7 @@
       "4.2 oz": 6,
       "5 oz": 1,
       "5.1 oz": 2,
-      "6.7 oz": 8,
+      "6.7 oz": 9,
       "6.8 oz": 1
     },
     "entry": {
@@ -4105,14 +4108,14 @@
       "perOunce": 12.088059701492536
     },
     "name": "Dolce & Gabbana",
-    "count": 141,
+    "count": 142,
     "categories": {
-      "mens": 62,
+      "mens": 63,
       "unisex": 2,
       "womens": 77
     },
     "genders": {
-      "Men": 62,
+      "Men": 63,
       "Women": 79
     },
     "formats": [
@@ -4127,7 +4130,7 @@
         6.8
       ]
     },
-    "validSizes": 131,
+    "validSizes": 132,
     "sizeMissing": 10,
     "examples": [
       "Dolce & Gabbana Devotion Eau De Parfum Spray 1.7 oz",
@@ -4135,7 +4138,7 @@
     ],
     "pack": {
       "tester": 20,
-      "unboxed": 10,
+      "unboxed": 11,
       "boxed": 0,
       "set": 0,
       "unknown": 111
@@ -4208,9 +4211,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 14,
+      "outOfStock": 15,
       "other": 0,
-      "unknown": 44
+      "unknown": 43
     },
     "formatCounts": {
       "Eau de Parfum": 33,
@@ -4382,10 +4385,10 @@
       "inStock": 0,
       "outOfStock": 7,
       "other": 0,
-      "unknown": 51
+      "unknown": 52
     },
     "formatCounts": {
-      "Eau de Toilette": 22,
+      "Eau de Toilette": 23,
       "Eau de Parfum": 32,
       "Parfum": 1,
       "Not supplied": 1,
@@ -4409,7 +4412,7 @@
       "2.5 oz": 3,
       "3 oz": 1,
       "3.3 oz": 1,
-      "3.4 oz": 24,
+      "3.4 oz": 25,
       "5 oz": 2,
       "6.8 oz": 1
     },
@@ -4451,14 +4454,14 @@
       "perOunce": 20.644117647058824
     },
     "name": "Bvlgari",
-    "count": 58,
+    "count": 59,
     "categories": {
-      "mens": 24,
+      "mens": 25,
       "unisex": 1,
       "womens": 33
     },
     "genders": {
-      "Men": 24,
+      "Men": 25,
       "Women": 34
     },
     "formats": [
@@ -4474,14 +4477,14 @@
         6.8
       ]
     },
-    "validSizes": 53,
+    "validSizes": 54,
     "sizeMissing": 5,
     "examples": [
       "Bvlgari Aqua Divina Eau De Toilette Spray 1.3 oz",
       "Bvlgari Aqua Divina Eau De Toilette Spray 2.2 oz"
     ],
     "pack": {
-      "tester": 2,
+      "tester": 3,
       "unboxed": 4,
       "boxed": 0,
       "set": 0,
@@ -4731,12 +4734,12 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 14,
+      "outOfStock": 10,
       "other": 0,
-      "unknown": 129
+      "unknown": 135
     },
     "formatCounts": {
-      "Eau de Parfum": 120,
+      "Eau de Parfum": 122,
       "Body Spray": 1,
       "Extrait de Parfum": 20,
       "Parfum": 1,
@@ -4752,9 +4755,9 @@
       "1.7 oz": 2,
       "2.7 oz": 10,
       "2.8 oz": 1,
-      "3 oz": 9,
+      "3 oz": 10,
       "3.0 oz": 1,
-      "3.4 oz": 115,
+      "3.4 oz": 116,
       "5 oz": 1,
       "5.07 oz": 2,
       "8 oz": 1
@@ -4773,7 +4776,7 @@
         "set": false,
         "unknown": true
       },
-      "price": 23.98,
+      "price": 28.48,
       "stock": "unknown"
     },
     "lowestInStock": null,
@@ -4797,14 +4800,14 @@
       "perOunce": 8.376470588235295
     },
     "name": "Afnan",
-    "count": 143,
+    "count": 145,
     "categories": {
-      "mens": 25,
+      "mens": 27,
       "unisex": 72,
       "womens": 46
     },
     "genders": {
-      "Men": 63,
+      "Men": 65,
       "Women": 80
     },
     "formats": [
@@ -4821,7 +4824,7 @@
         8
       ]
     },
-    "validSizes": 142,
+    "validSizes": 144,
     "sizeMissing": 1,
     "examples": [
       "Afnan Ornament Eau De Parfum Spray 3.4 oz",
@@ -4832,10 +4835,10 @@
       "unboxed": 8,
       "boxed": 0,
       "set": 0,
-      "unknown": 134
+      "unknown": 136
     },
     "price": [
-      23.98,
+      28.48,
       125.54
     ]
   },
@@ -4918,16 +4921,16 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 20,
+      "outOfStock": 23,
       "other": 0,
-      "unknown": 352
+      "unknown": 351
     },
     "formatCounts": {
-      "Eau de Parfum": 351,
+      "Eau de Parfum": 352,
       "Body Spray": 4,
       "Not supplied": 11,
       "Deodorant": 2,
-      "Perfume Oil": 4
+      "Perfume Oil": 5
     },
     "travelCount": 4,
     "travelSizes": [
@@ -4973,7 +4976,7 @@
     ],
     "sizeCounts": {
       "--": 3,
-      ".67 oz": 9,
+      ".67 oz": 10,
       "0.08 oz": 1,
       "0.34 oz": 1,
       "1.7 oz": 5,
@@ -4991,7 +4994,7 @@
       "2.82 oz": 1,
       "3 oz": 1,
       "3.04 oz": 5,
-      "3.4 oz": 293,
+      "3.4 oz": 294,
       "3.7 oz": 1,
       "5.07 oz": 9,
       "6.67 oz": 2,
@@ -5035,16 +5038,16 @@
       "perOunce": 5.729411764705882
     },
     "name": "Lattafa",
-    "count": 372,
+    "count": 374,
     "categories": {
       "gift-sets": 3,
       "mens": 42,
       "unisex": 251,
-      "womens": 76
+      "womens": 78
     },
     "genders": {
       "Men": 157,
-      "Women": 215
+      "Women": 217
     },
     "formats": [
       "Body Spray",
@@ -5059,15 +5062,15 @@
         6.7
       ]
     },
-    "validSizes": 360,
-    "sizeMissing": 12,
+    "validSizes": 361,
+    "sizeMissing": 13,
     "examples": [
       "Lattafa Asateer Eau De Parfum Spray 3.4 oz",
       "Lattafa Fakhar Eau De Parfum Spray 3.4 oz"
     ],
     "pack": {
       "tester": 2,
-      "unboxed": 35,
+      "unboxed": 37,
       "boxed": 0,
       "set": 3,
       "unknown": 335
@@ -5401,9 +5404,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 9,
+      "outOfStock": 10,
       "other": 0,
-      "unknown": 71
+      "unknown": 70
     },
     "formatCounts": {
       "Eau de Toilette": 33,
@@ -5711,9 +5714,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 20,
+      "outOfStock": 18,
       "other": 0,
-      "unknown": 129
+      "unknown": 131
     },
     "formatCounts": {
       "Eau de Toilette": 44,
@@ -5785,7 +5788,7 @@
         "set": false,
         "unknown": true
       },
-      "price": 35.98,
+      "price": 34.48,
       "stock": "unknown"
     },
     "lowestInStock": null,
@@ -5848,7 +5851,7 @@
       "unknown": 122
     },
     "price": [
-      35.98,
+      34.48,
       652.04
     ]
   },
@@ -5898,9 +5901,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 20,
+      "outOfStock": 23,
       "other": 0,
-      "unknown": 283
+      "unknown": 280
     },
     "formatCounts": {
       "Cologne": 299,
@@ -5932,7 +5935,7 @@
         "unknown": true
       },
       "price": 14.98,
-      "stock": "unknown",
+      "stock": "outOfStock",
       "perOunce": 14.98
     },
     "lowestInStock": null,
@@ -6076,7 +6079,7 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 11,
+      "outOfStock": 12,
       "other": 0,
       "unknown": 249
     },
@@ -6084,12 +6087,12 @@
       "Eau de Parfum": 134,
       "Perfume": 2,
       "Parfum": 2,
-      "Perfume Oil": 52,
+      "Perfume Oil": 53,
       "Extrait de Parfum": 50,
       "Not supplied": 19,
       "Eau de Toilette": 1
     },
-    "travelCount": 65,
+    "travelCount": 66,
     "travelSizes": [
       "0.34 oz",
       "0.4 oz",
@@ -6146,7 +6149,7 @@
       "0.4 oz": 1,
       "0.41 oz": 30,
       "0.5 oz": 4,
-      "0.51 oz": 20,
+      "0.51 oz": 21,
       "0.61 oz": 2,
       "0.68 oz": 1,
       "0.81 oz": 2,
@@ -6211,16 +6214,16 @@
       "perOunce": 7.387573964497041
     },
     "name": "Al Haramain",
-    "count": 260,
+    "count": 261,
     "categories": {
       "gift-sets": 2,
       "mens": 86,
       "unisex": 66,
-      "womens": 106
+      "womens": 107
     },
     "genders": {
       "Men": 119,
-      "Women": 141
+      "Women": 142
     },
     "formats": [
       "Eau de Parfum",
@@ -6237,7 +6240,7 @@
         10
       ]
     },
-    "validSizes": 250,
+    "validSizes": 251,
     "sizeMissing": 10,
     "examples": [
       "Al Haramain 50 Years Platinum Oud Eau De Parfum Spray (Unisex) 3.3 oz",
@@ -6245,7 +6248,7 @@
     ],
     "pack": {
       "tester": 8,
-      "unboxed": 18,
+      "unboxed": 19,
       "boxed": 0,
       "set": 2,
       "unknown": 234
@@ -6335,9 +6338,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 4,
+      "outOfStock": 3,
       "other": 0,
-      "unknown": 200
+      "unknown": 201
     },
     "formatCounts": {
       "Eau de Toilette": 135,
@@ -6514,12 +6517,12 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 17,
+      "outOfStock": 18,
       "other": 0,
       "unknown": 189
     },
     "formatCounts": {
-      "Eau de Parfum": 202,
+      "Eau de Parfum": 203,
       "Body Mist": 3,
       "Parfum": 1
     },
@@ -6533,7 +6536,7 @@
       "2.8 oz": 1,
       "3 oz": 1,
       "3.04 oz": 2,
-      "3.4 oz": 179,
+      "3.4 oz": 180,
       "8.4 oz": 3
     },
     "entry": {
@@ -6575,15 +6578,15 @@
       "perOunce": 5.288235294117647
     },
     "name": "Maison Alhambra",
-    "count": 206,
+    "count": 207,
     "categories": {
       "mens": 57,
       "unisex": 99,
-      "womens": 50
+      "womens": 51
     },
     "genders": {
       "Men": 82,
-      "Women": 124
+      "Women": 125
     },
     "formats": [
       "Body Mist",
@@ -6597,7 +6600,7 @@
         8.4
       ]
     },
-    "validSizes": 206,
+    "validSizes": 207,
     "sizeMissing": 0,
     "examples": [
       "Maison Alhambra Detonate Eau De Parfum Spray 3.4 oz",
@@ -6608,7 +6611,7 @@
       "unboxed": 18,
       "boxed": 0,
       "set": 0,
-      "unknown": 188
+      "unknown": 189
     },
     "price": [
       17.98,
@@ -6680,10 +6683,10 @@
       "inStock": 0,
       "outOfStock": 15,
       "other": 0,
-      "unknown": 152
+      "unknown": 153
     },
     "formatCounts": {
-      "Eau de Parfum": 159,
+      "Eau de Parfum": 160,
       "Eau de Toilette": 2,
       "Not supplied": 1,
       "Perfume Oil": 2,
@@ -6712,7 +6715,7 @@
       "2.5 oz": 11,
       "3 oz": 7,
       "3.0 oz": 1,
-      "3.3 oz": 13,
+      "3.3 oz": 14,
       "3.33 oz": 10,
       "3.38 oz": 67,
       "3.4 oz": 17,
@@ -6758,14 +6761,14 @@
       "perOunce": 4.875739644970414
     },
     "name": "Rasasi",
-    "count": 167,
+    "count": 168,
     "categories": {
-      "mens": 77,
+      "mens": 78,
       "unisex": 34,
       "womens": 56
     },
     "genders": {
-      "Men": 83,
+      "Men": 84,
       "Women": 84
     },
     "formats": [
@@ -6781,7 +6784,7 @@
         6.76
       ]
     },
-    "validSizes": 167,
+    "validSizes": 168,
     "sizeMissing": 0,
     "examples": [
       "Rasasi Aiyara Eau De Parfum Spray 3.38 oz",
@@ -6789,14 +6792,14 @@
     ],
     "pack": {
       "tester": 1,
-      "unboxed": 22,
+      "unboxed": 23,
       "boxed": 0,
       "set": 0,
       "unknown": 144
     },
     "price": [
       16.48,
-      188.99
+      157.94
     ]
   },
   "hermes": {
@@ -6863,20 +6866,20 @@
       "inStock": 0,
       "outOfStock": 13,
       "other": 0,
-      "unknown": 126
+      "unknown": 127
     },
     "formatCounts": {
       "Eau de Toilette": 70,
       "Parfum": 3,
       "Eau de Cologne": 14,
-      "Eau de Parfum": 40,
+      "Eau de Parfum": 41,
       "Not supplied": 4,
       "Perfume": 2,
       "After Shave": 1,
       "Deodorant": 3,
       "Cologne": 2
     },
-    "travelCount": 10,
+    "travelCount": 11,
     "travelSizes": [
       ".25 oz",
       "1 oz",
@@ -6887,7 +6890,7 @@
       ".06 oz": 1,
       ".25 oz": 1,
       ".5 oz": 1,
-      "1 oz": 8,
+      "1 oz": 9,
       "1.0 oz": 1,
       "1.18 oz": 1,
       "1.6 oz": 14,
@@ -6943,15 +6946,15 @@
       "perOunce": 14.50597014925373
     },
     "name": "Hermes",
-    "count": 139,
+    "count": 140,
     "categories": {
       "mens": 39,
       "unisex": 29,
-      "womens": 71
+      "womens": 72
     },
     "genders": {
       "Men": 57,
-      "Women": 82
+      "Women": 83
     },
     "formats": [
       "After Shave",
@@ -6970,7 +6973,7 @@
         6.8
       ]
     },
-    "validSizes": 136,
+    "validSizes": 137,
     "sizeMissing": 3,
     "examples": [
       "Hermes Eau D'Orange Verte Eau De Toilette Spray Concentre (Unisex) 3.4 oz",
@@ -6978,7 +6981,7 @@
     ],
     "pack": {
       "tester": 29,
-      "unboxed": 8,
+      "unboxed": 9,
       "boxed": 0,
       "set": 0,
       "unknown": 102
@@ -7051,9 +7054,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 7,
+      "outOfStock": 8,
       "other": 0,
-      "unknown": 119
+      "unknown": 118
     },
     "formatCounts": {
       "Eau de Toilette": 49,
@@ -7509,14 +7512,14 @@
       "inStock": 0,
       "outOfStock": 2,
       "other": 0,
-      "unknown": 112
+      "unknown": 113
     },
     "formatCounts": {
-      "Eau de Parfum": 100,
+      "Eau de Parfum": 101,
       "Extrait de Parfum": 1,
       "Parfum": 13
     },
-    "travelCount": 13,
+    "travelCount": 14,
     "travelSizes": [
       "1 oz",
       "1.0 oz"
@@ -7559,7 +7562,7 @@
     ],
     "sizeCounts": {
       "--": 3,
-      "1 oz": 12,
+      "1 oz": 13,
       "1.0 oz": 1,
       "1.6 oz": 1,
       "1.7 oz": 52,
@@ -7604,16 +7607,16 @@
       "perOunce": 69.48235294117647
     },
     "name": "Xerjoff",
-    "count": 114,
+    "count": 115,
     "categories": {
       "gift-sets": 3,
       "mens": 10,
       "unisex": 73,
-      "womens": 28
+      "womens": 29
     },
     "genders": {
       "Men": 19,
-      "Women": 95
+      "Women": 96
     },
     "formats": [
       "Eau de Parfum",
@@ -7627,7 +7630,7 @@
         3.4
       ]
     },
-    "validSizes": 111,
+    "validSizes": 112,
     "sizeMissing": 3,
     "examples": [
       "Xerjoff 17/17 Stone Label Elle Eau De Parfum Spray 1.7 oz",
@@ -7635,7 +7638,7 @@
     ],
     "pack": {
       "tester": 4,
-      "unboxed": 2,
+      "unboxed": 3,
       "boxed": 0,
       "set": 3,
       "unknown": 108
@@ -7728,13 +7731,13 @@
       "inStock": 0,
       "outOfStock": 10,
       "other": 0,
-      "unknown": 96
+      "unknown": 97
     },
     "formatCounts": {
       "Eau de Toilette": 55,
       "Body Spray": 5,
       "Body Mist": 6,
-      "Eau de Parfum": 37,
+      "Eau de Parfum": 38,
       "Not supplied": 3
     },
     "travelCount": 8,
@@ -7785,7 +7788,7 @@
       "1 oz": 2,
       "1.7 oz": 7,
       "3 oz": 2,
-      "3.4 oz": 66,
+      "3.4 oz": 67,
       "5 oz": 2,
       "6 oz": 3,
       "6.7 oz": 4,
@@ -7830,15 +7833,15 @@
       "perOunce": 6.55
     },
     "name": "Perry Ellis",
-    "count": 106,
+    "count": 107,
     "categories": {
       "gift-sets": 7,
       "mens": 55,
-      "womens": 44
+      "womens": 45
     },
     "genders": {
       "Men": 57,
-      "Women": 49
+      "Women": 50
     },
     "formats": [
       "Body Mist",
@@ -7853,7 +7856,7 @@
         8
       ]
     },
-    "validSizes": 98,
+    "validSizes": 99,
     "sizeMissing": 8,
     "examples": [
       "Perry Ellis 360 Eau De Toilette Spray 1 oz",
@@ -7861,7 +7864,7 @@
     ],
     "pack": {
       "tester": 8,
-      "unboxed": 9,
+      "unboxed": 10,
       "boxed": 0,
       "set": 7,
       "unknown": 89
@@ -8086,9 +8089,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 7,
+      "outOfStock": 8,
       "other": 0,
-      "unknown": 89
+      "unknown": 88
     },
     "formatCounts": {
       "Eau de Parfum": 49,
@@ -8274,12 +8277,12 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 5,
+      "outOfStock": 6,
       "other": 0,
       "unknown": 92
     },
     "formatCounts": {
-      "Eau de Parfum": 63,
+      "Eau de Parfum": 64,
       "Not supplied": 3,
       "Extrait de Parfum": 10,
       "Perfume Oil": 19,
@@ -8344,7 +8347,7 @@
       "1.86 oz": 2,
       "2.5 oz": 12,
       "3.21 oz": 2,
-      "3.4 oz": 37,
+      "3.4 oz": 38,
       "33 mm": 1,
       "70 grams": 1
     },
@@ -8387,16 +8390,16 @@
       "perOunce": 8.376470588235295
     },
     "name": "Swiss Arabian",
-    "count": 97,
+    "count": 98,
     "categories": {
       "gift-sets": 2,
       "mens": 18,
       "unisex": 48,
-      "womens": 29
+      "womens": 30
     },
     "genders": {
       "Men": 48,
-      "Women": 49
+      "Women": 50
     },
     "formats": [
       "Eau de Parfum",
@@ -8411,7 +8414,7 @@
         3.4
       ]
     },
-    "validSizes": 84,
+    "validSizes": 85,
     "sizeMissing": 13,
     "examples": [
       "Swiss Arabian Shaghaf Eau De Parfum Spray (unboxed) 2.5 oz",
@@ -8422,7 +8425,7 @@
       "unboxed": 7,
       "boxed": 0,
       "set": 2,
-      "unknown": 89
+      "unknown": 90
     },
     "price": [
       25.48,
@@ -8583,10 +8586,10 @@
       "inStock": 0,
       "outOfStock": 1,
       "other": 0,
-      "unknown": 80
+      "unknown": 81
     },
     "formatCounts": {
-      "Eau de Parfum": 74,
+      "Eau de Parfum": 75,
       "Extrait de Parfum": 7
     },
     "travelCount": 0,
@@ -8594,7 +8597,7 @@
     "sets": [],
     "sizeCounts": {
       "2.72 oz": 1,
-      "3.4 oz": 73,
+      "3.4 oz": 74,
       "5 oz": 7
     },
     "entry": {
@@ -8636,14 +8639,14 @@
       "perOunce": 9.258823529411766
     },
     "name": "Dumont Paris",
-    "count": 81,
+    "count": 82,
     "categories": {
-      "mens": 27,
+      "mens": 28,
       "unisex": 28,
       "womens": 26
     },
     "genders": {
-      "Men": 43,
+      "Men": 44,
       "Women": 38
     },
     "formats": [
@@ -8657,7 +8660,7 @@
         5
       ]
     },
-    "validSizes": 81,
+    "validSizes": 82,
     "sizeMissing": 0,
     "examples": [
       "Dumont Paris Dumont Admira Chic Eau De Parfum Spray 3.4 oz",
@@ -8665,7 +8668,7 @@
     ],
     "pack": {
       "tester": 0,
-      "unboxed": 9,
+      "unboxed": 10,
       "boxed": 0,
       "set": 0,
       "unknown": 72
@@ -8691,9 +8694,9 @@
           "set": false,
           "unknown": false
         },
-        "price": 19.48,
+        "price": 20.98,
         "stock": "unknown",
-        "perOunce": 4.638095238095238
+        "perOunce": 4.995238095238095
       },
       "unboxed": {
         "id": "562326",
@@ -8831,9 +8834,9 @@
           "set": false,
           "unknown": false
         },
-        "price": 25.48,
+        "price": 29.98,
         "stock": "unknown",
-        "perOunce": 7.4941176470588236
+        "perOunce": 8.81764705882353
       },
       "travel": {
         "id": "572799",
@@ -8976,24 +8979,6 @@
         "stock": "unknown",
         "perOunce": 22.136000000000003
       },
-      "unboxed": {
-        "id": "574979",
-        "slug": "victorias-secret-hardcore-rose-eau-de-parfum-spray-unboxed-3-4-oz",
-        "title": "Victoria's Secret Hardcore Rose Eau De Parfum Spray (Unboxed) 3.4 oz",
-        "type": "Eau De Parfum Spray (Unboxed) 3.4 oz",
-        "size": "3.4 oz",
-        "condition": "",
-        "packaging": {
-          "tester": false,
-          "unboxed": true,
-          "boxed": false,
-          "set": false,
-          "unknown": false
-        },
-        "price": 102.59,
-        "stock": "unknown",
-        "perOunce": 30.173529411764708
-      },
       "travel": {
         "id": "570482",
         "slug": "victorias-secret-bombshell-passion-mini-edp-spray-23-oz",
@@ -9010,6 +8995,24 @@
         },
         "price": 22.48,
         "stock": "unknown"
+      },
+      "unboxed": {
+        "id": "574979",
+        "slug": "victorias-secret-hardcore-rose-eau-de-parfum-spray-unboxed-3-4-oz",
+        "title": "Victoria's Secret Hardcore Rose Eau De Parfum Spray (Unboxed) 3.4 oz",
+        "type": "Eau De Parfum Spray (Unboxed) 3.4 oz",
+        "size": "3.4 oz",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": true,
+          "boxed": false,
+          "set": false,
+          "unknown": false
+        },
+        "price": 102.59,
+        "stock": "outOfStock",
+        "perOunce": 30.173529411764708
       }
     },
     "bestUnitValue": null,
@@ -9019,9 +9022,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 20,
+      "outOfStock": 23,
       "other": 0,
-      "unknown": 65
+      "unknown": 62
     },
     "formatCounts": {
       "Eau de Parfum": 57,
@@ -9511,14 +9514,14 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 9,
+      "outOfStock": 11,
       "other": 0,
-      "unknown": 76
+      "unknown": 75
     },
     "formatCounts": {
       "Deodorant": 4,
       "Not supplied": 16,
-      "Eau de Toilette": 32,
+      "Eau de Toilette": 33,
       "Eau de Parfum": 32,
       "Body Mist": 1
     },
@@ -9558,7 +9561,7 @@
       "16.8 oz": 2,
       "2.5 oz": 1,
       "2.6 oz": 2,
-      "3.3 oz": 29,
+      "3.3 oz": 30,
       "3.4 oz": 15,
       "4.2 oz": 11,
       "6.7 oz": 1,
@@ -9580,7 +9583,7 @@
         "unknown": true
       },
       "price": 1.48,
-      "stock": "unknown"
+      "stock": "outOfStock"
     },
     "lowestInStock": null,
     "topInStock": [],
@@ -9603,13 +9606,13 @@
       "perOunce": 4.280952380952381
     },
     "name": "Elizabeth Arden",
-    "count": 85,
+    "count": 86,
     "categories": {
       "gift-sets": 1,
-      "womens": 84
+      "womens": 85
     },
     "genders": {
-      "Women": 85
+      "Women": 86
     },
     "formats": [
       "Body Mist",
@@ -9624,7 +9627,7 @@
         16.8
       ]
     },
-    "validSizes": 82,
+    "validSizes": 83,
     "sizeMissing": 3,
     "examples": [
       "Elizabeth Arden 5Th Avenue Body Lotion 6.8 oz",
@@ -9632,7 +9635,7 @@
     ],
     "pack": {
       "tester": 8,
-      "unboxed": 13,
+      "unboxed": 14,
       "boxed": 0,
       "set": 1,
       "unknown": 64
@@ -10111,13 +10114,13 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 3,
+      "outOfStock": 2,
       "other": 0,
-      "unknown": 70
+      "unknown": 73
     },
     "formatCounts": {
       "Deodorant": 4,
-      "Eau de Toilette": 22,
+      "Eau de Toilette": 24,
       "After Shave": 1,
       "Eau de Parfum": 32,
       "Parfum": 14
@@ -10155,7 +10158,7 @@
       "1.4 oz": 1,
       "1.6 oz": 1,
       "1.7 oz": 12,
-      "2.5 oz": 10,
+      "2.5 oz": 12,
       "2.6 oz": 1,
       "2.7 oz": 5,
       "3.3 oz": 1,
@@ -10203,14 +10206,14 @@
       "perOunce": 24.02058823529412
     },
     "name": "Jean Paul Gaultier",
-    "count": 73,
+    "count": 75,
     "categories": {
       "gift-sets": 1,
-      "mens": 47,
+      "mens": 49,
       "womens": 25
     },
     "genders": {
-      "Men": 48,
+      "Men": 50,
       "Women": 25
     },
     "formats": [
@@ -10227,7 +10230,7 @@
         6.8
       ]
     },
-    "validSizes": 71,
+    "validSizes": 73,
     "sizeMissing": 2,
     "examples": [
       "Jean Paul Gaultier Scandal Le Parfum",
@@ -10235,10 +10238,10 @@
     ],
     "pack": {
       "tester": 4,
-      "unboxed": 3,
+      "unboxed": 4,
       "boxed": 0,
       "set": 1,
-      "unknown": 66
+      "unknown": 67
     },
     "price": [
       28.48,
@@ -10291,9 +10294,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 1,
+      "outOfStock": 2,
       "other": 0,
-      "unknown": 69
+      "unknown": 68
     },
     "formatCounts": {
       "Eau de Parfum": 68,
@@ -10330,7 +10333,7 @@
         "unknown": true
       },
       "price": 4.49,
-      "stock": "unknown"
+      "stock": "outOfStock"
     },
     "lowestInStock": null,
     "topInStock": [],
@@ -10676,7 +10679,7 @@
     },
     "price": [
       161.99,
-      897.74
+      913.94
     ]
   },
   "ajmal": {
@@ -10725,29 +10728,29 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 7,
+      "outOfStock": 9,
       "other": 0,
       "unknown": 59
     },
     "formatCounts": {
-      "Eau de Parfum": 66
+      "Eau de Parfum": 68
     },
     "travelCount": 0,
     "travelSizes": [],
     "sets": [],
     "sizeCounts": {
       "1.7 oz": 6,
-      "2.5 oz": 29,
-      "3 oz": 4,
+      "2.5 oz": 30,
+      "3 oz": 5,
       "3.0 oz": 2,
       "3.4 oz": 25
     },
     "entry": {
-      "id": "547320",
-      "slug": "ajmal-dlight-eau-de-parfum-spray-2-5-oz",
-      "title": "Ajmal D'light Eau De Parfum Spray 2.5 oz",
-      "type": "Eau De Parfum Spray 2.5 oz",
-      "size": "2.5 oz",
+      "id": "541995",
+      "slug": "ajmal-dawn-eau-de-parfum-spray-3-oz",
+      "title": "Ajmal Dawn Eau De Parfum Spray 3 oz",
+      "type": "Eau De Parfum Spray 3 oz",
+      "size": "3 oz",
       "condition": "",
       "packaging": {
         "tester": false,
@@ -10758,7 +10761,7 @@
       },
       "price": 28.48,
       "stock": "unknown",
-      "perOunce": 11.392
+      "perOunce": 9.493333333333334
     },
     "lowestInStock": null,
     "topInStock": [],
@@ -10781,15 +10784,15 @@
       "perOunce": 8.376470588235295
     },
     "name": "Ajmal",
-    "count": 66,
+    "count": 68,
     "categories": {
       "mens": 17,
       "unisex": 23,
-      "womens": 26
+      "womens": 28
     },
     "genders": {
       "Men": 23,
-      "Women": 43
+      "Women": 45
     },
     "formats": [
       "Eau de Parfum"
@@ -10801,7 +10804,7 @@
         3.4
       ]
     },
-    "validSizes": 66,
+    "validSizes": 68,
     "sizeMissing": 0,
     "examples": [
       "Ajmal Evoke Gold Eau De Parfum Spray (unboxed) 3 oz",
@@ -10809,10 +10812,10 @@
     ],
     "pack": {
       "tester": 1,
-      "unboxed": 8,
+      "unboxed": 9,
       "boxed": 0,
       "set": 0,
-      "unknown": 57
+      "unknown": 58
     },
     "price": [
       28.48,
@@ -10883,12 +10886,12 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 11,
+      "outOfStock": 10,
       "other": 0,
-      "unknown": 54
+      "unknown": 56
     },
     "formatCounts": {
-      "Eau de Toilette": 18,
+      "Eau de Toilette": 19,
       "Cologne": 19,
       "After Shave": 1,
       "Body Mist": 2,
@@ -10911,7 +10914,7 @@
       "1.6 oz": 1,
       "1.7 oz": 7,
       "2.5 oz": 3,
-      "3.4 oz": 25,
+      "3.4 oz": 26,
       "4.2 oz": 13,
       "5 oz": 1,
       "6 oz": 2,
@@ -10940,32 +10943,32 @@
     "lowestInStock": null,
     "topInStock": [],
     "lowestUnit": {
-      "id": "447531",
-      "slug": "liz-claiborne-curve-crush-eau-de-cologne-spray-tester-4-2-oz",
-      "title": "Liz Claiborne Curve Crush Eau De Cologne Spray (Tester) 4.2 oz",
-      "type": "Eau De Cologne Spray (Tester) 4.2 oz",
-      "size": "4.2 oz",
+      "id": "492033",
+      "slug": "liz-claiborne-curve-chill-eau-de-toilette-spray-unboxed-3-4-oz",
+      "title": "Liz Claiborne Curve Chill Eau De Toilette Spray (unboxed) 3.4 oz",
+      "type": "Eau De Toilette Spray (unboxed) 3.4 oz",
+      "size": "3.4 oz",
       "condition": "",
       "packaging": {
-        "tester": true,
-        "unboxed": false,
+        "tester": false,
+        "unboxed": true,
         "boxed": false,
         "set": false,
         "unknown": false
       },
-      "price": 22.48,
+      "price": 17.98,
       "stock": "unknown",
-      "perOunce": 5.352380952380952
+      "perOunce": 5.288235294117647
     },
     "name": "Liz Claiborne",
-    "count": 65,
+    "count": 66,
     "categories": {
       "mens": 38,
-      "womens": 27
+      "womens": 28
     },
     "genders": {
       "Men": 38,
-      "Women": 27
+      "Women": 28
     },
     "formats": [
       "After Shave",
@@ -10983,7 +10986,7 @@
         8
       ]
     },
-    "validSizes": 61,
+    "validSizes": 62,
     "sizeMissing": 4,
     "examples": [
       "Liz Claiborne Bora Bora Cologne Spray (unboxed) 3.4 oz",
@@ -10991,7 +10994,7 @@
     ],
     "pack": {
       "tester": 5,
-      "unboxed": 8,
+      "unboxed": 9,
       "boxed": 0,
       "set": 0,
       "unknown": 52
@@ -11017,9 +11020,9 @@
           "set": false,
           "unknown": true
         },
-        "price": 64.79,
+        "price": 67.49,
         "stock": "unknown",
-        "perOunce": 64.79
+        "perOunce": 67.49
       },
       "tester": {
         "id": "566146",
@@ -12137,9 +12140,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 2,
+      "outOfStock": 3,
       "other": 0,
-      "unknown": 27
+      "unknown": 26
     },
     "formatCounts": {
       "Eau de Parfum": 8,
@@ -12559,9 +12562,9 @@
           "set": false,
           "unknown": true
         },
-        "price": 34.48,
+        "price": 35.98,
         "stock": "unknown",
-        "perOunce": 34.48
+        "perOunce": 35.98
       },
       "unboxed": {
         "id": "563767",
@@ -13208,15 +13211,15 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 5,
+      "outOfStock": 6,
       "other": 0,
-      "unknown": 58
+      "unknown": 57
     },
     "formatCounts": {
       "Eau de Toilette": 8,
       "Eau de Parfum": 42,
-      "Body Mist": 11,
       "Deodorant": 1,
+      "Body Mist": 11,
       "Eau de Cologne": 1
     },
     "travelCount": 7,
@@ -13336,9 +13339,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 3,
+      "outOfStock": 4,
       "other": 0,
-      "unknown": 49
+      "unknown": 48
     },
     "formatCounts": {
       "Eau de Parfum": 45,
@@ -13691,17 +13694,17 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 7,
+      "outOfStock": 8,
       "other": 0,
       "unknown": 48
     },
     "formatCounts": {
       "Eau de Toilette": 32,
-      "Eau de Parfum": 11,
-      "After Shave": 1,
+      "Eau de Parfum": 12,
       "Not supplied": 3,
       "Parfum": 7,
-      "Body Spray": 1
+      "Body Spray": 1,
+      "After Shave": 1
     },
     "travelCount": 5,
     "travelSizes": [
@@ -13743,7 +13746,7 @@
       "2.7 oz": 4,
       "3.3 oz": 1,
       "3.38 oz": 1,
-      "3.4 oz": 20,
+      "3.4 oz": 21,
       "4.2 oz": 1,
       "5 oz": 1,
       "6.7 oz": 2,
@@ -13787,14 +13790,14 @@
       "perOunce": 10.123529411764707
     },
     "name": "Azzaro",
-    "count": 55,
+    "count": 56,
     "categories": {
       "gift-sets": 1,
-      "mens": 43,
+      "mens": 44,
       "womens": 11
     },
     "genders": {
-      "Men": 44,
+      "Men": 45,
       "Women": 11
     },
     "formats": [
@@ -13811,22 +13814,22 @@
         6.8
       ]
     },
-    "validSizes": 50,
+    "validSizes": 51,
     "sizeMissing": 5,
     "examples": [
-      "Azzaro Wanted Eau De Parfum Spray 3.4 oz",
-      "Azzaro Chrome Azure Eau De Toilette Spray 3.4 oz"
+      "Azzaro Wanted Eau De Parfum Spray (unboxed) 3.4 oz",
+      "Azzaro Wanted Eau De Parfum Spray 3.4 oz"
     ],
     "pack": {
       "tester": 2,
-      "unboxed": 4,
+      "unboxed": 5,
       "boxed": 0,
       "set": 1,
       "unknown": 49
     },
     "price": [
       2.98,
-      186.29
+      137.69
     ]
   },
   "ariana-grande": {
@@ -14503,7 +14506,7 @@
     },
     "price": [
       14.98,
-      74.24
+      78.29
     ]
   },
   "flavia": {
@@ -14562,9 +14565,9 @@
         "set": false,
         "unknown": true
       },
-      "price": 20.98,
+      "price": 22.48,
       "stock": "unknown",
-      "perOunce": 6.993333333333333
+      "perOunce": 7.493333333333333
     },
     "lowestInStock": null,
     "topInStock": [],
@@ -14582,9 +14585,9 @@
         "set": false,
         "unknown": true
       },
-      "price": 20.98,
+      "price": 22.48,
       "stock": "unknown",
-      "perOunce": 6.993333333333333
+      "perOunce": 7.493333333333333
     },
     "name": "Flavia",
     "count": 37,
@@ -14620,7 +14623,7 @@
       "unknown": 36
     },
     "price": [
-      20.98,
+      22.48,
       56.69
     ]
   },
@@ -14869,9 +14872,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 5,
+      "outOfStock": 4,
       "other": 0,
-      "unknown": 32
+      "unknown": 33
     },
     "formatCounts": {
       "Eau de Parfum": 15,
@@ -14999,11 +15002,11 @@
       "inStock": 0,
       "outOfStock": 4,
       "other": 0,
-      "unknown": 35
+      "unknown": 36
     },
     "formatCounts": {
       "Eau de Cologne": 2,
-      "Cologne": 11,
+      "Cologne": 12,
       "Not supplied": 2,
       "After Shave": 6,
       "Deodorant": 1,
@@ -15029,7 +15032,7 @@
       "4 oz": 3,
       "5.7 oz": 1,
       "6 oz": 1,
-      "8 oz": 8
+      "8 oz": 9
     },
     "entry": {
       "id": "418837",
@@ -15069,13 +15072,13 @@
       "perOunce": 4.847058823529412
     },
     "name": "Dana",
-    "count": 39,
+    "count": 40,
     "categories": {
-      "mens": 17,
+      "mens": 18,
       "womens": 22
     },
     "genders": {
-      "Men": 17,
+      "Men": 18,
       "Women": 22
     },
     "formats": [
@@ -15094,7 +15097,7 @@
         8
       ]
     },
-    "validSizes": 39,
+    "validSizes": 40,
     "sizeMissing": 0,
     "examples": [
       "Dana Ambush Cologne Spray (Low Filled) 1.8 oz",
@@ -15102,7 +15105,7 @@
     ],
     "pack": {
       "tester": 0,
-      "unboxed": 2,
+      "unboxed": 3,
       "boxed": 0,
       "set": 0,
       "unknown": 37
@@ -15302,10 +15305,10 @@
       "inStock": 0,
       "outOfStock": 2,
       "other": 0,
-      "unknown": 29
+      "unknown": 30
     },
     "formatCounts": {
-      "Eau de Toilette": 24,
+      "Eau de Toilette": 25,
       "Not supplied": 1,
       "Eau de Parfum": 5,
       "After Shave": 1
@@ -15315,7 +15318,7 @@
     "sets": [],
     "sizeCounts": {
       "1.7 oz": 3,
-      "2.7 oz": 5,
+      "2.7 oz": 6,
       "3.4 oz": 15,
       "6.7 oz": 5,
       "6.75 oz": 2,
@@ -15360,14 +15363,14 @@
       "perOunce": 4.629411764705883
     },
     "name": "Antonio Banderas",
-    "count": 31,
+    "count": 32,
     "categories": {
       "mens": 23,
-      "womens": 8
+      "womens": 9
     },
     "genders": {
       "Men": 23,
-      "Women": 8
+      "Women": 9
     },
     "formats": [
       "After Shave",
@@ -15381,7 +15384,7 @@
         6.8
       ]
     },
-    "validSizes": 31,
+    "validSizes": 32,
     "sizeMissing": 0,
     "examples": [
       "Antonio Banderas Antonio After Shave 3.4 oz",
@@ -15389,7 +15392,7 @@
     ],
     "pack": {
       "tester": 1,
-      "unboxed": 1,
+      "unboxed": 2,
       "boxed": 0,
       "set": 0,
       "unknown": 29
@@ -15978,12 +15981,12 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 10,
+      "outOfStock": 9,
       "other": 0,
-      "unknown": 47
+      "unknown": 49
     },
     "formatCounts": {
-      "Eau de Toilette": 33,
+      "Eau de Toilette": 34,
       "Eau de Parfum": 22,
       "Not supplied": 2
     },
@@ -16025,7 +16028,7 @@
       "0.8 oz": 1,
       "1 oz": 8,
       "1.7 oz": 11,
-      "2.5 oz": 1,
+      "2.5 oz": 2,
       "3.3 oz": 2,
       "3.4 oz": 22,
       "4.2 oz": 2
@@ -16068,15 +16071,15 @@
       "perOunce": 7.495238095238095
     },
     "name": "Moschino",
-    "count": 57,
+    "count": 58,
     "categories": {
       "gift-sets": 1,
-      "mens": 11,
+      "mens": 12,
       "unisex": 1,
       "womens": 44
     },
     "genders": {
-      "Men": 11,
+      "Men": 12,
       "Women": 46
     },
     "formats": [
@@ -16090,7 +16093,7 @@
         4.2
       ]
     },
-    "validSizes": 50,
+    "validSizes": 51,
     "sizeMissing": 7,
     "examples": [
       "Moschino Cheap & Chic Eau De Toilette Spray (Tester) 3.4 oz",
@@ -16101,7 +16104,7 @@
       "unboxed": 4,
       "boxed": 0,
       "set": 1,
-      "unknown": 41
+      "unknown": 42
     },
     "price": [
       4.49,
@@ -16290,9 +16293,9 @@
           "set": false,
           "unknown": false
         },
-        "price": 74.24,
+        "price": 82.34,
         "stock": "unknown",
-        "perOunce": 17.676190476190474
+        "perOunce": 19.604761904761904
       },
       "set": {
         "id": "462473",
@@ -16329,11 +16332,11 @@
         "stock": "unknown"
       },
       "unboxed": {
-        "id": "499200",
-        "slug": "issey-miyake-leau-dissey-issey-miyake-eau-de-toilette-spray-unboxed-2-5-oz",
-        "title": "Issey Miyake L'EAU D'ISSEY (issey Miyake) Eau De Toilette Spray (unboxed) 2.5 oz",
-        "type": "Eau De Toilette Spray (unboxed) 2.5 oz",
-        "size": "2.5 oz",
+        "id": "501617",
+        "slug": "issey-miyake-leau-dissey-pour-homme-intense-eau-de-toilette-spray-unboxed-4-2-oz",
+        "title": "Issey Miyake L'eau D'Issey Pour Homme Intense Eau De Toilette Spray (unboxed) 4.2 oz",
+        "type": "Eau De Toilette Spray (unboxed) 4.2 oz",
+        "size": "4.2 oz",
         "condition": "",
         "packaging": {
           "tester": false,
@@ -16342,9 +16345,9 @@
           "set": false,
           "unknown": false
         },
-        "price": 63.44,
-        "stock": "outOfStock",
-        "perOunce": 25.375999999999998
+        "price": 44.54,
+        "stock": "unknown",
+        "perOunce": 10.604761904761904
       }
     },
     "bestUnitValue": null,
@@ -16356,10 +16359,10 @@
       "inStock": 0,
       "outOfStock": 11,
       "other": 0,
-      "unknown": 56
+      "unknown": 57
     },
     "formatCounts": {
-      "Eau de Toilette": 44,
+      "Eau de Toilette": 45,
       "Eau de Parfum": 16,
       "Not supplied": 3,
       "After Shave": 2,
@@ -16400,7 +16403,7 @@
       "3 oz": 3,
       "3.3 oz": 18,
       "3.4 oz": 8,
-      "4.2 oz": 8,
+      "4.2 oz": 9,
       "6.7 oz": 2,
       "6.8 oz": 1
     },
@@ -16424,32 +16427,32 @@
     "lowestInStock": null,
     "topInStock": [],
     "lowestUnit": {
-      "id": "501501",
-      "slug": "issey-miyake-leau-dissey-pour-homme-sport-eau-de-toilette-spray-3-4-oz",
-      "title": "Issey Miyake L'eau D'Issey Pour Homme Sport Eau De Toilette Spray 3.4 oz",
-      "type": "Eau De Toilette Spray 3.4 oz",
-      "size": "3.4 oz",
+      "id": "501617",
+      "slug": "issey-miyake-leau-dissey-pour-homme-intense-eau-de-toilette-spray-unboxed-4-2-oz",
+      "title": "Issey Miyake L'eau D'Issey Pour Homme Intense Eau De Toilette Spray (unboxed) 4.2 oz",
+      "type": "Eau De Toilette Spray (unboxed) 4.2 oz",
+      "size": "4.2 oz",
       "condition": "",
       "packaging": {
         "tester": false,
-        "unboxed": false,
+        "unboxed": true,
         "boxed": false,
         "set": false,
-        "unknown": true
+        "unknown": false
       },
       "price": 44.54,
       "stock": "unknown",
-      "perOunce": 13.1
+      "perOunce": 10.604761904761904
     },
     "name": "Issey Miyake",
-    "count": 67,
+    "count": 68,
     "categories": {
       "gift-sets": 1,
-      "mens": 38,
+      "mens": 39,
       "womens": 28
     },
     "genders": {
-      "Men": 38,
+      "Men": 39,
       "Women": 29
     },
     "formats": [
@@ -16466,7 +16469,7 @@
         6.8
       ]
     },
-    "validSizes": 64,
+    "validSizes": 65,
     "sizeMissing": 3,
     "examples": [
       "Issey Miyake A Drop D'issey Eau De Parfum Fraiche Spray 1.6 oz",
@@ -16474,7 +16477,7 @@
     ],
     "pack": {
       "tester": 8,
-      "unboxed": 4,
+      "unboxed": 5,
       "boxed": 0,
       "set": 1,
       "unknown": 55
@@ -16960,10 +16963,10 @@
   "lalique": {
     "formatCues": {
       "tester": {
-        "id": "518563",
-        "slug": "lalique-encre-noire-sport-eau-de-toilette-spray-tester-3-3-oz",
-        "title": "Lalique Encre Noire Sport Eau De Toilette Spray (Tester) 3.3 oz",
-        "type": "Eau De Toilette Spray (Tester) 3.3 oz",
+        "id": "556587",
+        "slug": "lalique-amethyst-exquise-eau-de-parfum-spray-tester-3-3-oz",
+        "title": "Lalique Amethyst Exquise Eau De Parfum Spray (Tester) 3.3 oz",
+        "type": "Eau De Parfum Spray (Tester) 3.3 oz",
         "size": "3.3 oz",
         "condition": "",
         "packaging": {
@@ -16973,9 +16976,9 @@
           "set": false,
           "unknown": false
         },
-        "price": 34.48,
+        "price": 94.49,
         "stock": "unknown",
-        "perOunce": 10.448484848484847
+        "perOunce": 28.633333333333333
       },
       "unboxed": {
         "id": "489753",
@@ -17003,9 +17006,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 7,
+      "outOfStock": 8,
       "other": 0,
-      "unknown": 37
+      "unknown": 36
     },
     "formatCounts": {
       "Eau de Parfum": 37,
@@ -17290,7 +17293,7 @@
           "set": true,
           "unknown": true
         },
-        "price": 66.14,
+        "price": 70.19,
         "stock": "unknown"
       },
       "unboxed": {
@@ -17350,7 +17353,7 @@
           "set": true,
           "unknown": true
         },
-        "price": 66.14,
+        "price": 70.19,
         "stock": "unknown"
       },
       {
@@ -17473,7 +17476,7 @@
           "set": true,
           "unknown": true
         },
-        "price": 63.44,
+        "price": 75.59,
         "stock": "unknown"
       },
       "unboxed": {
@@ -17568,7 +17571,7 @@
           "set": true,
           "unknown": true
         },
-        "price": 63.44,
+        "price": 75.59,
         "stock": "unknown"
       },
       {
@@ -17676,7 +17679,7 @@
     },
     "price": [
       7.49,
-      74.24
+      75.59
     ]
   },
   "al-rehab": {
@@ -17932,9 +17935,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 2,
+      "outOfStock": 3,
       "other": 0,
-      "unknown": 42
+      "unknown": 41
     },
     "formatCounts": {
       "Eau de Parfum": 34,
@@ -17965,7 +17968,7 @@
         "unknown": true
       },
       "price": 28.48,
-      "stock": "unknown",
+      "stock": "outOfStock",
       "perOunce": 8.376470588235295
     },
     "lowestInStock": null,
@@ -17985,7 +17988,7 @@
         "unknown": true
       },
       "price": 28.48,
-      "stock": "unknown",
+      "stock": "outOfStock",
       "perOunce": 8.376470588235295
     },
     "name": "Khadlaj",
@@ -18280,9 +18283,9 @@
   "lomani": {
     "formatCues": {
       "unboxed": {
-        "id": "537867",
-        "slug": "lomani-spirit-millionaire-eau-de-parfum-spray-unboxed-3-3-oz",
-        "title": "Lomani Spirit Millionaire Eau De Parfum Spray (unboxed) 3.3 oz",
+        "id": "558371",
+        "slug": "lomani-spirit-millionaire-dark-fusion-eau-de-parfum-spray-unboxed-3-3-oz",
+        "title": "Lomani Spirit Millionaire Dark Fusion Eau De Parfum Spray (unboxed) 3.3 oz",
         "type": "Eau De Parfum Spray (unboxed) 3.3 oz",
         "size": "3.3 oz",
         "condition": "",
@@ -18293,9 +18296,9 @@
           "set": false,
           "unknown": false
         },
-        "price": 19.48,
+        "price": 40.48,
         "stock": "unknown",
-        "perOunce": 5.903030303030303
+        "perOunce": 12.266666666666666
       }
     },
     "bestUnitValue": null,
@@ -18305,9 +18308,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 1,
+      "outOfStock": 2,
       "other": 0,
-      "unknown": 56
+      "unknown": 55
     },
     "formatCounts": {
       "Eau de Toilette": 17,
@@ -18689,9 +18692,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 4,
+      "outOfStock": 5,
       "other": 0,
-      "unknown": 33
+      "unknown": 32
     },
     "formatCounts": {
       "Eau de Toilette": 22,
@@ -18792,9 +18795,9 @@
   "azha": {
     "formatCues": {
       "unboxed": {
-        "id": "572717",
-        "slug": "azha-kalimat-eau-de-parfum-spray-unboxed-3-3-oz",
-        "title": "Azha Kalimat Eau De Parfum Spray (Unboxed) 3.3 oz",
+        "id": "575117",
+        "slug": "azha-arabian-lady-eau-de-parfum-spray-unboxed-3-3-oz",
+        "title": "Azha Arabian Lady Eau De Parfum Spray (Unboxed) 3.3 oz",
         "type": "Eau De Parfum Spray (Unboxed) 3.3 oz",
         "size": "3.3 oz",
         "condition": "",
@@ -18805,9 +18808,9 @@
           "set": false,
           "unknown": false
         },
-        "price": 19.48,
-        "stock": "outOfStock",
-        "perOunce": 5.903030303030303
+        "price": 26.98,
+        "stock": "unknown",
+        "perOunce": 8.175757575757576
       }
     },
     "bestUnitValue": null,
@@ -18819,16 +18822,16 @@
       "inStock": 0,
       "outOfStock": 2,
       "other": 0,
-      "unknown": 55
+      "unknown": 56
     },
     "formatCounts": {
-      "Eau de Parfum": 57
+      "Eau de Parfum": 58
     },
     "travelCount": 0,
     "travelSizes": [],
     "sets": [],
     "sizeCounts": {
-      "3.3 oz": 54,
+      "3.3 oz": 55,
       "3.33 oz": 2,
       "3.38 oz": 1
     },
@@ -18871,14 +18874,14 @@
       "perOunce": 5.903030303030303
     },
     "name": "Azha",
-    "count": 57,
+    "count": 58,
     "categories": {
       "mens": 28,
-      "womens": 29
+      "womens": 30
     },
     "genders": {
       "Men": 28,
-      "Women": 29
+      "Women": 30
     },
     "formats": [
       "Eau de Parfum"
@@ -18890,7 +18893,7 @@
         3.38
       ]
     },
-    "validSizes": 57,
+    "validSizes": 58,
     "sizeMissing": 0,
     "examples": [
       "Azha Agarwood Amber Eau De Parfum Spray 3.3 oz",
@@ -18898,7 +18901,7 @@
     ],
     "pack": {
       "tester": 0,
-      "unboxed": 1,
+      "unboxed": 2,
       "boxed": 0,
       "set": 0,
       "unknown": 56
@@ -19441,7 +19444,7 @@
     },
     "price": [
       5.99,
-      38.98
+      40.48
     ]
   },
   "thierry-mugler": {
@@ -19506,9 +19509,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 10,
+      "outOfStock": 9,
       "other": 0,
-      "unknown": 46
+      "unknown": 47
     },
     "formatCounts": {
       "Eau de Parfum": 41,
@@ -20166,6 +20169,24 @@
         "price": 47.24,
         "stock": "unknown"
       },
+      "unboxed": {
+        "id": "566789",
+        "slug": "valentino-uomo-born-in-roma-coral-fantasy-eau-de-toilette-spray-unboxed-3-4-oz",
+        "title": "Valentino Uomo Born in Roma Coral Fantasy Eau De Toilette Spray (Unboxed) 3.4 oz",
+        "type": "Eau De Toilette Spray (Unboxed) 3.4 oz",
+        "size": "3.4 oz",
+        "condition": "",
+        "packaging": {
+          "tester": false,
+          "unboxed": true,
+          "boxed": false,
+          "set": false,
+          "unknown": false
+        },
+        "price": 198.44,
+        "stock": "unknown",
+        "perOunce": 58.36470588235294
+      },
       "tester": {
         "id": "530199",
         "slug": "valentino-uomo-eau-de-toilette-spray-tester-3-4-oz",
@@ -20183,24 +20204,6 @@
         "price": 110.69,
         "stock": "outOfStock",
         "perOunce": 32.555882352941175
-      },
-      "unboxed": {
-        "id": "566789",
-        "slug": "valentino-uomo-born-in-roma-coral-fantasy-eau-de-toilette-spray-unboxed-3-4-oz",
-        "title": "Valentino Uomo Born in Roma Coral Fantasy Eau De Toilette Spray (Unboxed) 3.4 oz",
-        "type": "Eau De Toilette Spray (Unboxed) 3.4 oz",
-        "size": "3.4 oz",
-        "condition": "",
-        "packaging": {
-          "tester": false,
-          "unboxed": true,
-          "boxed": false,
-          "set": false,
-          "unknown": false
-        },
-        "price": 198.44,
-        "stock": "outOfStock",
-        "perOunce": 58.36470588235294
       }
     },
     "bestUnitValue": null,
@@ -20210,9 +20213,9 @@
     "freeShippingEligibleSku": null,
     "stock": {
       "inStock": 0,
-      "outOfStock": 3,
+      "outOfStock": 2,
       "other": 0,
-      "unknown": 41
+      "unknown": 42
     },
     "formatCounts": {
       "Eau de Parfum": 24,
@@ -22089,9 +22092,9 @@
           "set": false,
           "unknown": false
         },
-        "price": 38.98,
+        "price": 41.98,
         "stock": "unknown",
-        "perOunce": 11.464705882352941
+        "perOunce": 12.34705882352941
       },
       "unboxed": {
         "id": "552528",

@@ -20,8 +20,8 @@
       "mutations": [
         {
           "source": "public/guide-content/best-beginner-fragrances-for-men.html",
-          "beforeSha256": "960a10b45003e105bc7dfb3b1220847fa2b9c87ad833a040f2c26c56c978da91",
-          "afterSha256": "13e7e222b7694e5906fd2a82915f5f8cac9723cc54234ecc3e379af0da609ef8",
+          "beforeSha256": "39ffbc6355fb997d418acb9a4109039d06220bc35758a2365f993cbc097cae3c",
+          "afterSha256": "102ad15bee9f0de25d2dd0d76ede1f360d06b81300958da024a8bd3cc4a1996f",
           "existingBytesPreserved": true
         }
       ],
@@ -47,8 +47,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/best-beginner-fragrances-for-men.html",
-          "beforeSha256": "1ce64a444a7a2dc952339076d2303c8684e112a59a2cd524e8f72c87eec457a9",
-          "afterSha256": "502d7dfff1ab014fcb29b9def5ceae60c49c7b617aefcb4d20c0a1186340215b",
+          "beforeSha256": "6dca979f63668d313c89cc1b1242a4ee509b33f9d287f71b29b428ea1a61861b",
+          "afterSha256": "a392e4732f477384d693364166c764b38ed376f9ba5ff72c8672b6feb941f796",
           "existingBytesPreserved": true
         },
         {
@@ -86,8 +86,8 @@
       "mutations": [
         {
           "source": "public/guide-content/how-to-choose-your-signature-scent.html",
-          "beforeSha256": "1760dad5957e61cbf562f83479b1d8ed598c9d4d2a84bccb0592975326d20a57",
-          "afterSha256": "9c4c60b11debdbef175705ab101732c9be815eb4c42ebbab31b17c70457c9607",
+          "beforeSha256": "1913f659148d6624072305d7de9a638e4c7d37b3666ca2ebdb3235fe56212f52",
+          "afterSha256": "8393b86170e48892bdb8d85348db0523257c3b6ca91397d92aa505920eabdfbc",
           "existingBytesPreserved": true
         }
       ],
@@ -113,8 +113,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/how-to-choose-your-signature-scent.html",
-          "beforeSha256": "56b0999b7fc335e7d5c91c67752a142dcc76fc4fb737bbe59fe2021fed2684b7",
-          "afterSha256": "7b98f34cc2d4bd26e4e38a245c476e32b9fd751c433621a0541e57fed96c4ea5",
+          "beforeSha256": "c4f6699da8713158d2cbe42941ebbf0dac2acb9b1188983e19e3be0672edd4d0",
+          "afterSha256": "3f523c7fcbf1384f1cf8b3423a0b294aa55d9a7236ee932d25910894b66553a4",
           "existingBytesPreserved": true
         },
         {
@@ -152,8 +152,8 @@
       "mutations": [
         {
           "source": "public/guide-content/best-office-colognes-for-men.html",
-          "beforeSha256": "e1fe8000cfa64d3f151e50a8d181a4e6ded5461e92b448d47a9531ffed8fed3a",
-          "afterSha256": "46b15d3750393a80b84f28ec5ff335fc1715eb9c4c9de2fe9859f8a97937071f",
+          "beforeSha256": "baea4629ba823e766a0bfa9340a034ac84b8294974ce79d16081f8e2d79acbb8",
+          "afterSha256": "39fd94708b1aae6a342626b16a19e5b4b749c413cc6a8ff59b49eb2513c8120f",
           "existingBytesPreserved": true
         }
       ],
@@ -179,8 +179,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/best-office-colognes-for-men.html",
-          "beforeSha256": "0846326eaef8fc6789af38573417379b84be9530578cbb1c0b2eebd0d2639a06",
-          "afterSha256": "4bf69de0c5bfd077c24129add733c7fffe96f2d6112c514d6fd5f597f78c0282",
+          "beforeSha256": "7a353b93693ec81ec7b77bd3d137483d04e906e94cdaa17d849db7daa10748d9",
+          "afterSha256": "c24b234885df8425add0e2d44df92c9ae2bc2970ef99c385b6ab5d7146554d1d",
           "existingBytesPreserved": true
         },
         {
@@ -218,8 +218,8 @@
       "mutations": [
         {
           "source": "public/guide-content/best-date-night-colognes-men.html",
-          "beforeSha256": "4163400287b58d4adaf3c17e31d78953859559d97849184b9ec88a49b49df787",
-          "afterSha256": "850f8d0f971896168e74c653335df64c35958f5a9f750d4392d23ba1a1d20da0",
+          "beforeSha256": "e1cd7a0b317b441bcebe2de067d0d3b06a9a6beba5fbc0c42b47cf1766e1cd40",
+          "afterSha256": "974b9b1a2f66cbaef19f543e0a009beec04f736460acca1b4607b4e162622263",
           "existingBytesPreserved": true
         }
       ],
@@ -245,8 +245,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/best-date-night-colognes-men.html",
-          "beforeSha256": "7e7c57b5d483eccde47ae6c32261370ecde2818d39e800dc896d043bc5fe96b0",
-          "afterSha256": "4da1064a0c43867644c0862dabbe69f392c3056938cebf64e8886f93a9e4e51a",
+          "beforeSha256": "73f3287d5d1a0ea2423a68df347bf470fdd564c0afca6adf5ba66f9ba476956f",
+          "afterSha256": "8aa291a9939400b2672557a6d2ddfe060abb8b568fbecee94f16f5d5c9c72142",
           "existingBytesPreserved": true
         },
         {
@@ -284,8 +284,8 @@
       "mutations": [
         {
           "source": "public/guide-content/best-tom-ford-for-the-office.html",
-          "beforeSha256": "1c6e803c4baec18ca1305f6956973ce7c76b9c74ffcd1e9018f6ef553b72acc8",
-          "afterSha256": "8d26ff1b2bc4716738fb2bd99a394be2aa65f6748a4414fb36c2b764c2e5a044",
+          "beforeSha256": "ad1f5fcad9b70530e8c1974435004dfdcc691b69aa600d23abd70cd7cb3ab347",
+          "afterSha256": "8fa0a044771edccf86c266188655f4a51a6f316bb75727c45e3bda0e8424f106",
           "existingBytesPreserved": true
         }
       ],
@@ -311,8 +311,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/best-tom-ford-for-the-office.html",
-          "beforeSha256": "78339488598b095e8f8365601728ab486312cf3bef80459234de3f6e99ecd2ed",
-          "afterSha256": "2602f8e8b39f0ceacf476a9dfb13d07b6d8e3094ebcef3c52731e7a0dd1b69e8",
+          "beforeSha256": "f2ce9c52b483353c02001e16ea7c5f1f03cd34cec82e936ad5dc8ed3a96530c3",
+          "afterSha256": "7dadd86139a5548ad9bd547b9106348cc8f6ac83178ead15f324817b1d0269e3",
           "existingBytesPreserved": true
         },
         {
@@ -349,8 +349,8 @@
       "mutations": [
         {
           "source": "public/guide-content/hugo-boss-perfume-questions-and-buying-guide.html",
-          "beforeSha256": "fc189364817624a6b788d2452a97ebbe9c8e3ada6e3b2cdc45d0ab30735a0cfe",
-          "afterSha256": "2412d838ba701d37db40b841018ad1ef62905a74b333e0687bee75598493e998",
+          "beforeSha256": "384cacdebbe9416cb880ca5b0caa148a59ee8a6a70fbc4bd35fd4adfc6d62b0c",
+          "afterSha256": "9699af19c73b80d377cf6385657caf9e5376eff20ebc2b769e0fd4e91c031c68",
           "existingBytesPreserved": true
         }
       ],
@@ -375,20 +375,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/hugo-boss-perfume-questions-and-buying-guide.html",
-          "beforeSha256": "1e3367e9f6d6ebcb590b8f4fe65cb61c9d9b7a2b16a5f18992271e6ab6d3f61b",
-          "afterSha256": "733295c60a2b7550cfa4cdd27ac77528bb6f99886ed380150063ce862bca9ab6",
+          "beforeSha256": "c7384dd136b4f3b9d2428b93e84c7b23f883066654abe0bf17a826e47feb942a",
+          "afterSha256": "2fc706de82824d080fdd1d497b568bba03a7d1124cb3152514d7118593ec3ae8",
           "existingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/4d.json#/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
-          "beforeSha256": "c25c8e2b0229ec5ff6ae2ae60fba122ad905b6dbbe3ce60b0c0ee795ba2c97c1",
-          "afterSha256": "96ebdd10e4c87fa604c11e814f0670f09a53db9ecd320861fe32a3f18523c59b",
+          "beforeSha256": "f9bae1384cc7dd2d1f1e54083e3fc24795659454687e4c5a8a83e6364e83b4a4",
+          "afterSha256": "f56707e9f0db505e8ef673d653ea2c7880ab55b1a12039432a9ce6304d4d3a0e",
           "existingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/97.json#/guides/hugo-boss-perfume-questions-and-buying-guide",
-          "beforeSha256": "c25c8e2b0229ec5ff6ae2ae60fba122ad905b6dbbe3ce60b0c0ee795ba2c97c1",
-          "afterSha256": "96ebdd10e4c87fa604c11e814f0670f09a53db9ecd320861fe32a3f18523c59b",
+          "beforeSha256": "f9bae1384cc7dd2d1f1e54083e3fc24795659454687e4c5a8a83e6364e83b4a4",
+          "afterSha256": "f56707e9f0db505e8ef673d653ea2c7880ab55b1a12039432a9ce6304d4d3a0e",
           "existingBytesPreserved": true
         }
       ],
@@ -414,8 +414,8 @@
       "mutations": [
         {
           "source": "public/guide-content/is-calvin-klein-authentic-how-to-verify.html",
-          "beforeSha256": "e70f23ab11346cebe9867bba912d9fff30a40b6bfabf9365b29c03ff0cac4598",
-          "afterSha256": "9cfd405b5e7a204ca58c200af1c7856f5f38c253757ceb7c030c87f3ec0cc08a",
+          "beforeSha256": "cfb59cd63882d39dc20c745c62f5a6d9d93c8967335b8fa27206425cdeb73b01",
+          "afterSha256": "f716f32a92df1a98c68bea79b2fa775f0b7dc5af38b312daa764a513a5a9ba97",
           "existingBytesPreserved": true
         }
       ],
@@ -441,20 +441,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/is-calvin-klein-authentic-how-to-verify.html",
-          "beforeSha256": "05019d204ddd8e45debef2e4fe99800ce1f35868c57d2e62fd024957951b2e77",
-          "afterSha256": "7a3bbaa833879bf8f81cd0294cdb5b664fc8e4ef7b1c8605fb20044e98e3db4d",
+          "beforeSha256": "c4187f071885cb53339d5ae7fa84e7a40c3d92f4571b10b329bef3ebd2a88e67",
+          "afterSha256": "98ec65b57f3dc665424fe25125fd33569d5c7c9520397b639679861b36343179",
           "existingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/91.json#/guias/como-comprobar-fragancias-de-calvin-klein",
-          "beforeSha256": "9e5a7027b3ba9f9c156a5b22976777649b114edc01b5e6556ff9c70c2b6a3c9d",
-          "afterSha256": "81e1d2f3d862c3c5c9d99d44528f83b124a14d4bee8b0db177ead0609ff8566f",
+          "beforeSha256": "235561217e6526aa679c6c578d9537685beef7007434fa7e71628e17ae8a002d",
+          "afterSha256": "407375d30c5a2bc55db1440231b59b07c4147c02566120d88919d7936335cc31",
           "existingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/a7.json#/guides/is-calvin-klein-authentic-how-to-verify",
-          "beforeSha256": "9e5a7027b3ba9f9c156a5b22976777649b114edc01b5e6556ff9c70c2b6a3c9d",
-          "afterSha256": "81e1d2f3d862c3c5c9d99d44528f83b124a14d4bee8b0db177ead0609ff8566f",
+          "beforeSha256": "235561217e6526aa679c6c578d9537685beef7007434fa7e71628e17ae8a002d",
+          "afterSha256": "407375d30c5a2bc55db1440231b59b07c4147c02566120d88919d7936335cc31",
           "existingBytesPreserved": true
         }
       ],
@@ -500,8 +500,8 @@
       "mutations": [
         {
           "source": "public/guide-content/lattafa-ajayeb-dubai-scent-price-guide.html",
-          "beforeSha256": "805c670f115725cef1d5bbc37848b200c9789d384448585c7cbc1a3789f6456d",
-          "afterSha256": "cdc4f5716577e6377ec6eace6ad7f7789a94922a4ab6e39d4de3491cf9ef17ba",
+          "beforeSha256": "b44ab9b140d7a90ef71b8920841493d42338f1112145fed91f6af47365bdb5f0",
+          "afterSha256": "a6483441b696b6936ce9feb734d6992601ec505b983e006b2dbb534cb376ff33",
           "existingBytesPreserved": true
         }
       ],
@@ -547,8 +547,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/lattafa-ajayeb-dubai-scent-price-guide.html",
-          "beforeSha256": "06f374c81b537c9eda31d3ab031d8ae3ad900ec6283ad0b28eae9911416afd26",
-          "afterSha256": "351dedb2f9f9e4f9c2cd0571b3f8675118c5d63c143cf63139a0c4adb81342d8",
+          "beforeSha256": "00711be13882ee0ba4234c43a3aebfff0b1e16f50b325f05d321eed0d1dd3808",
+          "afterSha256": "233f65346ff5cdf5be7167376b4d53d4929b1faf5c3541deb9050593a7103144",
           "existingBytesPreserved": true
         },
         {
@@ -586,8 +586,8 @@
       "mutations": [
         {
           "source": "public/guide-content/is-prada-authentic-how-to-verify.html",
-          "beforeSha256": "0c4a4f05fdf54f91de5144ec5a5250f596248c4ea239c77ba885a61802b33f8c",
-          "afterSha256": "f2325cd3e79385be886b716f2641663a1fac6f78801cd3c99136fa48f75a4ad0",
+          "beforeSha256": "5b81990f491a13d0d60e5854606c506c917252edd489c93db58177b23905add4",
+          "afterSha256": "2c5c711946dda3e5c95e1a77ff6472c75c3f9af9a4df2ae3492e384d868c8723",
           "existingBytesPreserved": true
         }
       ],
@@ -613,8 +613,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/is-prada-authentic-how-to-verify.html",
-          "beforeSha256": "e9a4ea68474fb89319ce61d5ebb58b3a2911af242dbd997faaef9676af6762dd",
-          "afterSha256": "075ee005bc2ea4baf103bfcfe09eb11781481d4c11bd502e7bd897e9ede6c0ee",
+          "beforeSha256": "baa0ec1ab458e5a45ed9f51a950782f314d70ed018e7821f46fd77222b4305d0",
+          "afterSha256": "46634c8b4ee1550cdce102589eb54e76ae4b5876be3ee4ddde7b1530343acfe2",
           "existingBytesPreserved": true
         },
         {
@@ -753,8 +753,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/khalis.json#hero",
-          "beforeSha256": "7b6308cfa1625ba2ded695ee25539e0e32d2b0f7a055cacd35ad4dc8898b95b0",
-          "afterSha256": "ec395aa98e4adfd75a2d83c1a86ef4f72c25643d75dde9bac5a6233e1c84decc",
+          "beforeSha256": "58a0b4b45badb2b1d01e6532e1805a43f35cd553679e4c184745dff399d1b56d",
+          "afterSha256": "4d4bddb74f7980046baba153822b678911e82a49d5af3145add9f5c38fb6ef2f",
           "existingBytesPreserved": true
         }
       ],
@@ -789,8 +789,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/8a.json#/brand/khalis",
-          "beforeSha256": "57649fc998efcfeb5f2ce646c994789b4dd0dbea70745dc5cd74cd52ab165f89",
-          "afterSha256": "e7a8dad734a9e58b39d72cab9af77b063fd0a9e734920ff5d50397e653c2930a",
+          "beforeSha256": "438c37c8892ff51023368e84508278e906ace892193fb728a4c2223907008872",
+          "afterSha256": "2082d9cf713ace223e24df50ca1d7928a85398dbb7b38fad71762e7cdb529e77",
           "existingBytesPreserved": true
         }
       ],
@@ -825,8 +825,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/victorias-secret.json#hero",
-          "beforeSha256": "fd03e048109177b18100b163cbe49a690299db42d4fdcc89c82c1a178402f535",
-          "afterSha256": "0176ff5e8caab7596e461a2cef4dafcba6cb98e4189ad0599b17125ba9f02ba4",
+          "beforeSha256": "4cf9db980c3741e5c09e3103caed49d0349f69a36db8d8ff19c0fd918b0e8beb",
+          "afterSha256": "a4828eacc59c1add9fc5b32f22f9b5fedb5b48d3431e2760c24cd7da00e0d281",
           "existingBytesPreserved": true
         }
       ],
@@ -861,8 +861,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/97.json#/brand/victorias-secret",
-          "beforeSha256": "ea7426b1cf713dd10efa072feabaabc7f301f0e192a31d1ec955492b5c6e2957",
-          "afterSha256": "757bb550f6dd41b9dee26f4f409ee74fc2761fd23f3d22c6ef97ecedf81a5a6b",
+          "beforeSha256": "618f17ec99566b0ffc3f17fa2cb1a52098626736908b75325784e5a0e8344f82",
+          "afterSha256": "edfc9f63d7ba82e3243a1c64611a146a8592652990ab0c7d6211a3ed4da27dc9",
           "existingBytesPreserved": true
         }
       ],
@@ -898,8 +898,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/demeter.json#hero",
-          "beforeSha256": "ffafa95e9328d276e1b3108173dc705e7073c60788322778cbd410dea5fcdfad",
-          "afterSha256": "63c4b8b713990bef09b909d264b01b89560b1a3119e7fe6cd894d0c2bb47502a",
+          "beforeSha256": "fc4538d5b8f2c5372d7ccf08a4740348084a1250ea42c73577c847e4c9c7d2f4",
+          "afterSha256": "7303230c6b82b7657c7388aaeecee2dbf7903bde82a9dae2d16449f6c2d7a634",
           "existingBytesPreserved": true
         }
       ],
@@ -935,8 +935,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/63.json#/marca/demeter",
-          "beforeSha256": "4174c6540171c5601d64e60d8bdb026e5741a096d8ddae84e657c3d38c4a183a",
-          "afterSha256": "58d746fe2d4f19578ede7ecf13851eafe4490328f298606f6fb2e2b4697e429b",
+          "beforeSha256": "0327ddfd023113f6b78b3ca01eed91897af43ae8937b81c0ff0777414fd5f6e7",
+          "afterSha256": "91bbfb02bb0f85dc7b6646c1458d3992448626fbad55e9a13ae3469ac206fed4",
           "existingBytesPreserved": true
         }
       ],
@@ -981,8 +981,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/maison-margiela.json#hero",
-          "beforeSha256": "bec12af0dfeb77bb025a3585ad4812bdb31fa729038bd65f609c85cc3c00cde4",
-          "afterSha256": "06317e961979416af1f5c801aad02ec402c9ba40266499cee3f7afef1e39aa6d",
+          "beforeSha256": "936231697ce75b32fe6dc7f175a3a6d200b23518c0b2ef4037549a5b9e10d5a2",
+          "afterSha256": "78671b5667ff2939b15214025915139a1d4bb581f2531e9cacbb3f5b920ba763",
           "existingBytesPreserved": true
         }
       ],
@@ -1027,8 +1027,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/b6.json#/brand/maison-margiela",
-          "beforeSha256": "93e5e071a5507a7bea1bf7cc4cdf0c817ff085d975f0cb0aec80b5c7e9693dd3",
-          "afterSha256": "fa6deb643c4898064c7c068aaba6bfcc948808e0f6e8b0dde2bc16d049d58d85",
+          "beforeSha256": "405e9ee038838d283e69de911274045bb4091664a24ec1caef58adae0016d215",
+          "afterSha256": "39908d29a97bcd1f32e05e59f5cf9c493d6167a9c21cd776bbb9fa3c661a1706",
           "existingBytesPreserved": true
         }
       ],
@@ -1063,8 +1063,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/dumont-paris.json#hero",
-          "beforeSha256": "640675694d423d02fcfb1dc8e741fdf85926e18d9fea63a3ba892265168bdd67",
-          "afterSha256": "9f304d4b016c4821e971eac5f91d3191e1bcd9d79760ee851e2cdfc01857f1ce",
+          "beforeSha256": "fff6c0c072d97168a88d93872b52fc19342df8cf9a298db13ddf34bcbc5c60b5",
+          "afterSha256": "1da59040a145b58582bb3a5282f9af02702704e06f6d4147a1de254a89339871",
           "existingBytesPreserved": true
         }
       ],
@@ -1099,8 +1099,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/e2.json#/brand/dumont-paris",
-          "beforeSha256": "899bbee2535c22df54f1fe484b38efc7909bc5b214754e8a01f326048e6c4ed4",
-          "afterSha256": "f63485ff3098233cf674bfd648dd983300848e11b7d923c357c29b87632c70d0",
+          "beforeSha256": "c2158e758a6ad0a2bba25cbbcbb029c3712b2e78b8fb072bf0fd134a96b6c359",
+          "afterSha256": "108f6435976645c5a6ec5fa73e7f7354a394b3cefda2493d7c4d42443271b8a7",
           "existingBytesPreserved": true
         }
       ],
@@ -1135,8 +1135,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/roja-parfums.json#hero",
-          "beforeSha256": "e0b5f6d8c4613aa86c179d378aa51ad7ef1d69692dc8bcb6eafb35d1ddc7626f",
-          "afterSha256": "1cebcc40d2462e341940b28835d7f45db1ad335008b918a3a8f1e6a93253c80c",
+          "beforeSha256": "d48376ae7ef05fb6459686231210f4f5311e6c6e42ae3296d8fcf00e4bbcfa26",
+          "afterSha256": "ccc731beb4cd342ea9af972fa4b52620e2920e2373bc05ff8a922008d6693720",
           "existingBytesPreserved": true
         }
       ],
@@ -1171,8 +1171,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/48.json#/brand/roja-parfums",
-          "beforeSha256": "bf66665bcb3430bd71e324062e00b883548868919e6bd6a303a43427d8c4cfcc",
-          "afterSha256": "9007e9716c8cc427f1449c1e46996313037eea7861e525c70250b28e8c9db04e",
+          "beforeSha256": "f7643cf024f0988108ec1eb4d2594822a9e4912018c6f6e894cb0fd9f333a149",
+          "afterSha256": "ef08d69996aac1a02648e2b46ebc82377ea0dbb9e2950b559007a3b4836bc81d",
           "existingBytesPreserved": true
         }
       ],
@@ -1229,8 +1229,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/valentino.json#hero",
-          "beforeSha256": "e835bccaf503f7a90beb1993c04d964e1ac64652a31d6d7660fc932d378d853d",
-          "afterSha256": "7857e019ed614eb0348b46cd94a407714e0be7abbcf6bd80f389b43c5ab05726",
+          "beforeSha256": "4c92f9f5ce422044f2566e3c95b0999c236ae9e4dd5f91fcded427402d2794d2",
+          "afterSha256": "a02ac20e57acd7d014eae77935dd184a9bdb874de61ceec2c86ec4d3fe565d40",
           "existingBytesPreserved": true
         }
       ],
@@ -1287,8 +1287,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/8c.json#/brand/valentino",
-          "beforeSha256": "617ceb2d7f3a0a52c4970db831ad10f4344858cad7a1ba5820c9d12dd8c7aff2",
-          "afterSha256": "be70926f7aab599dfb5111435509c532872f8899515b87b4978b7b9e235a2b98",
+          "beforeSha256": "cac78357f4e85946a19d667fb5d1db40e9b0db840184f1da8d5f85cfc51ac007",
+          "afterSha256": "3c2cf5b8a5a7fd8eeb08e580fed7cfc040fbf0fdf461e54288e8d0273362a9ec",
           "existingBytesPreserved": true
         }
       ],
@@ -1335,8 +1335,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/french-avenue.json#hero",
-          "beforeSha256": "a178ffb122956aa00b3033107a73d4379b66b63132220ab9f19e6a5d9b28a9aa",
-          "afterSha256": "e7d89e9c82a9a3c9d929f08cd6650cd262db1dcaf407a5966f66aeda3229a704",
+          "beforeSha256": "6be07735355add67eff2466196d57fceb332c746a53ee092fd9477b46c223d4e",
+          "afterSha256": "4faefaca69fe3cf05b208a75f081a6b5c8ea962f9a257cf79cfb19f8e758b6d5",
           "existingBytesPreserved": true
         }
       ],
@@ -1383,8 +1383,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/3b.json#/brand/french-avenue",
-          "beforeSha256": "f916c06add3268a371ac02d9ef192381a9de54f386c900d1b8a2c938f44e462f",
-          "afterSha256": "6ba509442ee51ce8bfa94351f642acdef4cf058d12904d4a5e004f2daeec9533",
+          "beforeSha256": "be91bffc2f62ae20f09f15b8efc9ac3a2e3a46d48baf82ec1377840586561f88",
+          "afterSha256": "f9e7960b4f656d5e22aa01ba97d2271d967ab5ab22b3149c1b31ba34a76c5bf5",
           "existingBytesPreserved": true
         }
       ],
@@ -1431,8 +1431,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/lattafa.json#hero",
-          "beforeSha256": "22c0e4a3b229a8b71bce4473e08167669df1b31ba91054a19dc4a13bff45f665",
-          "afterSha256": "38ee78af693c02cf8b1c331bc1aea4204c7240cadcf81e4ba97f5267da6ba24b",
+          "beforeSha256": "ed4e23eada70b5532238211337fd1554974c73cbdbf9ba7776edceaba8cfec8c",
+          "afterSha256": "742732de8aa654de6e679f0c7dc7c96a6c603a525062507bacb3ca8b35625749",
           "existingBytesPreserved": true
         }
       ],
@@ -1479,8 +1479,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/23.json#/marca/lattafa",
-          "beforeSha256": "e45751a09f684c9dc24bc065e44fb2b5d46dbe13596dd2920aca4d7703466df7",
-          "afterSha256": "9542523fd66b5565d55b86817a80ca0a9169f71b0707366737d5eab7575b7ea5",
+          "beforeSha256": "6640d82d41f59d6a26c2c4a94993d6380fd251c40b24c71f4fb8ef8574b0cc8b",
+          "afterSha256": "9a9e928befe78bfae0f4929585abe0bd5da9deda0ee7e6d54c7b941059aa2da1",
           "existingBytesPreserved": true
         }
       ],
@@ -1527,8 +1527,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/carolina-herrera.json#hero",
-          "beforeSha256": "597098bfb1f06982a77e9d97fc192c3f8324b2e610e256a25f64871e3e22ee61",
-          "afterSha256": "ce7b4363f1caf4a5243651aa4a214ba4f6f2889086cd5962641b337a86b8ccad",
+          "beforeSha256": "74f7c708f81f3ec9abc6f2f1d26b149cf44afc945b75a1298ccd41d841652b40",
+          "afterSha256": "0c6e7b9708c6420f904ce8640d414ed72c3bebba573936cca9afcc9b623d9a84",
           "existingBytesPreserved": true
         }
       ],
@@ -1575,8 +1575,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/37.json#/marca/carolina-herrera",
-          "beforeSha256": "d49fa1d0ead63b63cb4a07ac19422d529448b6dfb4639e21bb99c5b451593942",
-          "afterSha256": "429ff749644bd7a9fcda5feec308d9e39d82605a535220607ff0b1d2f86e7504",
+          "beforeSha256": "e55edc6d561383626f963b29833796f3089f51682f39c5eaf76470216fc256c5",
+          "afterSha256": "6257cf165067ed7a98a17ec1f89951a47f884138baab01fa528e9a7ae49e7948",
           "existingBytesPreserved": true
         }
       ],
@@ -1621,8 +1621,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/xerjoff.json#hero",
-          "beforeSha256": "90536020a46c81b92ba1ddfeb7c60b1566ef97982875c9c808c8bcd0c3e3c0f2",
-          "afterSha256": "16ad6416842a3d5b02037179bbb3267afb94ce60ca72ad64cf24d1f06011567e",
+          "beforeSha256": "224022962557a89080faf81e6723765791438de5860a456cebc23aa82cce3b2d",
+          "afterSha256": "04374bb1ddca58badacdeef57b9464135d30df8189fe6f1da2a55623da51c03d",
           "existingBytesPreserved": true
         }
       ],
@@ -1667,8 +1667,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/6d.json#/brand/xerjoff",
-          "beforeSha256": "b449444099c5d42c1f3ca6b9aa676a4d6a474f0df690361d30d8cb5bf35efbca",
-          "afterSha256": "98c27fcb632a2a589dedbb3c991cf6b23eb7f5763f49b15e8b5448db66b8ff86",
+          "beforeSha256": "403c47b3babf63f881f2ab4ea2733880b3c8b82519014fa366dd91f236f1a72c",
+          "afterSha256": "eff4fdddbaa3516a01bd925d9baee1714472c097b570cccbcd7117f8586e45ab",
           "existingBytesPreserved": true
         }
       ],
@@ -1705,8 +1705,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/prada.json#hero",
-          "beforeSha256": "ab199a6a4030c0b98caddf2acd355bbf4e31dbbb5658d950ee52b3a1f49f13c6",
-          "afterSha256": "81f2d7979416fb4080541c0f6ae48d294330760821b3973ddb0a8f64dbe2d473",
+          "beforeSha256": "fb7e00067c054efae5e37696e824363d8197c0bd3dac86ebe0d2bcfe3ce4085e",
+          "afterSha256": "9c8f91dfbb46745ac1f34386ab5a4538bc8770b27cb68a7a739d0036aa1894ae",
           "existingBytesPreserved": true
         }
       ],
@@ -1743,8 +1743,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/42.json#/marca/prada",
-          "beforeSha256": "369c4dc11093f268bd30b3c36a4dfaed50e859611f4de241917f812dc8acd056",
-          "afterSha256": "b20c12bbc7b61a6fa59f9251f428e1aa67c41269d730bb98a877ca317fd9bd43",
+          "beforeSha256": "af867b75ce98e65de189bbb101f9b26a7f9f01ce1728426aaf8f98c7e5f1a687",
+          "afterSha256": "0d2eaa05420146775680b185d9dc0c6268c5706b660028d6b4c922a466043f87",
           "existingBytesPreserved": true
         }
       ],
@@ -1789,8 +1789,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/jimmy-choo.json#hero",
-          "beforeSha256": "3be99974121c4e8c4dc8da42523450ac6ff47fc44f6241de609b530caa3d8830",
-          "afterSha256": "abe40bca70420e35b373fdeb9d19a3b965f9a4bf8f9e1b4c68dd6266650d680b",
+          "beforeSha256": "5d9a4967eeb54fe5ab3e1492da1df26dadd93e33370291d9f75ffbeee4ae2397",
+          "afterSha256": "d7c357a06c63ac2e74f818142f7a4089d9f16c92047a86831ae4abf3368793d2",
           "existingBytesPreserved": true
         }
       ],
@@ -1835,8 +1835,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/21.json#/brand/jimmy-choo",
-          "beforeSha256": "1a04ba792f17f1dce2087d9182d13538a7b82b69e20faa6426df7df78c39e873",
-          "afterSha256": "7912953dfea3f99aa6ca97f73facd970f3d0d5895bd2d8faaf8b56becea120c0",
+          "beforeSha256": "27f07c67a5788b908d5c4baaa159cb4795748b4d434b2a11ec2c380447839376",
+          "afterSha256": "513dcaa84e880cd1ec0f12b6e9fd4aae74ce47625efd71e159b575841e270467",
           "existingBytesPreserved": true
         }
       ],

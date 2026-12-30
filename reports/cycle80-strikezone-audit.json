@@ -2633,7 +2633,7 @@
           "en": "/brand/chanel",
           "es": "/es/marca/chanel",
           "name": "Chanel",
-          "reason": "existing editorial relatedBrandUrl; explicit aliases canonicalized",
+          "reason": "exact catalog product already linked in article",
           "enLinkedBefore": true,
           "esLinkedBefore": true
         },
