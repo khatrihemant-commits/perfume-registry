@@ -5,7 +5,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{isDeepStrictEqual}=require('node:util'),{JSDOM}=require('jsdom');
 function verify(after,before,generated){
  assert.deepEqual(Object.keys(after).sort(),Object.keys(generated).sort());
- const slug=after.englishPath.slice('/guides/'.length),file='guide-content-es/'+slug+'.html',source=fs.readFileSync(path.join(__dirname,'../../public',file),'utf8'),built=new JSDOM(require('./answer-first-pilot-retention.cjs').restoreGuide(file,source)),record=new JSDOM(after.html),historic=new JSDOM(before.html);
+ const slug=after.englishPath.slice('/guides/'.length),file='guide-content-es/'+slug+'.html',source=require('./brand-template-rewrite-retention.cjs').restoreGuide(file,fs.readFileSync(path.join(__dirname,'../../public',file),'utf8')),built=new JSDOM(require('./answer-first-pilot-retention.cjs').restoreGuide(file,source)),record=new JSDOM(after.html),historic=new JSDOM(before.html);
  try{
   const d=built.window.document,a=record.window.document,b=historic.window.document,retained=d.querySelector('article').cloneNode(true);
   assert.equal(a.querySelectorAll('article').length,1);

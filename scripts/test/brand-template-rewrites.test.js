@@ -4,12 +4,12 @@ const {JSDOM}=require('jsdom');
 const lib=require('../lib/brand-template-rewrites.cjs'),retention=require('../lib/brand-template-rewrite-retention.cjs');
 const historical=require('../lib/historical-guide-retention.cjs'),source=require('../generate-citation-guides.cjs');
 const root=path.resolve(__dirname,'../..'),routes=require('../spanish-route-map.json'),sha=x=>crypto.createHash('sha256').update(x).digest('hex');
-const expected=['best-armaf-fragrances-under-50','best-calvin-klein-gift','best-carolina-herrera-for-the-office','best-carolina-herrera-gift','best-chanel-for-the-office','best-chanel-gift','best-dior-fragrances-under-50','dior-vs-chanel','is-armaf-authentic-how-to-verify','is-calvin-klein-authentic-how-to-verify'];
+const expected=["afnan-vs-yves-saint-laurent","armaf-vs-creed","best-afnan-for-the-office","best-afnan-fragrances-under-50","best-afnan-gift","best-armaf-for-the-office","best-armaf-fragrances-under-50","best-armaf-gift","best-burberry-for-the-office","best-burberry-fragrances-under-50","best-burberry-gift","best-bvlgari-for-the-office","best-bvlgari-fragrances-under-50","best-bvlgari-gift","best-calvin-klein-for-the-office","best-calvin-klein-fragrances-under-50","best-calvin-klein-gift","best-carolina-herrera-for-the-office","best-carolina-herrera-fragrances-under-50","best-carolina-herrera-gift","best-chanel-for-the-office","best-chanel-fragrances-under-50","best-chanel-gift","best-creed-for-the-office","best-creed-fragrances-under-50","best-creed-gift","best-dior-for-the-office","best-dior-fragrances-under-50","best-dior-gift","best-dolce-gabbana-for-the-office","best-dolce-gabbana-fragrances-under-50","best-dolce-gabbana-gift","best-giorgio-armani-for-the-office","best-giorgio-armani-fragrances-under-50","best-giorgio-armani-gift","best-givenchy-for-the-office","best-givenchy-fragrances-under-50","best-givenchy-gift","best-gucci-for-the-office","best-gucci-fragrances-under-50","best-gucci-gift","best-hugo-boss-for-the-office","best-hugo-boss-fragrances-under-50","best-hugo-boss-gift","best-lattafa-for-the-office","best-lattafa-fragrances-under-50","best-lattafa-gift","best-mancera-for-the-office","best-mancera-fragrances-under-50","best-mancera-gift","best-mfk-for-the-office","best-mfk-fragrances-under-50","best-mfk-gift","best-montale-for-the-office","best-montale-fragrances-under-50","best-montale-gift","best-montblanc-for-the-office","best-montblanc-fragrances-under-50","best-montblanc-gift","best-paco-rabanne-for-the-office","best-paco-rabanne-fragrances-under-50","best-paco-rabanne-gift","best-prada-for-the-office","best-prada-fragrances-under-50","best-prada-gift","best-tom-ford-for-the-office","best-tom-ford-fragrances-under-50","best-tom-ford-gift","best-versace-for-the-office","best-versace-fragrances-under-50","best-versace-gift","best-yves-saint-laurent-for-the-office","best-yves-saint-laurent-fragrances-under-50","best-yves-saint-laurent-gift","burberry-vs-giorgio-armani","bvlgari-vs-hugo-boss","calvin-klein-vs-hugo-boss","carolina-herrera-vs-yves-saint-laurent","chanel-vs-dior","creed-vs-tom-ford","dior-vs-chanel","dolce-gabbana-vs-versace","giorgio-armani-vs-burberry","givenchy-vs-dior","gucci-vs-burberry","hugo-boss-vs-calvin-klein","is-afnan-authentic-how-to-verify","is-armaf-authentic-how-to-verify","is-burberry-authentic-how-to-verify","is-bvlgari-authentic-how-to-verify","is-calvin-klein-authentic-how-to-verify","is-carolina-herrera-authentic-how-to-verify","is-chanel-authentic-how-to-verify","is-creed-authentic-how-to-verify","is-dior-authentic-how-to-verify","is-dolce-gabbana-authentic-how-to-verify","is-giorgio-armani-authentic-how-to-verify","is-givenchy-authentic-how-to-verify","is-gucci-authentic-how-to-verify","is-hugo-boss-authentic-how-to-verify","is-lattafa-authentic-how-to-verify","is-mancera-authentic-how-to-verify","is-mfk-authentic-how-to-verify","is-montale-authentic-how-to-verify","is-montblanc-authentic-how-to-verify","is-paco-rabanne-authentic-how-to-verify","is-prada-authentic-how-to-verify","is-tom-ford-authentic-how-to-verify","is-versace-authentic-how-to-verify","is-yves-saint-laurent-authentic-how-to-verify","lattafa-vs-armaf","mancera-vs-creed","mfk-vs-creed","montale-vs-lattafa","montblanc-vs-armaf","paco-rabanne-vs-yves-saint-laurent","prada-vs-dior","tom-ford-vs-creed","versace-vs-dior","yves-saint-laurent-vs-dior"];
 function dom(file){return new JSDOM(fs.readFileSync(path.join(root,'public',file),'utf8'));}
 function schemaNodes(d){return [...d.querySelectorAll('script[type="application/ld+json"]')].flatMap(n=>{const v=JSON.parse(n.textContent);return v['@graph']||[v];});}
-test('brand template batches 1 and 2 have ten unique bilingual rewrites, official sources and unchanged routes',()=>{
+test('brand template batches have 120 unique bilingual rewrites, official sources and unchanged routes',()=>{
  assert.deepEqual(lib.batchSlugs,expected);
- assert.deepEqual(lib.validate(),{pages:10});
+ assert.deepEqual(lib.validate(),{pages:120});
  assert.match(lib.data.reviewedBy,/AI editorial draft; owner approval pending/);
  assert.match(lib.data.reviewedAt,/^\d{4}-\d{2}-\d{2}$/);
  const templates=source.loadLegacy();
@@ -88,7 +88,7 @@ test('published Spanish lookup aliases match the rewritten standalone page',()=>
    found.set(key,{name,slug,record});
   }
  }
- assert.equal(found.size,30,'Each batch page must keep its English route, Spanish route and Spanish aliases');
+ assert.equal(found.size,360,'Each batch page must keep its English route, Spanish route and Spanish aliases');
  for(const slug of expected){
   const d=dom('guide-content-es/'+slug+'.html').window.document;
   const records=[...found.values()].filter(x=>x.slug===slug);
@@ -104,8 +104,8 @@ test('published Spanish lookup aliases match the rewritten standalone page',()=>
  }
 });
 test('brand rewrite predecessor retention restores exact built outputs and rejects unrelated changes',()=>{
- assert.equal(Object.keys(retention.evidence.guides).length,20);
- assert.equal(Object.values(retention.evidence.records.published).reduce((n,x)=>n+Object.keys(x).length,0),30);
+ assert.equal(Object.keys(retention.evidence.guides).length,240);
+ assert.equal(Object.values(retention.evidence.records.published).reduce((n,x)=>n+Object.keys(x).length,0),362);
  const pin=require('../../deliverables/buyer-roadmap-pairs-61-65/retention.json');
  for(const [file,row]of Object.entries(retention.evidence.guides)){
   const built=fs.readFileSync(path.join(root,'public',file),'utf8');

@@ -1,11 +1,11 @@
 'use strict';
-// Authored brand template rewrite batches 1 and 2. Final source-owned projection after
+// Authored brand template rewrites for all 120 Brand Topic Pages. Final source-owned projection after
 // every historical editorial writer. No generated page is hand edited.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const data=require('../data/brand-template-rewrites.json');
 const root=path.resolve(__dirname,'../..');
 const batchSlugs=Object.keys(data.pages).sort();
-const officialHosts=new Set(['www.chanel.com','chanel.com','armaf.com','www.armaf.com','armafperfume.com','www.armafperfume.com','www.carolinaherrera.com','carolinaherrera.com','www.dior.com','dior.com','www.calvinklein.us','www.calvinklein.co.uk','www.calvinklein.com']);
+const officialHosts=new Set(["afnanperfumes.com","armaf.com","armafperfume.com","carolinaherrera.com","chanel.com","creedboutique.com","dior.com","lattafa.com","manceraparfums.us","us.afnan.com","us.burberry.com","world.dolcegabbana.com","www.afnanperfumes.com","www.armaf.com","www.armafperfume.com","www.armani.com","www.burberry.com","www.bvlgari.com","www.calvinklein.co.uk","www.calvinklein.com","www.calvinklein.us","www.carolinaherrera.com","www.chanel.com","www.creedfragrance.com","www.dior.com","www.dolcegabbana.com","www.franciskurkdjian.com","www.giorgioarmanibeauty-usa.com","www.givenchy.com","www.givenchybeauty.com","www.gucci.com","www.hugoboss.com","www.lattafa.com","www.manceraparfums.com","www.montaleparfums.com","www.montblanc.com","www.prada-beauty.com","www.prada.com","www.pradabeauty.com","www.rabanne.com","www.tomfordbeauty.com","www.versace.com","www.yslbeautyus.com"]);
 const banned=/universally liked|foolproof|6[–-]8 hours|3[–-]5 hours|30[–-]60%|100% genuine|confirm authenticity|mismo familia|cuartos cercanos|jugo más rico|código.*confirma la autenticidad/i;
 const legacyMarkers=['cycle78Guide','cycle76Guide','cycle75Guide','cycle74Guide','cycle71Guide','cycle71Upgrade','cycle71Spec','cycle71Legacy','cycle70Guide','cycle68Guide','catalogBuyingGuide'];
 function pairsFor(p){
@@ -36,7 +36,7 @@ function guide(base,slug){
 function wordCount(value){return String(value).trim().split(/\s+/).filter(Boolean).length;}
 function validate(){
  const routes=require('../spanish-route-map.json'),catalog=require('../../products.json');
- assert.equal(batchSlugs.length,10,'Brand rewrite batches 1 and 2 must contain exactly ten pages');
+ assert.equal(batchSlugs.length,120,'Brand rewrite batches must contain exactly 120 pages');
  for(const language of ['en','es']){assert.ok(data.transparency?.[language],'Missing transparency notice '+language);assert.ok(!banned.test(data.transparency[language]),'Unsupported claim in transparency '+language);assert.ok(!/[–—]/.test(data.transparency[language]),'Dash in transparency '+language);}
  const headings=new Map(),questions=new Map(),hashes=new Set();
  for(const slug of batchSlugs){

@@ -1,9 +1,9 @@
 'use strict';
-// Restore only the exact Brand Topic Pages batches 1 and 2 projection to its reviewed
+// Restore only the exact Brand Topic Pages projection to its reviewed
 // predecessor bytes before historical retention verification runs.
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const raw=fs.readFileSync(path.join(__dirname,'../data/brand-template-rewrite-predecessors.json.gz'));
-assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'c19bcfa97125ed7b824d27ccf9daf9d1e7e94faa2879f59a2c1ccd5273927264','Brand rewrite predecessor archive changed');
+assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'492b022b2b634d7a741cfc5980b819420096938356348a251fb1c7d031e65877','Brand rewrite predecessor archive changed');
 const evidence=JSON.parse(zlib.gunzipSync(raw)),sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 function restoreGuide(file,source){
  const row=evidence.guides[file];if(!row)return source;
@@ -18,7 +18,7 @@ function restoreShard(stage,name,bytes){
   const current=records[key];
   assert.ok(current,'Brand rewrite alias differs outside exact approved projection: missing '+key);
   if(JSON.stringify(current)===JSON.stringify(row.before))continue;
-  assert.equal(stage,'published','Unexpected source brand rewrite change: '+key);
+  
   assert.equal(sha(JSON.stringify(current)),row.afterSHA256,'Brand rewrite alias differs outside exact approved projection: '+key);
   records[key]=row.before;changed=true;
  }

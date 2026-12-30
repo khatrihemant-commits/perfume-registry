@@ -1,6 +1,6 @@
 {
   "beforeSHA256": "d64cd78552e9c28d18902b2a593ae5c740a37e0e88bada374c8d0903be7bc667",
-  "afterSHA256": "aaa586dac0041ef23d66cee51e00f222a529a6b47447cc9d16ba0f72f89de164",
+  "afterSHA256": "629164ec9e822fc6a8635ebe82280f38de31e5e3bb74645ec6bb594180c3e70b",
   "pages": [
     {
       "index": 0,
@@ -241,6 +241,246 @@
               ]
             ],
             "coreSHA256": "c4c43652cec49a0e43587dd01b5dea68f1eb2aef0330bc56eedfdd009b3e8498"
+          }
+        }
+      }
+    },
+    {
+      "index": 1,
+      "url": "https://www.perfumeregistry.com/es/guias/hugo-boss-frente-a-calvin-klein",
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/hugo-boss-frente-a-calvin-klein",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/hugo-boss-frente-a-calvin-klein",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Hugo Boss frente a Calvin Klein: ediciones, tamaños y precios",
+            "h1": [
+              "Hugo Boss frente a Calvin Klein: ediciones, tamaños y precios"
+            ],
+            "headings": [
+              [
+                "H2",
+                "BOSS Bottled EDT: manzana, canela y madera"
+              ],
+              [
+                "H2",
+                "CK One: una referencia compartida con té verde"
+              ],
+              [
+                "H2",
+                "Cómo decidir sin comprar por el nombre de la marca"
+              ],
+              [
+                "H2",
+                "¿Cuál dura más o tiene mejor relación calidad precio?"
+              ],
+              [
+                "H2",
+                "Fuentes oficiales y límites"
+              ],
+              [
+                "H2",
+                "Información editorial y consulta del catálogo"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/hugo-boss-frente-a-calvin-klein"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/hugo-boss-vs-calvin-klein"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/hugo-boss-frente-a-calvin-klein"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/hugo-boss-vs-calvin-klein"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "HUGO BOSS: BOSS Bottled Eau de Toilette",
+                "https://www.hugoboss.com/boss-bottled-eau-de-toilette-50ml/hbeu58000035_999.html"
+              ],
+              [
+                "Calvin Klein: CK One",
+                "https://www.calvinklein.us/en/women/fragrance/fragrance/ck-one/10740-000.html"
+              ],
+              [
+                "HUGO BOSS: BOSS Bottled Eau de Toilette",
+                "https://www.hugoboss.com/boss-bottled-eau-de-toilette-50ml/hbeu58000035_999.html"
+              ],
+              [
+                "Calvin Klein: CK One",
+                "https://www.calvinklein.us/en/women/fragrance/fragrance/ck-one/10740-000.html"
+              ],
+              [
+                "Consultar catálogo",
+                "/es/tienda"
+              ],
+              [
+                "Más guías",
+                "/es/guias"
+              ]
+            ],
+            "coreSHA256": "2d76dd305a2af30a586264253d3573fb70e29abcb6f6a142d585d4161b13f797"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/hugo-boss-frente-a-calvin-klein",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/hugo-boss-frente-a-calvin-klein",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Hugo Boss frente a Calvin Klein: elige por el frasco que",
+            "h1": [
+              "Hugo Boss frente a Calvin Klein: elige por el frasco que usarás"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Hugo Boss frente a Calvin Klein: decide por la fragancia exacta que quieres"
+              ],
+              [
+                "H2",
+                "Hugo Boss frente a Calvin Klein: compara Boss Bottled con CK One y Obsession"
+              ],
+              [
+                "H2",
+                "Hugo Boss frente a Calvin Klein: lee el nombre oficial y la concentración"
+              ],
+              [
+                "H2",
+                "Hugo Boss frente a Calvin Klein: iguala tamaño y formato antes del precio"
+              ],
+              [
+                "H2",
+                "Hugo Boss frente a Calvin Klein: revisa envase y registro del vendedor"
+              ],
+              [
+                "H2",
+                "Hugo Boss frente a Calvin Klein: incluye envío e impuestos en cada opción"
+              ],
+              [
+                "H2",
+                "Hugo Boss frente a Calvin Klein: elige un tester solo si encaja con tu plan"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Qué marca es mejor para un primer frasco, Hugo Boss o Calvin Klein?"
+              ],
+              [
+                "H3",
+                "¿Puedo comparar Boss Bottled y Obsession solo por descripciones de aroma?"
+              ],
+              [
+                "H3",
+                "¿Por qué comparar CK One y Boss Bottled en el mismo tamaño?"
+              ],
+              [
+                "H3",
+                "¿Los estuches de Hugo Boss y Calvin Klein son comparables?"
+              ],
+              [
+                "H3",
+                "¿Un tester permite comparar precios entre Hugo Boss y Calvin Klein de forma justa?"
+              ],
+              [
+                "H3",
+                "¿Qué hago si un vendedor no sabe nombrar la versión de Hugo Boss o Calvin Klein?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/hugo-boss-frente-a-calvin-klein"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/hugo-boss-vs-calvin-klein"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/hugo-boss-frente-a-calvin-klein"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/hugo-boss-vs-calvin-klein"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Calvin Klein: página oficial de Obsession Eau de Parfum para mujer",
+                "https://www.calvinklein.us/en/women/fragrance/fragrance/obsession-eau-de-parfum-for-women/088300603404.html"
+              ],
+              [
+                "Calvin Klein: página oficial del estuche CK One",
+                "https://www.calvinklein.us/en/men/fragrance/fragrance/ck-one-gift-set/3616307510509.html"
+              ],
+              [
+                "Hugo Boss: página oficial de Boss Bottled Eau de Toilette 50 ml",
+                "https://www.hugoboss.com/us/boss-bottled-eau-de-toilette-50-ml/hbna58000035_999.html"
+              ],
+              [
+                "Hugo Boss: página oficial europea de Boss Bottled Eau de Toilette 50 ml",
+                "https://www.hugoboss.com/boss-bottled-eau-de-toilette-50ml/hbeu58000035_999.html"
+              ],
+              [
+                "Calvin Klein Obsession Eau De Parfum vaporizador 1.7 oz",
+                "/es/productos/calvin-klein-obsession-eau-de-parfum-spray-1-7-oz"
+              ],
+              [
+                "Hugo Boss Boss Selection Eau De Toilette vaporizador 3.3 oz",
+                "/es/productos/hugo-boss-boss-selection-eau-de-toilette-spray-3-3-oz"
+              ],
+              [
+                "Hugo Boss Boss Orange Eau De Toilette vaporizador 3.3 oz",
+                "/es/productos/hugo-boss-boss-orange-eau-de-toilette-spray-3-3-oz"
+              ],
+              [
+                "Ver fichas de Hugo Boss",
+                "/es/marca/hugo-boss"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/hugo-boss-vs-calvin-klein"
+              ]
+            ],
+            "coreSHA256": "035232b1c7685e4d9672eae197cbe651cb3bd37c789f63faa8ace9e1af107176"
           }
         }
       }
@@ -494,6 +734,2214 @@
       }
     },
     {
+      "index": 4,
+      "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina",
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Fragancias Tom Ford para el trabajo: qué comprobar antes de",
+            "h1": [
+              "Fragancias Tom Ford para el trabajo: qué comprobar antes de elegir"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Empieza por las normas del trabajo"
+              ],
+              [
+                "H2",
+                "No deduzcas la proyección por la etiqueta"
+              ],
+              [
+                "H2",
+                "Elige según tu rutina"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Cuál es la mejor fragancia Tom Ford para la oficina?"
+              ],
+              [
+                "H3",
+                "¿Son auténticas fragancias de salida Tom Ford?"
+              ],
+              [
+                "H3",
+                "¿Cuánto dura Tom Ford?"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ],
+              [
+                "H2",
+                "¿Conviene Tom Ford como perfume principal de oficina?"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/best-tom-ford-for-the-office"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/best-tom-ford-for-the-office"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "¿Cuántos sprays de perfume para el trabajo?",
+                "/es/guias/cuantos-sprays-de-perfume"
+              ],
+              [
+                "The Different Company Osmanthus Eau De Toilette vaporizador Refillable 3 oz",
+                "/es/productos/the-different-company-osmanthus-eau-de-toilette-spray-refillable-3-oz"
+              ],
+              [
+                "Ver fichas de Tom Ford",
+                "/es/marca/tom-ford"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/best-tom-ford-for-the-office"
+              ],
+              [
+                "Colonias para hombre en la oficina: guía de compra (2026)",
+                "/es/guias/mejores-colonias-para-oficina-para-hombre"
+              ],
+              [
+                "EDT, EDP y Parfum: comparar etiquetas, no duración",
+                "/es/guias/edt-frente-a-edp-vs-parfum"
+              ]
+            ],
+            "coreSHA256": "66fc45544a27b92ab627837f05ad6ae6efdfaab2960897da8e74a94cd97fe3fc"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Tom Ford para la oficina: revisa primero la norma de",
+            "h1": [
+              "Tom Ford para la oficina: revisa primero la norma de fragancia"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Lee la norma de tu trabajo antes de elegir Tom Ford"
+              ],
+              [
+                "H2",
+                "Elige un aroma Tom Ford que la persona ya conoce"
+              ],
+              [
+                "H2",
+                "Separa el Eau de Parfum Tom Ford de las brumas corporales y otros formatos"
+              ],
+              [
+                "H2",
+                "Elige un tamaño Tom Ford que permita aplicar poco"
+              ],
+              [
+                "H2",
+                "Mantén la aplicación Tom Ford lejos del aire compartido y la comida"
+              ],
+              [
+                "H2",
+                "Prueba Tom Ford en un día laboral de bajo riesgo"
+              ],
+              [
+                "H2",
+                "Revisa vendedor, condición y devoluciones antes de pedir Tom Ford"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Cuál es el mejor aroma Tom Ford para una oficina?"
+              ],
+              [
+                "H3",
+                "¿Puedo usar Tom Ford Black Orchid en un trabajo sin fragancia?"
+              ],
+              [
+                "H3",
+                "¿La bruma corporal Black Orchid de Tom Ford es igual al Eau de Parfum Black Orchid?"
+              ],
+              [
+                "H3",
+                "¿Debo guardar un frasco Tom Ford en mi escritorio?"
+              ],
+              [
+                "H3",
+                "¿Qué hago si un colega tiene sensibilidad a mi fragancia Tom Ford?"
+              ],
+              [
+                "H3",
+                "¿Un estuche de regalo Tom Ford sirve para la oficina?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/best-tom-ford-for-the-office"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-tom-ford-para-la-oficina"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/best-tom-ford-for-the-office"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Tom Ford Beauty: colección oficial de fragancias",
+                "https://www.tomfordbeauty.com/products/fragrance"
+              ],
+              [
+                "Tom Ford Beauty: página oficial de Oud Wood Eau de Parfum",
+                "https://www.tomfordbeauty.com/products/oud-wood-eau-de-parfum"
+              ],
+              [
+                "Tom Ford Beauty: página oficial de Black Orchid Eau de Parfum",
+                "https://www.tomfordbeauty.com/products/black-orchid-eau-de-parfum"
+              ],
+              [
+                "Tom Ford Beauty: página oficial de Neroli Portofino Eau de Parfum",
+                "https://www.tomfordbeauty.com/products/neroli-portofino-eau-de-parfum"
+              ],
+              [
+                "Tom Ford Noir Extreme Eau De Parfum vaporizador 3.4 oz",
+                "/es/productos/tom-ford-noir-extreme-eau-de-parfum-spray-3-4-oz"
+              ],
+              [
+                "Tom Ford Ombre Leather Eau De Parfum vaporizador (Unisex) 3.4 oz",
+                "/es/productos/tom-ford-ombre-leather-eau-de-parfum-spray-unisex-3-4-oz"
+              ],
+              [
+                "Tom Ford Black Orchid Eau De Parfum vaporizador 3.4 oz",
+                "/es/productos/tom-ford-black-orchid-eau-de-parfum-spray-3-4-oz"
+              ],
+              [
+                "Ver fichas de Tom Ford",
+                "/es/marca/tom-ford"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/best-tom-ford-for-the-office"
+              ]
+            ],
+            "coreSHA256": "aa67f8729f17b4bacf4e562f2b85b79fd0fc034aef7ce10b8fc2d1358840d7ee"
+          }
+        }
+      }
+    },
+    {
+      "index": 6,
+      "url": "https://www.perfumeregistry.com/es/guias/best-chanel-fragrances-under-50",
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/best-chanel-fragrances-under-50",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/best-chanel-fragrances-under-50",
+              "status": 301,
+              "location": "https://www.perfumeregistry.com/es/guias/fragancias-de-chanel-por-menos-de-50-dolares"
+            },
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/fragancias-de-chanel-por-menos-de-50-dolares",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "¿Chanel por menos de $50? Comprueba fichas y envío",
+            "h1": [
+              "¿Chanel por menos de $50? Comprueba fichas y envío"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Respuesta directa"
+              ],
+              [
+                "H2",
+                "Perfume de diseñador por menos de 50 dólares: verifica el frasco"
+              ],
+              [
+                "H2",
+                "Identifica la versión exacta"
+              ],
+              [
+                "H2",
+                "Compara coste total y cantidad útil"
+              ],
+              [
+                "H2",
+                "Lee el contenido de los estuches"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Cuál es la mejor fragancia Chanel bajo $50?"
+              ],
+              [
+                "H3",
+                "¿Son auténticas fragancias Chanel baratas?"
+              ],
+              [
+                "H3",
+                "¿Chanel tiene buen valor en la salida?"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ],
+              [
+                "H2",
+                "Continúa la comparación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/fragancias-de-chanel-por-menos-de-50-dolares"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/best-chanel-fragrances-under-50"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/fragancias-de-chanel-por-menos-de-50-dolares"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/best-chanel-fragrances-under-50"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Calvin Klein Ck One Eau De Toilette .5 oz",
+                "/es/productos/calvin-klein-ck-one-eau-de-toilette-5-oz"
+              ],
+              [
+                "Calvin Klein Ck One Eau De Toilette .5 oz",
+                "/es/productos/calvin-klein-ck-one-eau-de-toilette-5-oz-2"
+              ],
+              [
+                "Calvin Klein Euphoria Eau De Toilette Spray .67 oz",
+                "/es/productos/calvin-klein-euphoria-eau-de-toilette-spray-67-oz"
+              ],
+              [
+                "Calvin Klein Eternity Moment Eau De Parfum Spray 1 oz",
+                "/es/productos/calvin-klein-eternity-moment-eau-de-parfum-spray-1-oz"
+              ],
+              [
+                "Calvin Klein CK In 2U Eau De Toilette Spray (Tester) 3.4 oz",
+                "/es/productos/calvin-klein-ck-in-2u-eau-de-toilette-spray-tester-3-4-oz"
+              ],
+              [
+                "Calvin Klein CK In 2U Eau De Toilette Spray 1.7 oz",
+                "/es/productos/calvin-klein-ck-in-2u-eau-de-toilette-spray-1-7-oz"
+              ],
+              [
+                "Perfumes de viaje: formatos y restricciones que conviene revisar",
+                "/es/guias/mejores-fragancias-de-viaje"
+              ],
+              [
+                "Mejores colonias para principiantes: cinco opciones iniciales (2026)",
+                "/es/guias/mejores-fragancias-para-principiantes-hombre"
+              ],
+              [
+                "¿Cómo puedo detectar un perfume barato falso?",
+                "/es/guias/como-detectar-perfumes-falsos"
+              ],
+              [
+                "The Different Company Osmanthus Eau De Toilette vaporizador Refillable 3 oz",
+                "/es/productos/the-different-company-osmanthus-eau-de-toilette-spray-refillable-3-oz"
+              ],
+              [
+                "Ver fichas de Chanel",
+                "/es/marca/chanel"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/best-chanel-fragrances-under-50"
+              ],
+              [
+                "Perfumes por menos de 50 USD: precios y envío a EE. UU. (2026)",
+                "/es/guias/guia-perfumes-menos-50-envio-2026"
+              ],
+              [
+                "Comprar sin probar: reseñas, envíos y devoluciones",
+                "/es/guias/compra-sin-probar-resenas-envios-devoluciones"
+              ],
+              [
+                "Perfumes Chanel: N°5, Coco Mademoiselle y preguntas sobre formatos",
+                "/es/guias/perfumes-chanel-preguntas-y-como-elegir"
+              ],
+              [
+                "Extrait de Parfum: comparar fichas del catálogo (2026)",
+                "/es/guias/comparar-perfumes-extrait-2026"
+              ]
+            ],
+            "coreSHA256": "d27e013eb811a300cd88ba9791dae2a90f46f44184dd2cfb42840e993fbe04e3"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/best-chanel-fragrances-under-50",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/best-chanel-fragrances-under-50",
+              "status": 301,
+              "location": "https://www.perfumeregistry.com/es/guias/fragancias-de-chanel-por-menos-de-50-dolares"
+            },
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/fragancias-de-chanel-por-menos-de-50-dolares",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Chanel por menos de 50 dólares: qué permite un presupuesto",
+            "h1": [
+              "Chanel por menos de 50 dólares: qué permite un presupuesto de 50"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Perfume de diseñador por menos de 50 dólares: verifica el frasco"
+              ],
+              [
+                "H2",
+                "Fija un techo de 50 dólares para todo el pago de Chanel"
+              ],
+              [
+                "H2",
+                "Encuentra el formato Chanel que cabe en un presupuesto modesto"
+              ],
+              [
+                "H2",
+                "Revisa bien la ficha exacta de N°5 o Coco Mademoiselle"
+              ],
+              [
+                "H2",
+                "No compares un mini o una muestra Chanel con un frasco completo"
+              ],
+              [
+                "H2",
+                "Toma nuestra instantánea del catálogo Chanel como referencia"
+              ],
+              [
+                "H2",
+                "Detente ante frascos Chanel demasiado baratos y pregunta"
+              ],
+              [
+                "H2",
+                "Elige un tamaño Chanel pequeño solo si encaja con quien lo usará"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Puedo comprar un perfume Chanel de tamaño completo por menos de 50 dólares?"
+              ],
+              [
+                "H3",
+                "¿Los minis o las muestras Chanel son formatos de producto reales?"
+              ],
+              [
+                "H3",
+                "¿Por qué un mini Chanel cuesta menos que un frasco completo del mismo nombre?"
+              ],
+              [
+                "H3",
+                "¿Debo comprar una miniatura Chanel como regalo?"
+              ],
+              [
+                "H3",
+                "¿El envío gratis hace que una ficha Chanel quepa en mi presupuesto de 50 dólares?"
+              ],
+              [
+                "H3",
+                "¿Qué debo revisar antes de pedir un artículo Chanel en línea?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/fragancias-de-chanel-por-menos-de-50-dolares"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/best-chanel-fragrances-under-50"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/fragancias-de-chanel-por-menos-de-50-dolares"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/best-chanel-fragrances-under-50"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Calvin Klein Ck One Eau De Toilette .5 oz",
+                "/es/productos/calvin-klein-ck-one-eau-de-toilette-5-oz"
+              ],
+              [
+                "Calvin Klein Ck One Eau De Toilette .5 oz",
+                "/es/productos/calvin-klein-ck-one-eau-de-toilette-5-oz-2"
+              ],
+              [
+                "Calvin Klein Euphoria Eau De Toilette Spray .67 oz",
+                "/es/productos/calvin-klein-euphoria-eau-de-toilette-spray-67-oz"
+              ],
+              [
+                "Calvin Klein Eternity Moment Eau De Parfum Spray 1 oz",
+                "/es/productos/calvin-klein-eternity-moment-eau-de-parfum-spray-1-oz"
+              ],
+              [
+                "Calvin Klein CK In 2U Eau De Toilette Spray (Tester) 3.4 oz",
+                "/es/productos/calvin-klein-ck-in-2u-eau-de-toilette-spray-tester-3-4-oz"
+              ],
+              [
+                "Calvin Klein CK In 2U Eau De Toilette Spray 1.7 oz",
+                "/es/productos/calvin-klein-ck-in-2u-eau-de-toilette-spray-1-7-oz"
+              ],
+              [
+                "Perfumes de viaje: formatos y restricciones que conviene revisar",
+                "/es/guias/mejores-fragancias-de-viaje"
+              ],
+              [
+                "Mejores colonias para principiantes: cinco opciones iniciales (2026)",
+                "/es/guias/mejores-fragancias-para-principiantes-hombre"
+              ],
+              [
+                "Chanel: página de la colección de fragancias para revisar presupuestos",
+                "https://www.chanel.com/us/fragrance/"
+              ],
+              [
+                "Chanel: referencia de N°5 Eau de Parfum para revisar tamaño y formato",
+                "https://www.chanel.com/us/fragrance/p/125430/n5-eau-de-parfum-spray/"
+              ],
+              [
+                "Chanel: referencia de Coco Mademoiselle Intense para fichas económicas",
+                "https://www.chanel.com/us/fragrance/p/116670/coco-mademoiselle-eau-de-parfum-intense-spray/"
+              ],
+              [
+                "Chanel: referencia del estuche de recambio Coco Mademoiselle Twist and Spray",
+                "https://www.chanel.com/lv/fragrance/p/116610/coco-mademoiselle-twist-and-spray-refill-set-eau-de-parfum-intense/"
+              ],
+              [
+                "The Different Company Osmanthus Eau De Toilette vaporizador Refillable 3 oz",
+                "/es/productos/the-different-company-osmanthus-eau-de-toilette-spray-refillable-3-oz"
+              ],
+              [
+                "Ver fichas de Chanel",
+                "/es/marca/chanel"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/best-chanel-fragrances-under-50"
+              ]
+            ],
+            "coreSHA256": "491790a12a698b5ef72052dfebab97acd7c8232b8aa8e1b61fc1fa518a208d48"
+          }
+        }
+      }
+    },
+    {
+      "index": 8,
+      "url": "https://www.perfumeregistry.com/es/guias/carolina-herrera-frente-a-yves-saint-laurent",
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/carolina-herrera-frente-a-yves-saint-laurent",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/carolina-herrera-frente-a-yves-saint-laurent",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Carolina Herrera frente a Yves Saint Laurent: compara",
+            "h1": [
+              "Carolina Herrera frente a Yves Saint Laurent: compara perfumes concretos, no marcas enteras"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Identifica qué estás comparando"
+              ],
+              [
+                "H2",
+                "Compara preferencias, no personalidades"
+              ],
+              [
+                "H2",
+                "Compara costes equivalentes"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Qué es mejor, Carolina Herrera o Yves Saint Laurent?"
+              ],
+              [
+                "H3",
+                "¿Huele Carolina Herrera y Yves Saint Laurent similar?"
+              ],
+              [
+                "H3",
+                "¿Qué dura más, Carolina Herrera o Yves Saint Laurent?"
+              ],
+              [
+                "H3",
+                "¿Son las fragancias Carolina Herrera y Yves Saint Laurent auténticas aquí?"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ],
+              [
+                "H2",
+                "Continúa la comparación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/carolina-herrera-frente-a-yves-saint-laurent"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/carolina-herrera-vs-yves-saint-laurent"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/carolina-herrera-frente-a-yves-saint-laurent"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/carolina-herrera-vs-yves-saint-laurent"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "The Different Company Osmanthus Eau De Toilette vaporizador Refillable 3 oz",
+                "/es/productos/the-different-company-osmanthus-eau-de-toilette-spray-refillable-3-oz"
+              ],
+              [
+                "Ver fichas de Carolina Herrera",
+                "/es/marca/carolina-herrera"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/carolina-herrera-vs-yves-saint-laurent"
+              ],
+              [
+                "Dior frente a Yves Saint Laurent: Comparativa de Fragancias",
+                "/es/guias/dior-frente-a-yves-saint-laurent"
+              ],
+              [
+                "Perfumes Yves Saint Laurent: Libre, Black Opium y elección del primer frasco",
+                "/es/guias/perfumes-yves-saint-laurent-preguntas-y-como-elegir"
+              ],
+              [
+                "Perfumes Carolina Herrera: ediciones Good Girl, frascos y regalos",
+                "/es/guias/perfumes-carolina-herrera-preguntas-y-como-elegir"
+              ],
+              [
+                "Carolina Herrera frente a Prada: Comparativa de Fragancias",
+                "/es/guias/carolina-herrera-frente-a-prada"
+              ],
+              [
+                "Maison Alhambra frente a Afnan: frascos y precios concretos (2026)",
+                "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo"
+              ],
+              [
+                "Valentino Born in Roma frente a Intense: compara los frascos exactos",
+                "/es/guias/valentino-born-in-roma-vs-intense"
+              ]
+            ],
+            "coreSHA256": "d59eaec9f83ffe18e3fa33093edbc697c12861cbda6156452497f6ef1e1f2f70"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/carolina-herrera-frente-a-yves-saint-laurent",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/carolina-herrera-frente-a-yves-saint-laurent",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Carolina Herrera frente a Yves Saint Laurent: compara aromas",
+            "h1": [
+              "Carolina Herrera frente a Yves Saint Laurent: compara aromas exactos"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Nombra primero los productos Carolina Herrera e Yves Saint Laurent"
+              ],
+              [
+                "H2",
+                "Compara Good Girl con YSL Black Opium en sus páginas oficiales"
+              ],
+              [
+                "H2",
+                "Compara Very Good Girl con YSL Libre por versión, no por marca"
+              ],
+              [
+                "H2",
+                "Iguala concentración y tamaño antes de comparar precios de Carolina Herrera e YSL"
+              ],
+              [
+                "H2",
+                "Trata los estuches de Carolina Herrera e YSL como compras distintas"
+              ],
+              [
+                "H2",
+                "Prueba los aromas Carolina Herrera e YSL en condiciones similares"
+              ],
+              [
+                "H2",
+                "Usa las condiciones de devolución antes de elegir entre Carolina Herrera e YSL"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Carolina Herrera es mejor que Yves Saint Laurent para toda persona?"
+              ],
+              [
+                "H3",
+                "¿En qué se diferencian Good Girl y YSL Black Opium según las descripciones oficiales?"
+              ],
+              [
+                "H3",
+                "¿Puedo comparar Very Good Girl con YSL Libre por la forma del frasco?"
+              ],
+              [
+                "H3",
+                "¿Debo comparar precios por onza de Carolina Herrera e YSL?"
+              ],
+              [
+                "H3",
+                "¿Los estuches de Carolina Herrera o YSL son buena compra?"
+              ],
+              [
+                "H3",
+                "¿Qué hago si un frasco Carolina Herrera o YSL no coincide con la ficha?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/carolina-herrera-frente-a-yves-saint-laurent"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/carolina-herrera-vs-yves-saint-laurent"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/carolina-herrera-frente-a-yves-saint-laurent"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/carolina-herrera-vs-yves-saint-laurent"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Carolina Herrera: página oficial de Good Girl Eau de Parfum",
+                "https://www.carolinaherrera.com/us/en/p-fragrance/good-girl-eau-de-parfum"
+              ],
+              [
+                "Carolina Herrera: página oficial de Very Good Girl Eau de Parfum",
+                "https://www.carolinaherrera.com/us/en/p-fragrance/very-good-girl"
+              ],
+              [
+                "YSL Beauty: página oficial de Libre Eau de Parfum",
+                "https://www.yslbeautyus.com/fragrance/womens-fragrances/libre/libre-eau-de-parfum/109YSL.html"
+              ],
+              [
+                "YSL Beauty: página oficial de Black Opium Eau de Parfum",
+                "https://www.yslbeautyus.com/fragrance/womens-fragrances/black-opium/black-opium-eau-de-parfum/252YSL.html"
+              ],
+              [
+                "Carolina Herrera Good Girl Eau De Parfum vaporizador 1.7 oz",
+                "/es/productos/carolina-herrera-good-girl-eau-de-parfum-spray-1-7-oz"
+              ],
+              [
+                "Carolina Herrera Very Good Girl Eau De Parfum vaporizador 1.7 oz",
+                "/es/productos/carolina-herrera-very-good-girl-eau-de-parfum-spray-1-7-oz"
+              ],
+              [
+                "Yves Saint Laurent Y Eau De Parfum vaporizador recargable (sin caja) 0.33 oz",
+                "/es/productos/yves-saint-laurent-y-eau-de-parfum-refillable-spray-unboxed-0-33-oz"
+              ],
+              [
+                "Ver fichas de Carolina Herrera",
+                "/es/marca/carolina-herrera"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/carolina-herrera-vs-yves-saint-laurent"
+              ]
+            ],
+            "coreSHA256": "be3bd0041ba4f914956c742eb80afd64e3b1f0dbf1df3d89da58c650da2454fb"
+          }
+        }
+      }
+    },
+    {
+      "index": 12,
+      "url": "https://www.perfumeregistry.com/es/guias/mfk-frente-a-creed",
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/mfk-frente-a-creed",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/mfk-frente-a-creed",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Maison Francis Kurkdjian frente a Creed: compara perfumes",
+            "h1": [
+              "Maison Francis Kurkdjian frente a Creed: compara perfumes concretos, no marcas enteras"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Identifica qué estás comparando"
+              ],
+              [
+                "H2",
+                "Compara preferencias, no personalidades"
+              ],
+              [
+                "H2",
+                "Compara costes equivalentes"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Qué es mejor, Maison Francis Kurkdjian o Creed?"
+              ],
+              [
+                "H3",
+                "¿Huele Maison Francis Kurkdjian y Creed similar?"
+              ],
+              [
+                "H3",
+                "¿Qué dura más, Maison Francis Kurkdjian o Creed?"
+              ],
+              [
+                "H3",
+                "¿Son las fragancias Maison Francis Kurkdjian y Creed auténticas aquí?"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ],
+              [
+                "H2",
+                "Continúa la comparación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/mfk-frente-a-creed"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/mfk-vs-creed"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/mfk-frente-a-creed"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/mfk-vs-creed"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "The Different Company Osmanthus Eau De Toilette vaporizador Refillable 3 oz",
+                "/es/productos/the-different-company-osmanthus-eau-de-toilette-spray-refillable-3-oz"
+              ],
+              [
+                "Ver fichas de Maison Francis Kurkdjian",
+                "/es/marca/maison-francis-kurkdjian"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/mfk-vs-creed"
+              ],
+              [
+                "Maison Alhambra frente a Afnan: frascos y precios concretos (2026)",
+                "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo"
+              ],
+              [
+                "Perfumes Maison Francis Kurkdjian: versiones Baccarat Rouge, precio y pruebas",
+                "/es/guias/perfumes-maison-francis-kurkdjian-preguntas-y-como-elegir"
+              ],
+              [
+                "Creed Aventus: compara ediciones, tamaños y precios",
+                "/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir"
+              ],
+              [
+                "Valentino Born in Roma frente a Intense: compara los frascos exactos",
+                "/es/guias/valentino-born-in-roma-vs-intense"
+              ],
+              [
+                "Cómo comparar opiniones contradictorias sobre perfumes sin buscar un ganador",
+                "/es/guias/comparar-opiniones-contradictorias-perfumes"
+              ],
+              [
+                "Comparar concentraciones y precios de fragancias",
+                "/es/guias/comparar-presentaciones-precios-politicas"
+              ]
+            ],
+            "coreSHA256": "2d9c53bcd498d68b586728fa0f2a26954f30be0eb057981e283633defa5bde53"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/mfk-frente-a-creed",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/mfk-frente-a-creed",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Maison Francis Kurkdjian frente a Creed: compara frascos",
+            "h1": [
+              "Maison Francis Kurkdjian frente a Creed: compara frascos exactos"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Lee el nombre completo en fichas de MFK y Creed"
+              ],
+              [
+                "H2",
+                "Compara concentración y edición MFK y Creed antes del precio"
+              ],
+              [
+                "H2",
+                "No trates el prestigio de MFK o Creed como una prueba de gusto"
+              ],
+              [
+                "H2",
+                "Revisa tamaños y envases MFK y Creed para comparar de forma justa"
+              ],
+              [
+                "H2",
+                "Revisa al vendedor y la documentación de cada frasco MFK o Creed"
+              ],
+              [
+                "H2",
+                "Elige para la persona o la ocasión, no para el logo MFK o Creed"
+              ],
+              [
+                "H2",
+                "Fija un presupuesto con envío antes de elegir MFK o Creed"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Maison Francis Kurkdjian es mejor que Creed?"
+              ],
+              [
+                "H3",
+                "¿Debo comparar MFK Baccarat Rouge 540 con Creed Aventus?"
+              ],
+              [
+                "H3",
+                "¿Por qué una ficha MFK o Creed es mucho más barata que otra?"
+              ],
+              [
+                "H3",
+                "¿Cómo compruebo una ficha MFK o Creed antes de comprar?"
+              ],
+              [
+                "H3",
+                "¿Creed Aventus es un buen regalo para la oficina?"
+              ],
+              [
+                "H3",
+                "¿Qué hago si un frasco MFK o Creed no coincide con la ficha?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/mfk-frente-a-creed"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/mfk-vs-creed"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/mfk-frente-a-creed"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/mfk-vs-creed"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Maison Francis Kurkdjian: sitio internacional oficial",
+                "https://www.franciskurkdjian.com/int-en/"
+              ],
+              [
+                "Maison Francis Kurkdjian: página oficial de Baccarat Rouge 540 Extrait de Parfum",
+                "https://www.franciskurkdjian.com/int-en/p/baccarat-rouge-540-extrait-de-parfum-RA14231.html"
+              ],
+              [
+                "Creed: página oficial de Aventus",
+                "https://creedboutique.com/products/aventus"
+              ],
+              [
+                "Creed: preguntas frecuentes oficiales",
+                "https://creedboutique.com/pages/faqs"
+              ],
+              [
+                "Maison Francis Kurkdjian Baccarat Rouge 540 Eau De Parfum vaporizador 2.4 oz",
+                "/es/productos/maison-francis-kurkdjian-baccarat-rouge-540-eau-de-parfum-spray-2-4-oz"
+              ],
+              [
+                "Maison Francis Kurkdjian Baccarat Rouge 540 Extrait De Parfum vaporizador 2.4 oz",
+                "/es/productos/maison-francis-kurkdjian-baccarat-rouge-540-extrait-de-parfum-spray-2-4-oz"
+              ],
+              [
+                "Maison Francis Kurkdjian Grand Soir Eau De Parfum vaporizador (Unisex) 2.4 oz",
+                "/es/productos/maison-francis-kurkdjian-grand-soir-eau-de-parfum-spray-unisex-2-4-oz"
+              ],
+              [
+                "Ver fichas de Maison Francis Kurkdjian",
+                "/es/marca/maison-francis-kurkdjian"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/mfk-vs-creed"
+              ]
+            ],
+            "coreSHA256": "4834250f436691e82d738785e4e9b690126c87687ac4478b779a5815b3bdb389"
+          }
+        }
+      }
+    },
+    {
+      "index": 23,
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-creed",
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-creed",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-creed",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Creed: evidencia del vendedor y comprobaciones del perfume (2026)",
+            "h1": [
+              "Creed: evidencia del vendedor y comprobaciones del perfume (2026)"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Respuesta directa"
+              ],
+              [
+                "H2",
+                "Método y límites"
+              ],
+              [
+                "H2",
+                "Preguntas antes de comprar"
+              ],
+              [
+                "H3",
+                "¿Puedo autenticar este perfume solo con un código?"
+              ],
+              [
+                "H3",
+                "¿Se verifican las notas y la equivalencia oz/ml?"
+              ],
+              [
+                "H3",
+                "¿Cuánto cuesta el envío y qué puedo devolver?"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-creed"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/is-creed-authentic-how-to-verify"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-creed"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/is-creed-authentic-how-to-verify"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Creed Spring Flower Eau De Parfum vaporizador 2.5 oz · 401735",
+                "/es/productos/creed-spring-flower-eau-de-parfum-spray-2-5-oz"
+              ],
+              [
+                "Creed Fleurissimo Millesime Eau De Parfum vaporizador 2.5 oz · 403539",
+                "/es/productos/creed-fleurissimo-millesime-eau-de-parfum-spray-2-5-oz"
+              ],
+              [
+                "Creed Green Irish Tweed Vial (sample) .04 oz · 420986",
+                "/es/productos/creed-green-irish-tweed-vial-sample-04-oz"
+              ],
+              [
+                "Creed Silver Mountain Water Vial (sample) .04 oz · 421614",
+                "/es/productos/creed-silver-mountain-water-vial-sample-04-oz"
+              ],
+              [
+                "Creed Millesime Imperial Vial (sample) .05 oz · 422976",
+                "/es/productos/creed-millesime-imperial-vial-sample-05-oz"
+              ],
+              [
+                "Creed Spring Flower Vial (sample) .05 oz · 422977",
+                "/es/productos/creed-spring-flower-vial-sample-05-oz"
+              ],
+              [
+                "Creed Love in White Vial (sample) .04 oz · 439304",
+                "/es/productos/creed-love-in-white-vial-sample-04-oz"
+              ],
+              [
+                "Creed Love In Black Eau De Parfum vaporizador 2.5 oz · 454794",
+                "/es/productos/creed-love-in-black-eau-de-parfum-spray-2-5-oz"
+              ],
+              [
+                "Creed Acqua Fiorentina Eau De Parfum vaporizador 2.5 oz · 464382",
+                "/es/productos/creed-acqua-fiorentina-eau-de-parfum-spray-2-5-oz"
+              ],
+              [
+                "Creed Love In Black Eau De Parfum vaporizador (probador) 2.5 oz · 479200",
+                "/es/productos/creed-love-in-black-eau-de-parfum-spray-tester-2-5-oz"
+              ],
+              [
+                "Creed Aventus Vial (sample) .05 oz · 497875",
+                "/es/productos/creed-aventus-vial-sample-05-oz"
+              ],
+              [
+                "Creed Acqua Fiorentina Vial (sample) .05 oz · 498580",
+                "/es/productos/creed-acqua-fiorentina-vial-sample-05-oz"
+              ],
+              [
+                "Colecciones del catálogo",
+                "/es/descubrir/scale-index"
+              ],
+              [
+                "Volver a las guías",
+                "/es/guias"
+              ]
+            ],
+            "coreSHA256": "c920819b6dd3634b6e8363c7249b0e6c276ef9ea4d79c28a7eee56bf4843500c"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-creed",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-creed",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "¿Es auténtico mi Creed? Revisa edición exacta, vendedor y",
+            "h1": [
+              "¿Es auténtico mi Creed? Revisa edición exacta, vendedor y registros"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Compara el nombre completo Creed con una página oficial"
+              ],
+              [
+                "H2",
+                "No trates Creed Aventus como el único producto Creed"
+              ],
+              [
+                "H2",
+                "Revisa impresión, sello y envase de Creed solo como pistas"
+              ],
+              [
+                "H2",
+                "Lee las marcas de lote Creed sin suponer que existe un registro público"
+              ],
+              [
+                "H2",
+                "Verifica al vendedor Creed y conserva el registro del pedido"
+              ],
+              [
+                "H2",
+                "Compara precio, formato y condición de Creed antes de juzgar"
+              ],
+              [
+                "H2",
+                "Documenta las dudas sobre Creed y pide devolución o revisión"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Una marca de lote prueba que un frasco Creed es original?"
+              ],
+              [
+                "H3",
+                "¿Cómo distingo Creed Aventus de otra fragancia Creed?"
+              ],
+              [
+                "H3",
+                "¿Los frascos Creed tester o sin caja son inferiores?"
+              ],
+              [
+                "H3",
+                "¿Qué debo revisar si un frasco Creed parece sospechoso?"
+              ],
+              [
+                "H3",
+                "¿Qué fotos debo pedir antes de comprar Creed en línea?"
+              ],
+              [
+                "H3",
+                "¿Qué puedo hacer si el frasco Creed no coincide con la ficha?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-creed"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/is-creed-authentic-how-to-verify"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-creed"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/is-creed-authentic-how-to-verify"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Creed: página oficial del producto Aventus",
+                "https://creedboutique.com/products/aventus"
+              ],
+              [
+                "Creed: preguntas frecuentes oficiales",
+                "https://creedboutique.com/pages/faqs"
+              ],
+              [
+                "Creed: artículo oficial de preguntas sobre Aventus",
+                "https://www.creedfragrance.com/c/journal/aventus-your-questions-answered/"
+              ],
+              [
+                "Creed Silver Mountain Water Eau De Parfum vaporizador 1.7 oz",
+                "/es/productos/creed-silver-mountain-water-eau-de-parfum-spray-1-7-oz"
+              ],
+              [
+                "Creed Silver Mountain Water Vial (sample) .04 oz",
+                "/es/productos/creed-silver-mountain-water-vial-sample-04-oz"
+              ],
+              [
+                "Creed Spring Flower Vial (sample) .05 oz",
+                "/es/productos/creed-spring-flower-vial-sample-05-oz"
+              ],
+              [
+                "Ver fichas de Creed",
+                "/es/marca/creed"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/is-creed-authentic-how-to-verify"
+              ]
+            ],
+            "coreSHA256": "5decfb80917cd5781cc6fb14ebfc58cfb7d9024e0b7f053c42744eaf94eb4036"
+          }
+        }
+      }
+    },
+    {
+      "index": 26,
+      "url": "https://www.perfumeregistry.com/es/guias/tom-ford-frente-a-creed",
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/tom-ford-frente-a-creed",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/tom-ford-frente-a-creed",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Tom Ford frente a Creed: compara perfumes concretos, no",
+            "h1": [
+              "Tom Ford frente a Creed: compara perfumes concretos, no marcas enteras"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Identifica qué estás comparando"
+              ],
+              [
+                "H2",
+                "Compara preferencias, no personalidades"
+              ],
+              [
+                "H2",
+                "Compara costes equivalentes"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Qué es mejor, Tom Ford o Creed?"
+              ],
+              [
+                "H3",
+                "¿Huele Tom Ford y Creed similar?"
+              ],
+              [
+                "H3",
+                "¿Qué dura más, Tom Ford o Creed?"
+              ],
+              [
+                "H3",
+                "¿Son las fragancias Tom Ford y Creed auténticas aquí?"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ],
+              [
+                "H2",
+                "Continúa la comparación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/tom-ford-frente-a-creed"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/tom-ford-vs-creed"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/tom-ford-frente-a-creed"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/tom-ford-vs-creed"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "The Different Company Osmanthus Eau De Toilette vaporizador Refillable 3 oz",
+                "/es/productos/the-different-company-osmanthus-eau-de-toilette-spray-refillable-3-oz"
+              ],
+              [
+                "Ver fichas de Tom Ford",
+                "/es/marca/tom-ford"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/tom-ford-vs-creed"
+              ],
+              [
+                "Creed Aventus: compara ediciones, tamaños y precios",
+                "/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir"
+              ],
+              [
+                "Maison Alhambra frente a Afnan: frascos y precios concretos (2026)",
+                "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo"
+              ],
+              [
+                "Perfumes Tom Ford: aromas, valor, duración y preguntas sobre cumplidos",
+                "/es/guias/perfumes-tom-ford-aromas-precio-y-como-elegir"
+              ],
+              [
+                "Valentino Born in Roma frente a Intense: compara los frascos exactos",
+                "/es/guias/valentino-born-in-roma-vs-intense"
+              ],
+              [
+                "Cómo comparar opiniones contradictorias sobre perfumes sin buscar un ganador",
+                "/es/guias/comparar-opiniones-contradictorias-perfumes"
+              ],
+              [
+                "Comparar concentraciones y precios de fragancias",
+                "/es/guias/comparar-presentaciones-precios-politicas"
+              ]
+            ],
+            "coreSHA256": "a862dca974335c38f92fff827597659a89b6c99f729cfe57100df65ea248b9c4"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/tom-ford-frente-a-creed",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/tom-ford-frente-a-creed",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Tom Ford frente a Creed: compara dos frascos exactos, no dos",
+            "h1": [
+              "Tom Ford frente a Creed: compara dos frascos exactos, no dos logotipos"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Nombra los productos exactos Tom Ford y Creed antes de comparar"
+              ],
+              [
+                "H2",
+                "No juzgues Tom Ford y Creed solo por la reputación de la casa"
+              ],
+              [
+                "H2",
+                "Revisa concentración, formato y tamaño en las páginas oficiales"
+              ],
+              [
+                "H2",
+                "Lee la descripción de cada casa como afirmación, no como prueba"
+              ],
+              [
+                "H2",
+                "Compara costo total, envío y devoluciones para Tom Ford y Creed"
+              ],
+              [
+                "H2",
+                "Adapta la fragancia al entorno y los hábitos de la persona"
+              ],
+              [
+                "H2",
+                "Ignora las afirmaciones de que una casa siempre es mejor"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Tom Ford es mejor que Creed?"
+              ],
+              [
+                "H3",
+                "¿Debo comparar Tom Ford Oud Wood con Creed Aventus?"
+              ],
+              [
+                "H3",
+                "¿Por qué varían tanto los precios de Tom Ford y Creed?"
+              ],
+              [
+                "H3",
+                "¿Puedo comparar una muestra Creed con un frasco completo Tom Ford?"
+              ],
+              [
+                "H3",
+                "¿Qué casa es mejor para una oficina?"
+              ],
+              [
+                "H3",
+                "¿Cómo compruebo que una ficha Tom Ford o Creed es el producto correcto?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/tom-ford-frente-a-creed"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/tom-ford-vs-creed"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/tom-ford-frente-a-creed"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/tom-ford-vs-creed"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Tom Ford Beauty: colección oficial de fragancias",
+                "https://www.tomfordbeauty.com/products/fragrance"
+              ],
+              [
+                "Tom Ford Beauty: página oficial de Oud Wood Eau de Parfum",
+                "https://www.tomfordbeauty.com/products/oud-wood-eau-de-parfum"
+              ],
+              [
+                "Tom Ford Beauty: página oficial de Black Orchid Eau de Parfum",
+                "https://www.tomfordbeauty.com/products/black-orchid-eau-de-parfum"
+              ],
+              [
+                "Creed: artículo oficial de preguntas sobre Aventus",
+                "https://www.creedfragrance.com/c/journal/aventus-your-questions-answered/"
+              ],
+              [
+                "Creed Boutique: página oficial de Aventus",
+                "https://creedboutique.com/products/aventus"
+              ],
+              [
+                "Creed Boutique: preguntas frecuentes oficiales",
+                "https://creedboutique.com/pages/faqs"
+              ],
+              [
+                "Tom Ford Oud Wood Eau De Parfum vaporizador 3.4 oz",
+                "/es/productos/tom-ford-oud-wood-eau-de-parfum-spray-3-4-oz"
+              ],
+              [
+                "Tom Ford Black Orchid Eau De Parfum vaporizador 3.4 oz",
+                "/es/productos/tom-ford-black-orchid-eau-de-parfum-spray-3-4-oz"
+              ],
+              [
+                "Creed Aventus Eau De Parfum vaporizador 3.3 oz",
+                "/es/productos/creed-aventus-eau-de-parfum-spray-3-3-oz"
+              ],
+              [
+                "Ver fichas de Tom Ford",
+                "/es/marca/tom-ford"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/tom-ford-vs-creed"
+              ]
+            ],
+            "coreSHA256": "cee111aedef70776193479127185530d97861a08804d3ee31e83ce158b709839"
+          }
+        }
+      }
+    },
+    {
+      "index": 27,
+      "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-hugo-boss-para-la-oficina",
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-hugo-boss-para-la-oficina",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-hugo-boss-para-la-oficina",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Fragancias Hugo Boss para el trabajo: qué comprobar antes de",
+            "h1": [
+              "Fragancias Hugo Boss para el trabajo: qué comprobar antes de elegir"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Empieza por las normas del trabajo"
+              ],
+              [
+                "H2",
+                "No deduzcas la proyección por la etiqueta"
+              ],
+              [
+                "H2",
+                "Elige según tu rutina"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Cuál es la mejor fragancia Hugo Boss para la oficina?"
+              ],
+              [
+                "H3",
+                "¿Son auténticas fragancias de salida Hugo Boss?"
+              ],
+              [
+                "H3",
+                "¿Cuánto dura Hugo Boss?"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-hugo-boss-para-la-oficina"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/best-hugo-boss-for-the-office"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-hugo-boss-para-la-oficina"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/best-hugo-boss-for-the-office"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "¿Cuántos sprays de perfume para el trabajo?",
+                "/es/guias/cuantos-sprays-de-perfume"
+              ],
+              [
+                "The Different Company Osmanthus Eau De Toilette vaporizador Refillable 3 oz",
+                "/es/productos/the-different-company-osmanthus-eau-de-toilette-spray-refillable-3-oz"
+              ],
+              [
+                "Ver fichas de Hugo Boss",
+                "/es/marca/hugo-boss"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/best-hugo-boss-for-the-office"
+              ]
+            ],
+            "coreSHA256": "cc901ae882034ec464c0da3c558c7b44c3f950097c59bcf1fe3c1ae60c72043d"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-hugo-boss-para-la-oficina",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-hugo-boss-para-la-oficina",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Hugo Boss para la oficina: revisa la norma antes del frasco",
+            "h1": [
+              "Hugo Boss para la oficina: revisa la norma antes del frasco"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Hugo Boss para la oficina: revisa primero la norma de fragancia del trabajo"
+              ],
+              [
+                "H2",
+                "Hugo Boss para la oficina: nombra la línea Boss y su concentración"
+              ],
+              [
+                "H2",
+                "Hugo Boss para la oficina: separa Boss Bottled de Hugo y Baldessarini"
+              ],
+              [
+                "H2",
+                "Hugo Boss para la oficina: elige un formato pequeño para aplicar poco"
+              ],
+              [
+                "H2",
+                "Hugo Boss para la oficina: respeta escritorios compartidos, ascensores y comida"
+              ],
+              [
+                "H2",
+                "Hugo Boss para la oficina: evita reaplicar en salas de reunion"
+              ],
+              [
+                "H2",
+                "Hugo Boss para la oficina: revisa envase y entrega antes de pedir"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Cuál es el mejor aroma Hugo Boss para una oficina?"
+              ],
+              [
+                "H3",
+                "¿Puedo usar Boss Bottled en un trabajo sin fragancia?"
+              ],
+              [
+                "H3",
+                "¿Boss Orange es lo mismo que Boss Bottled para el trabajo?"
+              ],
+              [
+                "H3",
+                "¿Debo guardar un frasco pequeño Hugo Boss en mi escritorio?"
+              ],
+              [
+                "H3",
+                "¿Cómo debe responder alguien que usa Hugo Boss ante una sensibilidad a la fragancia en el trabajo?"
+              ],
+              [
+                "H3",
+                "¿Un estuche de regalo Hugo Boss sirve para la oficina?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-hugo-boss-para-la-oficina"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/best-hugo-boss-for-the-office"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-hugo-boss-para-la-oficina"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/best-hugo-boss-for-the-office"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Hugo Boss: página oficial de Boss Bottled Eau de Toilette 50 ml",
+                "https://www.hugoboss.com/us/boss-bottled-eau-de-toilette-50-ml/hbna58000035_999.html"
+              ],
+              [
+                "Hugo Boss: página oficial europea de Boss Bottled Eau de Toilette 50 ml",
+                "https://www.hugoboss.com/boss-bottled-eau-de-toilette-50ml/hbeu58000035_999.html"
+              ],
+              [
+                "Hugo Boss: sitio oficial",
+                "https://www.hugoboss.com/"
+              ],
+              [
+                "Hugo Boss Boss Selection Eau De Toilette vaporizador 3.3 oz",
+                "/es/productos/hugo-boss-boss-selection-eau-de-toilette-spray-3-3-oz"
+              ],
+              [
+                "Hugo Boss Boss Orange Eau De Toilette vaporizador 3.3 oz",
+                "/es/productos/hugo-boss-boss-orange-eau-de-toilette-spray-3-3-oz"
+              ],
+              [
+                "Hugo Boss Boss Femme Eau De Parfum vaporizador 2.5 oz",
+                "/es/productos/hugo-boss-boss-femme-eau-de-parfum-spray-2-5-oz"
+              ],
+              [
+                "Ver fichas de Hugo Boss",
+                "/es/marca/hugo-boss"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/best-hugo-boss-for-the-office"
+              ]
+            ],
+            "coreSHA256": "7804bdb5beebedde2b46decdcf1267715c36a4576b1537b7ae1c4d053469893a"
+          }
+        }
+      }
+    },
+    {
+      "index": 42,
+      "url": "https://www.perfumeregistry.com/es/guias/is-montblanc-authentic-how-to-verify",
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/is-montblanc-authentic-how-to-verify",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/is-montblanc-authentic-how-to-verify",
+              "status": 301,
+              "location": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc"
+            },
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Montblanc: comprobaciones de autenticidad y sus límites",
+            "h1": [
+              "Montblanc: comprobaciones de autenticidad y sus límites"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Documenta el artículo y las diferencias"
+              ],
+              [
+                "H2",
+                "Un buscador de códigos no autentica"
+              ],
+              [
+                "H2",
+                "Separa embalaje y autenticidad"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Es Montblanc de PerfumeRegistry auténtico?"
+              ],
+              [
+                "H3",
+                "¿Cómo puedo verificar un código de lote Montblanc?"
+              ],
+              [
+                "H3",
+                "¿Dónde debería comprar auténtico Montblanc?"
+              ],
+              [
+                "H3",
+                "¿Son las botellas de Montblanc reales?"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/is-montblanc-authentic-how-to-verify"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/is-montblanc-authentic-how-to-verify"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Dolce & Gabbana Eau De Toilette vaporizador 4.2 oz",
+                "/es/productos/dolce-gabbana-eau-de-toilette-spray-4-2-oz"
+              ],
+              [
+                "Burberry Weekend Eau De Toilette vaporizador 3.4 oz",
+                "/es/productos/burberry-weekend-eau-de-toilette-spray-3-4-oz"
+              ],
+              [
+                "Ver fichas de Montblanc",
+                "/es/marca/montblanc"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/is-montblanc-authentic-how-to-verify"
+              ]
+            ],
+            "coreSHA256": "9a608b35f376617a24fd87ca85d66278aaefc0fb2b53d7e103ca217f0e770b62"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/is-montblanc-authentic-how-to-verify",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/is-montblanc-authentic-how-to-verify",
+              "status": 301,
+              "location": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc"
+            },
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "¿Es auténtico mi Montblanc? Revisa fragancia exacta",
+            "h1": [
+              "¿Es auténtico mi Montblanc? Revisa fragancia exacta, vendedor y registros"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Compara el nombre Montblanc Explorer con la colección oficial"
+              ],
+              [
+                "H2",
+                "Trata Montblanc Legend y Explorer como líneas distintas"
+              ],
+              [
+                "H2",
+                "Revisa la impresión y el envase Montblanc sin tomarlos como prueba"
+              ],
+              [
+                "H2",
+                "Lee las marcas de lote Montblanc como referencias, no como certificado"
+              ],
+              [
+                "H2",
+                "Verifica al vendedor Montblanc y conserva el registro del pedido"
+              ],
+              [
+                "H2",
+                "Compara precio, formato y condición Montblanc antes de juzgar"
+              ],
+              [
+                "H2",
+                "Documenta una diferencia Montblanc y usa el proceso de devolución"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Una marca de lote Montblanc prueba que el frasco es original?"
+              ],
+              [
+                "H3",
+                "¿Cómo distingo Montblanc Explorer de otra edición Explorer?"
+              ],
+              [
+                "H3",
+                "¿Los frascos Montblanc tester o sin caja son malos regalos?"
+              ],
+              [
+                "H3",
+                "¿Por qué una ficha Montblanc es mucho más barata que otra?"
+              ],
+              [
+                "H3",
+                "¿Qué fotos debo pedir antes de comprar Montblanc en línea?"
+              ],
+              [
+                "H3",
+                "¿Qué puedo hacer si el frasco Montblanc no coincide con la ficha?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/is-montblanc-authentic-how-to-verify"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/is-montblanc-authentic-how-to-verify"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Montblanc: página oficial de la colección de fragancias Legend",
+                "https://www.montblanc.com/en-us/fragrances/collection/legend"
+              ],
+              [
+                "Montblanc: página oficial de la colección de fragancias Explorer",
+                "https://www.montblanc.com/en-bg/fragrances/collection/explorer"
+              ],
+              [
+                "Montblanc: página de referencia de la colección Explorer",
+                "https://www.montblanc.com/en-ad/collection/fragrances/explorer"
+              ],
+              [
+                "Montblanc: página oficial de la marca",
+                "https://www.montblanc.com/"
+              ],
+              [
+                "Montblanc Explorer Infinite Eau De Parfum vaporizador 3.4 oz",
+                "/es/productos/montblanc-explorer-infinite-eau-de-parfum-spray-3-4-oz"
+              ],
+              [
+                "Ver fichas de Montblanc",
+                "/es/marca/montblanc"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/is-montblanc-authentic-how-to-verify"
+              ]
+            ],
+            "coreSHA256": "6d3fb9adb39f1f1844d1f6ad55966df85132078fd2ccf5379d18185e7ce8454c"
+          }
+        }
+      }
+    },
+    {
       "index": 43,
       "url": "https://www.perfumeregistry.com/es/guias/best-carolina-herrera-gift",
       "before": {
@@ -739,6 +3187,1516 @@
               ]
             ],
             "coreSHA256": "dfe2d1f4208aa4871b5fe2a8dd5bec6f34e8e4575fdaee534a8fc0118d3caf54"
+          }
+        }
+      }
+    },
+    {
+      "index": 82,
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc",
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Montblanc: comprobaciones de autenticidad y sus límites",
+            "h1": [
+              "Montblanc: comprobaciones de autenticidad y sus límites"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Documenta el artículo y las diferencias"
+              ],
+              [
+                "H2",
+                "Un buscador de códigos no autentica"
+              ],
+              [
+                "H2",
+                "Separa embalaje y autenticidad"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Es Montblanc de PerfumeRegistry auténtico?"
+              ],
+              [
+                "H3",
+                "¿Cómo puedo verificar un código de lote Montblanc?"
+              ],
+              [
+                "H3",
+                "¿Dónde debería comprar auténtico Montblanc?"
+              ],
+              [
+                "H3",
+                "¿Son las botellas de Montblanc reales?"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/is-montblanc-authentic-how-to-verify"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/is-montblanc-authentic-how-to-verify"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Dolce & Gabbana Eau De Toilette vaporizador 4.2 oz",
+                "/es/productos/dolce-gabbana-eau-de-toilette-spray-4-2-oz"
+              ],
+              [
+                "Burberry Weekend Eau De Toilette vaporizador 3.4 oz",
+                "/es/productos/burberry-weekend-eau-de-toilette-spray-3-4-oz"
+              ],
+              [
+                "Ver fichas de Montblanc",
+                "/es/marca/montblanc"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/is-montblanc-authentic-how-to-verify"
+              ]
+            ],
+            "coreSHA256": "9a608b35f376617a24fd87ca85d66278aaefc0fb2b53d7e103ca217f0e770b62"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "¿Es auténtico mi Montblanc? Revisa fragancia exacta",
+            "h1": [
+              "¿Es auténtico mi Montblanc? Revisa fragancia exacta, vendedor y registros"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Compara el nombre Montblanc Explorer con la colección oficial"
+              ],
+              [
+                "H2",
+                "Trata Montblanc Legend y Explorer como líneas distintas"
+              ],
+              [
+                "H2",
+                "Revisa la impresión y el envase Montblanc sin tomarlos como prueba"
+              ],
+              [
+                "H2",
+                "Lee las marcas de lote Montblanc como referencias, no como certificado"
+              ],
+              [
+                "H2",
+                "Verifica al vendedor Montblanc y conserva el registro del pedido"
+              ],
+              [
+                "H2",
+                "Compara precio, formato y condición Montblanc antes de juzgar"
+              ],
+              [
+                "H2",
+                "Documenta una diferencia Montblanc y usa el proceso de devolución"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Una marca de lote Montblanc prueba que el frasco es original?"
+              ],
+              [
+                "H3",
+                "¿Cómo distingo Montblanc Explorer de otra edición Explorer?"
+              ],
+              [
+                "H3",
+                "¿Los frascos Montblanc tester o sin caja son malos regalos?"
+              ],
+              [
+                "H3",
+                "¿Por qué una ficha Montblanc es mucho más barata que otra?"
+              ],
+              [
+                "H3",
+                "¿Qué fotos debo pedir antes de comprar Montblanc en línea?"
+              ],
+              [
+                "H3",
+                "¿Qué puedo hacer si el frasco Montblanc no coincide con la ficha?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/is-montblanc-authentic-how-to-verify"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-montblanc"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/is-montblanc-authentic-how-to-verify"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Montblanc: página oficial de la colección de fragancias Legend",
+                "https://www.montblanc.com/en-us/fragrances/collection/legend"
+              ],
+              [
+                "Montblanc: página oficial de la colección de fragancias Explorer",
+                "https://www.montblanc.com/en-bg/fragrances/collection/explorer"
+              ],
+              [
+                "Montblanc: página de referencia de la colección Explorer",
+                "https://www.montblanc.com/en-ad/collection/fragrances/explorer"
+              ],
+              [
+                "Montblanc: página oficial de la marca",
+                "https://www.montblanc.com/"
+              ],
+              [
+                "Montblanc Explorer Infinite Eau De Parfum vaporizador 3.4 oz",
+                "/es/productos/montblanc-explorer-infinite-eau-de-parfum-spray-3-4-oz"
+              ],
+              [
+                "Ver fichas de Montblanc",
+                "/es/marca/montblanc"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/is-montblanc-authentic-how-to-verify"
+              ]
+            ],
+            "coreSHA256": "6d3fb9adb39f1f1844d1f6ad55966df85132078fd2ccf5379d18185e7ce8454c"
+          }
+        }
+      }
+    },
+    {
+      "index": 87,
+      "url": "https://www.perfumeregistry.com/es/guias/montale-frente-a-lattafa",
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/montale-frente-a-lattafa",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/montale-frente-a-lattafa",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Montale frente a Lattafa: compara perfumes concretos, no",
+            "h1": [
+              "Montale frente a Lattafa: compara perfumes concretos, no marcas enteras"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Identifica qué estás comparando"
+              ],
+              [
+                "H2",
+                "Compara preferencias, no personalidades"
+              ],
+              [
+                "H2",
+                "Compara costes equivalentes"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Qué es mejor, Montale o Lattafa?"
+              ],
+              [
+                "H3",
+                "¿Huele Montale y Lattafa similar?"
+              ],
+              [
+                "H3",
+                "¿Qué dura más, Montale o Lattafa?"
+              ],
+              [
+                "H3",
+                "¿Son las fragancias Montale y Lattafa auténticas aquí?"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/montale-frente-a-lattafa"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/montale-vs-lattafa"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/montale-frente-a-lattafa"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/montale-vs-lattafa"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "The Different Company Osmanthus Eau De Toilette vaporizador Refillable 3 oz",
+                "/es/productos/the-different-company-osmanthus-eau-de-toilette-spray-refillable-3-oz"
+              ],
+              [
+                "Ver fichas de Montale",
+                "/es/marca/montale"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/montale-vs-lattafa"
+              ]
+            ],
+            "coreSHA256": "d00670cf3ddb0256224a36584b6a616d88e3dbb68813fe5577fa2125a30024bc"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/montale-frente-a-lattafa",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/montale-frente-a-lattafa",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Montale frente a Lattafa: compara dos fragancias exactas, no",
+            "h1": [
+              "Montale frente a Lattafa: compara dos fragancias exactas, no las casas"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Nombra los frascos Montale y Lattafa antes de comparar"
+              ],
+              [
+                "H2",
+                "Separa Montale Intense Café de Lattafa Ajayeb Dubai"
+              ],
+              [
+                "H2",
+                "Lee concentración, tamaño y envase en las páginas oficiales"
+              ],
+              [
+                "H2",
+                "Compara el total con envío, no el precio más bajo de vitrina"
+              ],
+              [
+                "H2",
+                "No supongas que una casa siempre es más fuerte o dura más"
+              ],
+              [
+                "H2",
+                "Revisa vendedor, condición y devoluciones de ambos frascos"
+              ],
+              [
+                "H2",
+                "Elige el frasco que encaja con la persona y la ocasión"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Montale siempre es mejor que Lattafa?"
+              ],
+              [
+                "H3",
+                "¿Qué fragancias Montale y Lattafa tienen precios más cercanos?"
+              ],
+              [
+                "H3",
+                "¿Un precio más alto significa que el frasco Montale durará más?"
+              ],
+              [
+                "H3",
+                "¿Puedo comparar una colonia Montale con una bruma corporal Lattafa?"
+              ],
+              [
+                "H3",
+                "¿Cómo pruebo una fragancia Montale o Lattafa antes de elegir?"
+              ],
+              [
+                "H3",
+                "¿Qué debo revisar antes de comprar Montale o Lattafa en línea?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/montale-frente-a-lattafa"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/montale-vs-lattafa"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/montale-frente-a-lattafa"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/montale-vs-lattafa"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Sitio oficial de fragancias Montale",
+                "https://www.montaleparfums.com/en/"
+              ],
+              [
+                "Página oficial del producto Intense Café de Montale",
+                "https://www.montaleparfums.com/en/gourmand/176-intense-cafe.html"
+              ],
+              [
+                "Página oficial del producto Arabians Tonka de Montale",
+                "https://www.montaleparfums.com/en/oriental/282-arabians-tonka.html"
+              ],
+              [
+                "Sitio oficial de la marca Lattafa",
+                "https://www.lattafa.com/"
+              ],
+              [
+                "Página oficial del producto Ajayeb Dubai de Lattafa",
+                "https://lattafa.com/product/ajayeb-dubai/"
+              ],
+              [
+                "Página oficial del producto Ajayeb Dubai Portrait de Lattafa",
+                "https://lattafa.com/product/ajayeb-dubai-portrait/"
+              ],
+              [
+                "Montale Aoud Safran Eau De Parfum vaporizador 3.4 oz",
+                "/es/productos/montale-aoud-safran-eau-de-parfum-spray-3-4-oz"
+              ],
+              [
+                "Montale Pretty Fruity Eau De Parfum vaporizador (Unisex) 3.4 oz",
+                "/es/productos/montale-pretty-fruity-eau-de-parfum-spray-unisex-3-4-oz"
+              ],
+              [
+                "Lattafa Ameer Al Oudh Intense Oud Eau De Parfum vaporizador (Unisex) 3.4 oz",
+                "/es/productos/lattafa-ameer-al-oudh-intense-oud-eau-de-parfum-spray-unisex-3-4-oz"
+              ],
+              [
+                "Lattafa Asad Eau De Parfum vaporizador (Unisex) 3.4 oz",
+                "/es/productos/lattafa-asad-eau-de-parfum-spray-unisex-3-4-oz"
+              ],
+              [
+                "Ver fichas de Montale",
+                "/es/marca/montale"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/montale-vs-lattafa"
+              ]
+            ],
+            "coreSHA256": "42024460ca3dd02f9b4b424044924c514244ad508bfc4a5f17c54312ae5aefb1"
+          }
+        }
+      }
+    },
+    {
+      "index": 90,
+      "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-giorgio-armani",
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-giorgio-armani",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-giorgio-armani",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Giorgio Armani: comprobaciones de autenticidad y sus límites",
+            "h1": [
+              "Giorgio Armani: comprobaciones de autenticidad y sus límites"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Documenta el artículo y las diferencias"
+              ],
+              [
+                "H2",
+                "Un buscador de códigos no autentica"
+              ],
+              [
+                "H2",
+                "Separa embalaje y autenticidad"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Es Giorgio Armani de PerfumeRegistry auténtico?"
+              ],
+              [
+                "H3",
+                "¿Cómo puedo verificar un código de lote Giorgio Armani?"
+              ],
+              [
+                "H3",
+                "¿Dónde debería comprar auténtico Giorgio Armani?"
+              ],
+              [
+                "H3",
+                "¿Son las botellas de Giorgio Armani reales?"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-giorgio-armani"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/is-giorgio-armani-authentic-how-to-verify"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-giorgio-armani"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/is-giorgio-armani-authentic-how-to-verify"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Giorgio Armani Emporio Armani Eau De Toilette vaporizador 3.4 oz",
+                "/es/productos/giorgio-armani-emporio-armani-eau-de-toilette-spray-3-4-oz"
+              ],
+              [
+                "Giorgio Armani Emporio Armani Eau De Parfum vaporizador 3.4 oz",
+                "/es/productos/giorgio-armani-emporio-armani-eau-de-parfum-spray-3-4-oz"
+              ],
+              [
+                "Giorgio Armani Armani Code Eau De Toilette vaporizador Refillable 2.5 oz",
+                "/es/productos/giorgio-armani-armani-code-eau-de-toilette-spray-refillable-2-5-oz"
+              ],
+              [
+                "Ver fichas de Giorgio Armani",
+                "/es/marca/giorgio-armani"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/is-giorgio-armani-authentic-how-to-verify"
+              ]
+            ],
+            "coreSHA256": "7e67166f56f281bd4b70f092c6e0b7107309cc418cd878606cef65febba0fefa"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-giorgio-armani",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-giorgio-armani",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "¿Es auténtico mi Giorgio Armani? Revisa la fragancia exacta",
+            "h1": [
+              "¿Es auténtico mi Giorgio Armani? Revisa la fragancia exacta y el vendedor"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Revisa el nombre exacto de la fragancia Giorgio Armani antes de juzgar"
+              ],
+              [
+                "H2",
+                "Usa páginas oficiales de Giorgio Armani para comparar nombres y formatos"
+              ],
+              [
+                "H2",
+                "Revisa el envase y la etiqueta como pistas, no como veredicto"
+              ],
+              [
+                "H2",
+                "Lee las marcas de lote sin suponer que existe una consulta pública"
+              ],
+              [
+                "H2",
+                "Verifica al vendedor y conserva el registro completo del pedido"
+              ],
+              [
+                "H2",
+                "Compara precio, tamaño y condición antes de llamar sospechosa una ficha"
+              ],
+              [
+                "H2",
+                "Documenta la diferencia y usa el proceso publicado de devolución"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Una marca de lote prueba que una fragancia Giorgio Armani es auténtica?"
+              ],
+              [
+                "H3",
+                "¿Cómo distingo Acqua di Giò Parfum de otra versión de Acqua di Giò?"
+              ],
+              [
+                "H3",
+                "¿Los frascos Giorgio Armani tester o sin caja sirven para uso personal?"
+              ],
+              [
+                "H3",
+                "¿Por qué una ficha Giorgio Armani es mucho más barata que otras?"
+              ],
+              [
+                "H3",
+                "¿Qué fotos debo pedir antes de comprar perfume Giorgio Armani en línea?"
+              ],
+              [
+                "H3",
+                "¿Qué puedo hacer si mi frasco Giorgio Armani no coincide con la ficha?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-giorgio-armani"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/is-giorgio-armani-authentic-how-to-verify"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-giorgio-armani"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/is-giorgio-armani-authentic-how-to-verify"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Giorgio Armani Beauty: sitio oficial de fragancias en EE. UU.",
+                "https://www.giorgioarmanibeauty-usa.com/"
+              ],
+              [
+                "Giorgio Armani Beauty: página oficial de Acqua di Giò Parfum (EE. UU.)",
+                "https://www.giorgioarmanibeauty-usa.com/fragrances/mens-cologne/acqua-di-gio/acqua-di-gio-parfum/A2608.html"
+              ],
+              [
+                "Giorgio Armani: página oficial de Acqua di Giò Parfum 100 ml",
+                "https://www.armani.com/en-us/giorgio-armani/parfum-acqua-di-gio-100-ml-cod-LE311500-NLP-100ML/"
+              ],
+              [
+                "Giorgio Armani Emporio Armani Eau De Toilette vaporizador 3.4 oz",
+                "/es/productos/giorgio-armani-emporio-armani-eau-de-toilette-spray-3-4-oz"
+              ],
+              [
+                "Giorgio Armani Emporio Armani Eau De Parfum vaporizador 3.4 oz",
+                "/es/productos/giorgio-armani-emporio-armani-eau-de-parfum-spray-3-4-oz"
+              ],
+              [
+                "Giorgio Armani Armani Code Eau De Toilette vaporizador Refillable 2.5 oz",
+                "/es/productos/giorgio-armani-armani-code-eau-de-toilette-spray-refillable-2-5-oz"
+              ],
+              [
+                "Ver fichas de Giorgio Armani",
+                "/es/marca/giorgio-armani"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/is-giorgio-armani-authentic-how-to-verify"
+              ]
+            ],
+            "coreSHA256": "109885cfe7923a982661adfade17fc6645a58dafb2a874325101a0aba33c46f6"
+          }
+        }
+      }
+    },
+    {
+      "index": 91,
+      "url": "https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-dolce-gabbana",
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-dolce-gabbana",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-dolce-gabbana",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Perfumes Dolce & Gabbana para regalar: elige según la",
+            "h1": [
+              "Perfumes Dolce & Gabbana para regalar: elige según la persona"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Confirma el favorito exacto"
+              ],
+              [
+                "H2",
+                "Comprueba cada pieza del estuche"
+              ],
+              [
+                "H2",
+                "Decide con las condiciones actuales"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Cuál es el perfume Dolce & Gabbana más seguro para regalo?"
+              ],
+              [
+                "H3",
+                "¿Debo comprar un set de regalo Dolce & Gabbana o una botella individual?"
+              ],
+              [
+                "H3",
+                "¿Los regalos Dolce & Gabbana son auténticos en la salida?"
+              ],
+              [
+                "H3",
+                "¿Qué regalo Dolce & Gabbana funciona para un adolescente?"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-dolce-gabbana"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/best-dolce-gabbana-gift"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-dolce-gabbana"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/best-dolce-gabbana-gift"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Dolce & Gabbana Eau De Toilette vaporizador (probador) 4.2 oz",
+                "/es/productos/dolce-gabbana-eau-de-toilette-spray-tester-4-2-oz"
+              ],
+              [
+                "Dolce & Gabbana Eau De Toilette vaporizador 6.7 oz",
+                "/es/productos/dolce-gabbana-eau-de-toilette-spray-6-7-oz"
+              ],
+              [
+                "Dolce & Gabbana Eau De Toilette vaporizador 4.2 oz",
+                "/es/productos/dolce-gabbana-eau-de-toilette-spray-4-2-oz"
+              ],
+              [
+                "Ver fichas de Dolce & Gabbana",
+                "/es/marca/dolce-gabbana"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/best-dolce-gabbana-gift"
+              ]
+            ],
+            "coreSHA256": "1f3a17ad0d8d17d37edf4a8448707eccdccada550265a970f805c1f026197e95"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-dolce-gabbana",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-dolce-gabbana",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Regalos Dolce & Gabbana: adapta la versión y la persona",
+            "h1": [
+              "Regalos Dolce & Gabbana: adapta la versión y la persona"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Pista Dolce & Gabbana: parte de una fragancia que la persona usa"
+              ],
+              [
+                "H2",
+                "Versión Dolce & Gabbana: separa Light Blue de otras líneas de la casa"
+              ],
+              [
+                "H2",
+                "Estuche Dolce & Gabbana: lee el contenido antes de elegir la caja"
+              ],
+              [
+                "H2",
+                "Condición del regalo Dolce & Gabbana: sellado, tester o sin caja"
+              ],
+              [
+                "H2",
+                "Tamaños de regalo Dolce & Gabbana: compara volumen y costo por uso"
+              ],
+              [
+                "H2",
+                "Presupuesto de regalo Dolce & Gabbana: incluye envío, impuestos y envoltorio"
+              ],
+              [
+                "H2",
+                "Devoluciones Dolce & Gabbana: revisa la política antes de abrir el regalo"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Light Blue de Dolce & Gabbana es un regalo seguro para alguien que conozco poco?"
+              ],
+              [
+                "H3",
+                "¿Debo elegir un estuche Dolce & Gabbana o un solo frasco?"
+              ],
+              [
+                "H3",
+                "¿Los frascos Dolce & Gabbana tester o sin caja sirven como regalo?"
+              ],
+              [
+                "H3",
+                "¿Cómo sé qué versión de regalo Dolce & Gabbana ofrece una ficha?"
+              ],
+              [
+                "H3",
+                "¿Por qué varían tanto los precios de los regalos Dolce & Gabbana entre fichas?"
+              ],
+              [
+                "H3",
+                "¿Puedo devolver un regalo Dolce & Gabbana si a la persona no le gusta?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-dolce-gabbana"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/best-dolce-gabbana-gift"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/regalos-de-fragancias-dolce-gabbana"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/best-dolce-gabbana-gift"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Dolce & Gabbana: sitio oficial de Estados Unidos",
+                "https://www.dolcegabbana.com/en-us/"
+              ],
+              [
+                "Dolce & Gabbana: página oficial de belleza Light Blue",
+                "https://www.dolcegabbana.com/en-us/beauty/light-blue/"
+              ],
+              [
+                "Dolce & Gabbana: reportaje oficial de la fragancia Light Blue",
+                "https://world.dolcegabbana.com/beauty/dolce-gabbana-light-blue-vittoria-ceretti-theo-james-fragrances-man-woman-2025"
+              ],
+              [
+                "Dolce & Gabbana Eau De Toilette vaporizador (probador) 4.2 oz",
+                "/es/productos/dolce-gabbana-eau-de-toilette-spray-tester-4-2-oz"
+              ],
+              [
+                "Dolce & Gabbana Eau De Toilette vaporizador 6.7 oz",
+                "/es/productos/dolce-gabbana-eau-de-toilette-spray-6-7-oz"
+              ],
+              [
+                "Dolce & Gabbana Eau De Toilette vaporizador 4.2 oz",
+                "/es/productos/dolce-gabbana-eau-de-toilette-spray-4-2-oz"
+              ],
+              [
+                "Ver fichas de Dolce & Gabbana",
+                "/es/marca/dolce-gabbana"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/best-dolce-gabbana-gift"
+              ]
+            ],
+            "coreSHA256": "708983702d8b5282bfac1ce38601b417ed9858390fa3ef6b0f56be2684fb0535"
+          }
+        }
+      }
+    },
+    {
+      "index": 108,
+      "url": "https://www.perfumeregistry.com/es/guias/best-dolce-gabbana-for-the-office",
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/best-dolce-gabbana-for-the-office",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/best-dolce-gabbana-for-the-office",
+              "status": 301,
+              "location": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-dolce-gabbana-para-la-oficina"
+            },
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-dolce-gabbana-para-la-oficina",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Fragancias Dolce & Gabbana para el trabajo: qué comprobar",
+            "h1": [
+              "Fragancias Dolce & Gabbana para el trabajo: qué comprobar antes de elegir"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Empieza por las normas del trabajo"
+              ],
+              [
+                "H2",
+                "No deduzcas la proyección por la etiqueta"
+              ],
+              [
+                "H2",
+                "Elige según tu rutina"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Cuál es la mejor fragancia Dolce & Gabbana para la oficina?"
+              ],
+              [
+                "H3",
+                "¿Son auténticas fragancias de salida Dolce & Gabbana?"
+              ],
+              [
+                "H3",
+                "¿Cuánto dura Dolce & Gabbana?"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-dolce-gabbana-para-la-oficina"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/best-dolce-gabbana-for-the-office"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-dolce-gabbana-para-la-oficina"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/best-dolce-gabbana-for-the-office"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "¿Cuántos sprays de perfume para el trabajo?",
+                "/es/guias/cuantos-sprays-de-perfume"
+              ],
+              [
+                "The Different Company Osmanthus Eau De Toilette vaporizador Refillable 3 oz",
+                "/es/productos/the-different-company-osmanthus-eau-de-toilette-spray-refillable-3-oz"
+              ],
+              [
+                "Ver fichas de Dolce & Gabbana",
+                "/es/marca/dolce-gabbana"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/best-dolce-gabbana-for-the-office"
+              ]
+            ],
+            "coreSHA256": "91ea0007b29ff31de0c3866504cceda37c64981cca75dec55fff6e59630bf0e0"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/best-dolce-gabbana-for-the-office",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/best-dolce-gabbana-for-the-office",
+              "status": 301,
+              "location": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-dolce-gabbana-para-la-oficina"
+            },
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-dolce-gabbana-para-la-oficina",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Dolce & Gabbana para la oficina: revisa las normas y elige",
+            "h1": [
+              "Dolce & Gabbana para la oficina: revisa las normas y elige el frasco"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Dolce & Gabbana oficina: pregunta si la fragancia es bienvenida"
+              ],
+              [
+                "H2",
+                "Dolce & Gabbana oficina: empieza por el producto exacto que conoces"
+              ],
+              [
+                "H2",
+                "Dolce & Gabbana oficina: separa Light Blue de The One y sus variantes"
+              ],
+              [
+                "H2",
+                "Dolce & Gabbana oficina: elige un tamaño que permita aplicar poco"
+              ],
+              [
+                "H2",
+                "Dolce & Gabbana oficina: respeta el aire compartido, la comida y los puestos cercanos"
+              ],
+              [
+                "H2",
+                "Dolce & Gabbana oficina: aplica con discreción y evita reaplicar al mediodía"
+              ],
+              [
+                "H2",
+                "Dolce & Gabbana oficina: revisa envase, presupuesto y entrega"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Cuál es el mejor aroma Dolce & Gabbana para una oficina?"
+              ],
+              [
+                "H3",
+                "¿Puedo usar Light Blue en un trabajo sin fragancia?"
+              ],
+              [
+                "H3",
+                "¿The One es una versión más fuerte de Light Blue?"
+              ],
+              [
+                "H3",
+                "¿Debo guardar un frasco pequeño Dolce & Gabbana en mi escritorio?"
+              ],
+              [
+                "H3",
+                "¿Qué hago si un colega tiene sensibilidad a la fragancia Dolce & Gabbana?"
+              ],
+              [
+                "H3",
+                "¿Un estuche de regalo Dolce & Gabbana sirve para la oficina?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-dolce-gabbana-para-la-oficina"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/best-dolce-gabbana-for-the-office"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-dolce-gabbana-para-la-oficina"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/best-dolce-gabbana-for-the-office"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Dolce & Gabbana: página oficial de la colección Light Blue",
+                "https://www.dolcegabbana.com/en-us/beauty/light-blue/"
+              ],
+              [
+                "Dolce & Gabbana: sitio oficial de la marca",
+                "https://www.dolcegabbana.com/"
+              ],
+              [
+                "Dolce & Gabbana: sección oficial de belleza",
+                "https://www.dolcegabbana.com/en-us/beauty/"
+              ],
+              [
+                "Dolce & Gabbana Light Blue Eau Intense Eau De Parfum vaporizador 0.85 oz",
+                "/es/productos/dolce-gabbana-light-blue-eau-intense-eau-de-parfum-spray-0-85-oz"
+              ],
+              [
+                "Dolce & Gabbana Devotion Eau De Parfum vaporizador 3.3 oz",
+                "/es/productos/dolce-gabbana-devotion-eau-de-parfum-spray-3-3-oz"
+              ],
+              [
+                "Dolce & Gabbana Light Blue Eau De Toilette vaporizador .8 oz",
+                "/es/productos/dolce-gabbana-light-blue-eau-de-toilette-spray-8-oz"
+              ],
+              [
+                "Ver fichas de Dolce & Gabbana",
+                "/es/marca/dolce-gabbana"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/best-dolce-gabbana-for-the-office"
+              ]
+            ],
+            "coreSHA256": "a0e085ace2abfa461d0d64c6f64eccc9e1e1b4853a538b33ae0234f9cd0de32f"
+          }
+        }
+      }
+    },
+    {
+      "index": 171,
+      "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-yves-saint-laurent-para-la-oficina",
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-yves-saint-laurent-para-la-oficina",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-yves-saint-laurent-para-la-oficina",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Fragancias Yves Saint Laurent para el trabajo: qué comprobar",
+            "h1": [
+              "Fragancias Yves Saint Laurent para el trabajo: qué comprobar antes de elegir"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Empieza por las normas del trabajo"
+              ],
+              [
+                "H2",
+                "No deduzcas la proyección por la etiqueta"
+              ],
+              [
+                "H2",
+                "Elige según tu rutina"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Cuál es la mejor fragancia Yves Saint Laurent para la oficina?"
+              ],
+              [
+                "H3",
+                "¿Son auténticas fragancias de salida Yves Saint Laurent?"
+              ],
+              [
+                "H3",
+                "¿Cuánto dura Yves Saint Laurent?"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-yves-saint-laurent-para-la-oficina"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/best-yves-saint-laurent-for-the-office"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-yves-saint-laurent-para-la-oficina"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/best-yves-saint-laurent-for-the-office"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "¿Cuántos sprays de perfume para el trabajo?",
+                "/es/guias/cuantos-sprays-de-perfume"
+              ],
+              [
+                "The Different Company Osmanthus Eau De Toilette vaporizador Refillable 3 oz",
+                "/es/productos/the-different-company-osmanthus-eau-de-toilette-spray-refillable-3-oz"
+              ],
+              [
+                "Ver fichas de Yves Saint Laurent",
+                "/es/marca/yves-saint-laurent"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/best-yves-saint-laurent-for-the-office"
+              ]
+            ],
+            "coreSHA256": "c9aec82470fa8020015276a0dc90dcaa9efa39c44be9ee2c159891f6f414bcdd"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-yves-saint-laurent-para-la-oficina",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-yves-saint-laurent-para-la-oficina",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Yves Saint Laurent en el trabajo: revisa primero las normas",
+            "h1": [
+              "Yves Saint Laurent en el trabajo: revisa primero las normas"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Comprueba si la fragancia Yves Saint Laurent es bienvenida en el trabajo"
+              ],
+              [
+                "H2",
+                "Empieza por el producto Yves Saint Laurent de oficina exacto que conoces"
+              ],
+              [
+                "H2",
+                "Compara Libre y Black Opium para uso de oficina Yves Saint Laurent"
+              ],
+              [
+                "H2",
+                "Elige un tamaño Yves Saint Laurent de oficina para aplicar poco"
+              ],
+              [
+                "H2",
+                "Respeta el aire compartido alrededor del aroma Yves Saint Laurent de oficina"
+              ],
+              [
+                "H2",
+                "Evita reaplicar Yves Saint Laurent en salas compartidas"
+              ],
+              [
+                "H2",
+                "Revisa condición y devoluciones del frasco Yves Saint Laurent de oficina"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Cuál es el mejor aroma Yves Saint Laurent para una oficina?"
+              ],
+              [
+                "H3",
+                "¿Puedo usar Yves Saint Laurent Libre en un trabajo sin fragancia?"
+              ],
+              [
+                "H3",
+                "¿Yves Saint Laurent Black Opium es más fuerte que Libre para trabajar?"
+              ],
+              [
+                "H3",
+                "¿Debo guardar un frasco pequeño Yves Saint Laurent en mi escritorio?"
+              ],
+              [
+                "H3",
+                "¿Qué hago si un colega tiene sensibilidad a mi perfume Yves Saint Laurent?"
+              ],
+              [
+                "H3",
+                "¿Un mini Yves Saint Laurent sirve para probar el uso en oficina?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-yves-saint-laurent-para-la-oficina"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/best-yves-saint-laurent-for-the-office"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/mejores-fragancias-de-yves-saint-laurent-para-la-oficina"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/best-yves-saint-laurent-for-the-office"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Yves Saint Laurent Beauté US: sitio oficial",
+                "https://www.yslbeautyus.com/"
+              ],
+              [
+                "Yves Saint Laurent Beauté US: colección oficial de fragancias",
+                "https://www.yslbeautyus.com/fragrance/"
+              ],
+              [
+                "Yves Saint Laurent Beauté US: página oficial de Libre Eau de Parfum",
+                "https://www.yslbeautyus.com/fragrance/womens-fragrances/libre/libre-eau-de-parfum/109YSL.html"
+              ],
+              [
+                "Yves Saint Laurent Beauté US: página oficial de Black Opium Eau de Parfum",
+                "https://www.yslbeautyus.com/fragrance/womens-fragrances/black-opium/black-opium-eau-de-parfum/252YSL.html"
+              ],
+              [
+                "Yves Saint Laurent Libre Mini EDP 0.25 oz",
+                "/es/productos/yves-saint-laurent-libre-mini-edp-0-25-oz"
+              ],
+              [
+                "Yves Saint Laurent Black Opium Glitter Mini EDP vaporizador 0.33 oz",
+                "/es/productos/yves-saint-laurent-black-opium-glitter-mini-edp-spray-0-33-oz"
+              ],
+              [
+                "Yves Saint Laurent Libre Eau De Parfum vaporizador 1 oz",
+                "/es/productos/yves-saint-laurent-libre-eau-de-parfum-spray-1-oz"
+              ],
+              [
+                "Ver fichas de Yves Saint Laurent",
+                "/es/marca/yves-saint-laurent"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/best-yves-saint-laurent-for-the-office"
+              ]
+            ],
+            "coreSHA256": "281339c1c1f96abe133e9ee435644a8d82134b9f75e55bd1fd3b4117dd0104da"
           }
         }
       }

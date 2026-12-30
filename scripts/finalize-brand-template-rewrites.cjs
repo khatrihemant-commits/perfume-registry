@@ -1,5 +1,5 @@
 'use strict';
-// Final source-owned projection for brand template batches 1 and 2. Runs after every
+// Final source-owned projection for all Brand Topic Pages. Runs after every
 // historical article writer through the answer-first-pilot final stage.
 const fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom');
 const {batchSlugs,validate,renderAll,data}=require('./lib/brand-template-rewrites.cjs');
@@ -9,7 +9,7 @@ const canonicalize=require('./canonicalize-internal-links.cjs');
 const headings=require('./normalize-page-headings.cjs');
 const identity=require('./normalize-business-identity.cjs');
 const BASE='https://www.perfumeregistry.com';
-const metaSelectors=[['meta[name="description"]','content'],['meta[property="og:title"]','content'],['meta[property="og:description"]','content'],['meta[name="twitter:title"]','content'],['meta[name="twitter:description"]','content']];
+const metaSelectors=[['meta[name="robots"]','content'],['meta[name="description"]','content'],['meta[property="og:title"]','content'],['meta[property="og:description"]','content'],['meta[name="twitter:title"]','content'],['meta[name="twitter:description"]','content']];
 function rewritePage(existing,fresh,fallbackBridge='',lang='en'){
  const dom=new JSDOM(existing),fdoc=new JSDOM(fresh);try{
   const d=dom.window.document,f=fdoc.window.document,main=d.querySelector('main'),fmain=f.querySelector('main');
@@ -132,6 +132,6 @@ function finalize(root=path.resolve(__dirname,'..')){
   if(dirty)fs.writeFileSync(file,JSON.stringify(bucket)+'\n');
  }
  const listings=updateListings(root);
- return {scope:'Brand Topic Pages batches 1 and 2, generated public projections only',pages:batchSlugs.length,spanishShardsUpdated:shards,spanishLookupRecordsUpdated:records,spanishConsolidatedLinksUpdated:consolidated,listings};
+ return {scope:'Brand Topic Pages, generated public projections only',pages:batchSlugs.length,spanishShardsUpdated:shards,spanishLookupRecordsUpdated:records,spanishConsolidatedLinksUpdated:consolidated,listings};
 }
 module.exports={finalize,rewritePage,applySitePipeline,recordFromPage,updateListings};if(require.main===module)console.log(JSON.stringify(finalize()));
