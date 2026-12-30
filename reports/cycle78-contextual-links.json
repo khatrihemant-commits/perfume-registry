@@ -10,6 +10,12 @@
         "kind": "hub"
       },
       {
+        "en": "/discover/scale-cycle68-under-100",
+        "es": "/es/descubrir/scale-cycle68-under-100",
+        "key": "scale-cycle68-under-100",
+        "kind": "hub"
+      },
+      {
         "en": "/discover/scale-index",
         "es": "/es/descubrir/scale-index",
         "key": "scale-index",
@@ -19,12 +25,6 @@
         "en": "/discover/concentration-edt",
         "es": "/es/descubrir/concentration-edt",
         "key": "concentration-edt",
-        "kind": "hub"
-      },
-      {
-        "en": "/discover/scale-cycle68-under-100",
-        "es": "/es/descubrir/scale-cycle68-under-100",
-        "key": "scale-cycle68-under-100",
         "kind": "hub"
       },
       {

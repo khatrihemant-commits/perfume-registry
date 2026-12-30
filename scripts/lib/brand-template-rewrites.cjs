@@ -26,7 +26,7 @@ function guide(base,slug){
   intro:[...p.intro.en],
   items:p.items.en.map(it=>({name:it.heading,tagline:'',body:it.paragraph})),
   faq:p.faq.en.map(f=>({q:f.q,a:f.a})),
-  tips:[],table:null,faqReferences:[],
+  tips:[],table:null,faqReferences:[],content:'',
   sources:p.sources.map(s=>({url:s.url,label:s.label.en})),
   featuredSkus:[...p.featuredSkus],
   brandTemplateRewrite:true
@@ -36,7 +36,7 @@ function guide(base,slug){
 }
 function wordCount(value){return String(value).trim().split(/\s+/).filter(Boolean).length;}
 function validate(){
- const routes=require('../spanish-route-map.json'),catalog=require('../../products.json');
+ const routes=({...require('../spanish-route-map.json'),...require('../data/guide-spanish-routes-extra.json')}),catalog=require('../../products.json');
  assert.equal(batchSlugs.length,120,'Brand rewrite batches must contain exactly 120 pages');
  for(const language of ['en','es']){assert.ok(data.transparency?.[language],'Missing transparency notice '+language);assert.ok(!banned.test(data.transparency[language]),'Unsupported claim in transparency '+language);assert.ok(!/[–—]/.test(data.transparency[language]),'Dash in transparency '+language);}
  const headings=new Map(),questions=new Map(),hashes=new Set();
@@ -80,7 +80,7 @@ function validate(){
  return {pages:batchSlugs.length};
 }
 function validateLegacy(){
- const routes=require('../spanish-route-map.json'),catalog=require('../../products.json');
+ const routes=({...require('../spanish-route-map.json'),...require('../data/guide-spanish-routes-extra.json')}),catalog=require('../../products.json');
  const allowed=new Set(legacyData.officialHosts||[]);
  assert.ok(legacySlugs.length>=1,'Legacy rewrite batches must contain pages');
  const headings=new Map(),questions=new Map(),hashes=new Set(),rewrites=new Map();
@@ -124,27 +124,30 @@ function validateLegacy(){
  }
  return {pages:legacySlugs.length};
 }
-function renderAll(){
+function baseFromHtml(slug){
+ const file=path.join(root,'public','guide-content',slug+'.html');assert.ok(fs.existsSync(file),'Missing existing guide page: '+slug);
+ const html=fs.readFileSync(file,'utf8'),{JSDOM}=require('jsdom'),dom=new JSDOM(html);let author='Perfume Registry Editorial Team',publishDate='2026-01-01',modifiedDate='2026-12-30';
+ try{const d=dom.window.document;for(const n of d.querySelectorAll('script[type="application/ld+json"]')){try{const v=JSON.parse(n.textContent),arr=v['@graph']||[v];for(const x of arr)if(x['@type']==='Article'){if(typeof x.author?.name==='string')author=x.author.name;if(typeof x.datePublished==='string')publishDate=x.datePublished;if(typeof x.dateModified==='string')modifiedDate=x.dateModified;}}catch(e){}}}finally{dom.window.close();}
+ return {slug,title:slug,metaDescription:'',author,publishDate,modifiedDate,intro:[],items:[],faq:[],sources:[],featuredSkus:[]};
+}
+function makeRenderer(){
  const {load,slugs:audited,render}=require('../generate-citation-guides.cjs');
  const {record}=require('../sync-guide-translations.cjs');
  const {page}=require('../generate-spanish-guide-pages.cjs');
  const catalog=JSON.parse(fs.readFileSync(path.join(root,'products.json'),'utf8'));
- const guides=load(),backups={},added=[];
+ const guides=load(),backups={},added=[],synthetic=[];
  for(const slug of allSlugs){
-  const base=guides[slug];assert.ok(base,'Missing brand template guide: '+slug);
+  let base=guides[slug];if(!base){base=baseFromHtml(slug);guides[slug]=base;synthetic.push(slug);}
   backups[slug]={...base};const next=guide(base,slug);for(const key of legacyMarkers)delete base[key];Object.assign(base,next);
   if(!audited.includes(slug)){audited.push(slug);added.push(slug);}
  }
- try{
-  const output={};
-  for(const slug of allSlugs){
-   const g=guides[slug],r=record(g);
-   output[slug]={en:render(g,catalog),es:page(r),record:r};
-  }
-  return output;
- }finally{
-  for(const slug of allSlugs){const base=guides[slug];for(const key of Object.keys(base))delete base[key];Object.assign(base,backups[slug]);}
-  for(const slug of added){const i=audited.lastIndexOf(slug);if(i>=0)audited.splice(i,1);}
- }
+ function renderSlug(slug){const g=guides[slug];assert.ok(g,'Missing guide base: '+slug);const r=record(g);return {en:render(g,catalog),es:page(r),record:r};}
+ function close(){for(const slug of allSlugs){const base=guides[slug];if(!base)continue;for(const key of Object.keys(base))delete base[key];Object.assign(base,backups[slug]);}for(const slug of synthetic)delete guides[slug];for(const slug of added){const i=audited.lastIndexOf(slug);if(i>=0)audited.splice(i,1);}}
+ return {renderSlug,close};
 }
-module.exports={data,legacyData,batchSlugs,legacySlugs,allSlugs,allPages,translations,guide,validate,validateLegacy,renderAll};
+function renderAll(){
+ const renderer=makeRenderer();
+ try{const output={};for(const slug of allSlugs)output[slug]=renderer.renderSlug(slug);return output;}
+ finally{renderer.close();}
+}
+module.exports={data,legacyData,batchSlugs,legacySlugs,allSlugs,allPages,translations,guide,validate,validateLegacy,renderAll,makeRenderer};

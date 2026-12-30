@@ -57,7 +57,7 @@
     "coffee-perfume-roasted-beans-or-sweet-latte",
     "musk-names-skin-scent-buying-checklist"
   ],
-  "brandSourcePairs": 52,
+  "brandSourcePairs": 53,
   "rows": [
     {
       "slug": "best-office-colognes-for-men",
@@ -6366,6 +6366,15 @@
       "es": "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026",
       "sources": [
         {
+          "slug": "riiffs",
+          "en": "/brand/riiffs",
+          "es": "/es/brand/riiffs",
+          "name": "Riiffs",
+          "reason": "exact catalog product already linked in article",
+          "enLinkedBefore": false,
+          "esLinkedBefore": false
+        },
+        {
           "slug": "paris-corner",
           "en": "/brand/paris-corner",
           "es": "/es/brand/paris-corner",
@@ -6388,15 +6397,6 @@
           "en": "/brand/khadlaj",
           "es": "/es/brand/khadlaj",
           "name": "Khadlaj",
-          "reason": "exact catalog product already linked in article",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        },
-        {
-          "slug": "armaf",
-          "en": "/brand/armaf",
-          "es": "/es/marca/armaf",
-          "name": "Armaf",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": false,
           "esLinkedBefore": false

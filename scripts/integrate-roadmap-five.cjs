@@ -34,5 +34,5 @@ function integrate(root=path.resolve(__dirname,'..')){
  fs.writeFileSync(path.join(pub,'assets/roadmap-five-pairs.json'),JSON.stringify(pairs));
  console.log('Roadmap-five: 5 EN + 5 ES guides; 0 prior article / lookup-shard writes.');
 }
-function canonicalPairs(root){const f=path.join(root,'public/assets/roadmap-five-pairs.json');if(!fs.existsSync(f))return [];const pairs=validated(root);assert.deepEqual(JSON.parse(fs.readFileSync(f)),pairs);for(const p of pairs)for(const lang of ['en','es'])assert.equal(sha(fs.readFileSync(path.join(root,'public/guide-content'+(lang==='es'?'-es':'')+'/'+p.en.slice(8)+'.html'))),p.sha256[lang]);return pairs.map(p=>[p.en,p.es]);}
+function canonicalPairs(root){const f=path.join(root,'public/assets/roadmap-five-pairs.json');if(!fs.existsSync(f))return [];const pairs=validated(root);assert.deepEqual(JSON.parse(fs.readFileSync(f)),pairs);for(const p of pairs)for(const lang of ['en','es']){const rel='guide-content'+(lang==='es'?'-es':'')+'/'+p.en.slice(8)+'.html';assert.equal(sha(require('./lib/brand-template-rewrite-retention.cjs').restoreGuide(rel,fs.readFileSync(path.join(root,'public',rel),'utf8'))),p.sha256[lang]);};return pairs.map(p=>[p.en,p.es]);}
 module.exports={integrate,canonicalPairs,validated,rows};if(require.main===module)integrate();

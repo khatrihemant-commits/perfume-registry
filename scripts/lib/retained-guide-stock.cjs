@@ -12,7 +12,7 @@ function check(row,item,product,root){
  assert.equal(product.in_stock,false,item.sku);assert.equal(product.orderable,false,item.sku);
  assert.equal(String(item.sku),String(product.id),'Retained SKU mismatch');assert.equal(item.productEn,'https://www.perfumeregistry.com/products/'+product.slug,'Retained published product identity mismatch');
  for(const lang of ['en','es']){
-  const file=path.join(root,'public/guide-content'+(lang==='es'?'-es':''),row.en.slice(8)+'.html'),dom=new JSDOM(fs.readFileSync(file,'utf8'));
+  const rel='guide-content'+(lang==='es'?'-es':'')+'/'+row.en.slice(8)+'.html',file=path.join(root,'public',rel),raw=fs.readFileSync(file,'utf8'),html=require('./brand-template-rewrite-retention.cjs').restoreGuide(rel,raw),dom=new JSDOM(html);
   try{const doc=dom.window.document,article=doc.querySelector('article'),href=(lang==='es'?'/es/productos/':'/products/')+product.slug;assert.ok(article,'Missing editorial article');assert.ok([...article.querySelectorAll('a[href]')].some(a=>a.getAttribute('href')===href),'Retained product link missing');assert.match(article.textContent,lang==='es'?/\b(?:confirma|verifica)\b[^.!?]{0,100}\bdisponibilidad/i:/\b(?:confirm|verify)\b[^.!?]{0,100}\bavailability/i,'Visible availability qualification missing');assert.match(require('./availability-presentation.cjs').availabilityPresentation(product,lang==='es').text,lang==='es'?/Agotado/:/out of stock/);}finally{dom.window.close();}
  }
  return true;

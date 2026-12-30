@@ -20,8 +20,8 @@
       "mutations": [
         {
           "source": "public/guide-content/best-beginner-fragrances-for-men.html",
-          "beforeSha256": "ebcd9000e0e454a9dc9f6eedc1b6d8dd7f4432d1a331c94c3f7fca960966d5c8",
-          "afterSha256": "60016301826e4db33775746c96eaa9581ba6532d1d418a4fae08fb9bd2e04175",
+          "beforeSha256": "960a10b45003e105bc7dfb3b1220847fa2b9c87ad833a040f2c26c56c978da91",
+          "afterSha256": "13e7e222b7694e5906fd2a82915f5f8cac9723cc54234ecc3e379af0da609ef8",
           "existingBytesPreserved": true
         }
       ],
@@ -47,20 +47,20 @@
       "mutations": [
         {
           "source": "public/guide-content-es/best-beginner-fragrances-for-men.html",
-          "beforeSha256": "f6e0b0786635aea75ea396962b63bc8db7455c94f06b0d4a25c2b7001e220ce3",
-          "afterSha256": "618488405e57cb4c51d19fd3ab93e860b7db40a04f64f1b6968dffea11b4de99",
+          "beforeSha256": "1ce64a444a7a2dc952339076d2303c8684e112a59a2cd524e8f72c87eec457a9",
+          "afterSha256": "502d7dfff1ab014fcb29b9def5ceae60c49c7b617aefcb4d20c0a1186340215b",
           "existingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/5b.json#/guides/best-beginner-fragrances-for-men",
-          "beforeSha256": "b9d42b01fe04f97dc743afefe43568c9f9ac6cff098ad3799572be2fcebce4cd",
-          "afterSha256": "b92bd73cc183deeb32496a00e843ea7afb0979f9685a41757d53f10b9e55ca0f",
+          "beforeSha256": "785c5d1890f5962fea49c226e998176ef0ad1db975fe497fea6b3626d6d6a5c9",
+          "afterSha256": "9ebeb6e6783b4e149d46175fa0f402b6265c9cc444c14813dab385491b3b6369",
           "existingBytesPreserved": true
         },
         {
           "source": "public/assets/spanish-seo/d4.json#/guias/mejores-fragancias-para-principiantes-hombre",
-          "beforeSha256": "b9d42b01fe04f97dc743afefe43568c9f9ac6cff098ad3799572be2fcebce4cd",
-          "afterSha256": "b92bd73cc183deeb32496a00e843ea7afb0979f9685a41757d53f10b9e55ca0f",
+          "beforeSha256": "785c5d1890f5962fea49c226e998176ef0ad1db975fe497fea6b3626d6d6a5c9",
+          "afterSha256": "9ebeb6e6783b4e149d46175fa0f402b6265c9cc444c14813dab385491b3b6369",
           "existingBytesPreserved": true
         }
       ],
@@ -113,8 +113,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/how-to-choose-your-signature-scent.html",
-          "beforeSha256": "ab51bebb75f20196ff748d25178e48783706680641067eb35378a49205a31620",
-          "afterSha256": "aadd6e8b7096571f49d433c5cad1c90a2a035410572248bc40527164bb585f66",
+          "beforeSha256": "56b0999b7fc335e7d5c91c67752a142dcc76fc4fb737bbe59fe2021fed2684b7",
+          "afterSha256": "7b98f34cc2d4bd26e4e38a245c476e32b9fd751c433621a0541e57fed96c4ea5",
           "existingBytesPreserved": true
         },
         {
@@ -179,8 +179,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/best-office-colognes-for-men.html",
-          "beforeSha256": "b7e2b00d7ebc8fa492279e8d855bf1538fde7a02311a01bc97ede3921bb44481",
-          "afterSha256": "d154177d91a1b021770bfefe8e421c4681a3c3fd70940932f9b365517af21120",
+          "beforeSha256": "0846326eaef8fc6789af38573417379b84be9530578cbb1c0b2eebd0d2639a06",
+          "afterSha256": "4bf69de0c5bfd077c24129add733c7fffe96f2d6112c514d6fd5f597f78c0282",
           "existingBytesPreserved": true
         },
         {
@@ -245,8 +245,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/best-date-night-colognes-men.html",
-          "beforeSha256": "7fca13ffd5fc2d0590be3daba721e51f4120086eeee8710b7ed23903e7afa53a",
-          "afterSha256": "9a08b9a369e020aefd5e19aaf97afb6c48fcec7b86d5948c26e530501e1faa17",
+          "beforeSha256": "7e7c57b5d483eccde47ae6c32261370ecde2818d39e800dc896d043bc5fe96b0",
+          "afterSha256": "4da1064a0c43867644c0862dabbe69f392c3056938cebf64e8886f93a9e4e51a",
           "existingBytesPreserved": true
         },
         {
@@ -311,8 +311,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/best-tom-ford-for-the-office.html",
-          "beforeSha256": "7bbc23a5307dc895821d63d502d9d55a740718ec8d4c10014bfaccf7e61a6d3a",
-          "afterSha256": "e0cfbd4a8ac3aa83a176a78fa7103f7dfec77e8bb874bc813fc4a665345d36fc",
+          "beforeSha256": "78339488598b095e8f8365601728ab486312cf3bef80459234de3f6e99ecd2ed",
+          "afterSha256": "2602f8e8b39f0ceacf476a9dfb13d07b6d8e3094ebcef3c52731e7a0dd1b69e8",
           "existingBytesPreserved": true
         },
         {
@@ -375,8 +375,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/hugo-boss-perfume-questions-and-buying-guide.html",
-          "beforeSha256": "b2f038c5a3aac6f5ac6cf9983febf6b48fd6a9015440f7969add689a4d270351",
-          "afterSha256": "1864bfb22d77725a4471d97d7ab7001ea683b72d2a21c1a23d6794e22c195315",
+          "beforeSha256": "1e3367e9f6d6ebcb590b8f4fe65cb61c9d9b7a2b16a5f18992271e6ab6d3f61b",
+          "afterSha256": "733295c60a2b7550cfa4cdd27ac77528bb6f99886ed380150063ce862bca9ab6",
           "existingBytesPreserved": true
         },
         {
@@ -441,8 +441,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/is-calvin-klein-authentic-how-to-verify.html",
-          "beforeSha256": "2af48cf4e416ef6cd876d8a5947a02d97f41cc8e19bfe8cc69f5d6a1a4105e4d",
-          "afterSha256": "6d55fc3ebd2aeb782362b2ef69d3b20a4231a40ff63e6413de483606730c3cb9",
+          "beforeSha256": "05019d204ddd8e45debef2e4fe99800ce1f35868c57d2e62fd024957951b2e77",
+          "afterSha256": "7a3bbaa833879bf8f81cd0294cdb5b664fc8e4ef7b1c8605fb20044e98e3db4d",
           "existingBytesPreserved": true
         },
         {
@@ -547,8 +547,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/lattafa-ajayeb-dubai-scent-price-guide.html",
-          "beforeSha256": "2571321a1fd12244daabcc6aa6634aec120706b5b4e4063210e62b6920798ad6",
-          "afterSha256": "c16b1cb9e9aa3bf19c7cbb02925ff395af9637dd4251b21fe77f5a81609c7cf9",
+          "beforeSha256": "06f374c81b537c9eda31d3ab031d8ae3ad900ec6283ad0b28eae9911416afd26",
+          "afterSha256": "351dedb2f9f9e4f9c2cd0571b3f8675118c5d63c143cf63139a0c4adb81342d8",
           "existingBytesPreserved": true
         },
         {
@@ -613,8 +613,8 @@
       "mutations": [
         {
           "source": "public/guide-content-es/is-prada-authentic-how-to-verify.html",
-          "beforeSha256": "5e6c6bb0174a1572bf20371da5c47ceec188d069aad164d2d57ec8f31c447a51",
-          "afterSha256": "288595f7cebf274a2aa3f6e6fb3b1e27f210b415b35c0ad876e779398cb8d72b",
+          "beforeSha256": "e9a4ea68474fb89319ce61d5ebb58b3a2911af242dbd997faaef9676af6762dd",
+          "afterSha256": "075ee005bc2ea4baf103bfcfe09eb11781481d4c11bd502e7bd897e9ede6c0ee",
           "existingBytesPreserved": true
         },
         {
@@ -825,8 +825,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/victorias-secret.json#hero",
-          "beforeSha256": "5afe9ead59846c9908b6f6ce2307da24d9b596f998ac78569e43ceb5a9054f8e",
-          "afterSha256": "23b37b1bd319fe5995ea18de7bb695107e9971a3d73efcd75d952f8ec8a5c53e",
+          "beforeSha256": "fd03e048109177b18100b163cbe49a690299db42d4fdcc89c82c1a178402f535",
+          "afterSha256": "0176ff5e8caab7596e461a2cef4dafcba6cb98e4189ad0599b17125ba9f02ba4",
           "existingBytesPreserved": true
         }
       ],
@@ -861,8 +861,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/97.json#/brand/victorias-secret",
-          "beforeSha256": "4b280bc82e36dae608d27ee7b9fa2d08640e8aadb3c9bac464defd2f886d4644",
-          "afterSha256": "d850e8e2f8bbac4c36ef38be78a1b78483d84c4df295b8847f2d9315b5d3158c",
+          "beforeSha256": "ea7426b1cf713dd10efa072feabaabc7f301f0e192a31d1ec955492b5c6e2957",
+          "afterSha256": "757bb550f6dd41b9dee26f4f409ee74fc2761fd23f3d22c6ef97ecedf81a5a6b",
           "existingBytesPreserved": true
         }
       ],
@@ -898,8 +898,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/demeter.json#hero",
-          "beforeSha256": "26afb61b5270b55e0eb47973d3b257773f18e78434e67443a4f03a2bd51daf4c",
-          "afterSha256": "f51e836e54b1d60446ff2b8c5d5ec7b19e061c274bd3574f04ad25c06eb232f5",
+          "beforeSha256": "ffafa95e9328d276e1b3108173dc705e7073c60788322778cbd410dea5fcdfad",
+          "afterSha256": "63c4b8b713990bef09b909d264b01b89560b1a3119e7fe6cd894d0c2bb47502a",
           "existingBytesPreserved": true
         }
       ],
@@ -935,8 +935,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/63.json#/marca/demeter",
-          "beforeSha256": "0caef20ab47cac492c056cf6a50e6768a7eca4e25e215ae9b0c53187f191c8b5",
-          "afterSha256": "44a3b678b34e804d81ae1ab830f81fb2db4e3f44071834a29335eab7930946cb",
+          "beforeSha256": "4174c6540171c5601d64e60d8bdb026e5741a096d8ddae84e657c3d38c4a183a",
+          "afterSha256": "58d746fe2d4f19578ede7ecf13851eafe4490328f298606f6fb2e2b4697e429b",
           "existingBytesPreserved": true
         }
       ],
@@ -981,8 +981,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/maison-margiela.json#hero",
-          "beforeSha256": "ad3c7113b5d6a642e2b85f834717b30af8a85a316503473cd0bccdc13913904a",
-          "afterSha256": "8ecbf5bbe97444aacf2869280ff2fd072498a2f648d9169d90a79b5792b40803",
+          "beforeSha256": "bec12af0dfeb77bb025a3585ad4812bdb31fa729038bd65f609c85cc3c00cde4",
+          "afterSha256": "06317e961979416af1f5c801aad02ec402c9ba40266499cee3f7afef1e39aa6d",
           "existingBytesPreserved": true
         }
       ],
@@ -1027,8 +1027,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/b6.json#/brand/maison-margiela",
-          "beforeSha256": "591dc2be57adbfac6f0e8edd64112d2e65bdec98f04a48ede67cfc2da946c1f5",
-          "afterSha256": "1e3df1b8e3e938c2124ef522eb8ae83929ab451be4f7616f8f06804172b13046",
+          "beforeSha256": "93e5e071a5507a7bea1bf7cc4cdf0c817ff085d975f0cb0aec80b5c7e9693dd3",
+          "afterSha256": "fa6deb643c4898064c7c068aaba6bfcc948808e0f6e8b0dde2bc16d049d58d85",
           "existingBytesPreserved": true
         }
       ],
@@ -1229,8 +1229,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/valentino.json#hero",
-          "beforeSha256": "94c469714d4f496a8dc40429c997c7eb05f1bebb7fe7d468570fd797b9b976af",
-          "afterSha256": "0e4286cf0f83e4e6adb5c98e53e19b203f24150b4e717f36a7084911ab232286",
+          "beforeSha256": "e835bccaf503f7a90beb1993c04d964e1ac64652a31d6d7660fc932d378d853d",
+          "afterSha256": "7857e019ed614eb0348b46cd94a407714e0be7abbcf6bd80f389b43c5ab05726",
           "existingBytesPreserved": true
         }
       ],
@@ -1287,8 +1287,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/8c.json#/brand/valentino",
-          "beforeSha256": "9c5acdd654d172ac9f25eb37caad6d0744fc8b39728686b0f33ac9eb1786b692",
-          "afterSha256": "2a8c7d0f3bd8c819a746fcab56df8b0bf3fbca8fe84c7b2758d8125f6792cedc",
+          "beforeSha256": "617ceb2d7f3a0a52c4970db831ad10f4344858cad7a1ba5820c9d12dd8c7aff2",
+          "afterSha256": "be70926f7aab599dfb5111435509c532872f8899515b87b4978b7b9e235a2b98",
           "existingBytesPreserved": true
         }
       ],
@@ -1335,8 +1335,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/french-avenue.json#hero",
-          "beforeSha256": "e52511948017c09fba40b2c65c9a4c5972494499af9d9cf11259c0c73b1d3068",
-          "afterSha256": "aa86644f98117bab1a5117da66a7e01d3d94439ac336f7b01d01db7af60731e8",
+          "beforeSha256": "a178ffb122956aa00b3033107a73d4379b66b63132220ab9f19e6a5d9b28a9aa",
+          "afterSha256": "e7d89e9c82a9a3c9d929f08cd6650cd262db1dcaf407a5966f66aeda3229a704",
           "existingBytesPreserved": true
         }
       ],
@@ -1383,8 +1383,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/3b.json#/brand/french-avenue",
-          "beforeSha256": "a03aee790c0796c798753d4ae653f327627b40bc64f86cb40767c6cf029da720",
-          "afterSha256": "0aced62701002c50ca7d7e734f9249f289f4aa3b2aa171f5f11026199dfb98e7",
+          "beforeSha256": "f916c06add3268a371ac02d9ef192381a9de54f386c900d1b8a2c938f44e462f",
+          "afterSha256": "6ba509442ee51ce8bfa94351f642acdef4cf058d12904d4a5e004f2daeec9533",
           "existingBytesPreserved": true
         }
       ],
@@ -1431,8 +1431,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/lattafa.json#hero",
-          "beforeSha256": "bfaba8b9b45c7e5b6852543d6bcac30fd6db1a6699e1c555aa83760d12d04b3b",
-          "afterSha256": "610afd902cc5652e24f6410ee6f7b1015fcd4923eb3a3dc879b2cfa2829b3228",
+          "beforeSha256": "22c0e4a3b229a8b71bce4473e08167669df1b31ba91054a19dc4a13bff45f665",
+          "afterSha256": "38ee78af693c02cf8b1c331bc1aea4204c7240cadcf81e4ba97f5267da6ba24b",
           "existingBytesPreserved": true
         }
       ],
@@ -1479,8 +1479,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/23.json#/marca/lattafa",
-          "beforeSha256": "1924a63631a76a8dd5f0cb7b81ec88b6e2036067c76daa94075f400aa1d861cf",
-          "afterSha256": "16705dd2fbf42cbf063c25fb1d0fb1908ffa1924ae27c8bd4a2fbcc10717daa7",
+          "beforeSha256": "e45751a09f684c9dc24bc065e44fb2b5d46dbe13596dd2920aca4d7703466df7",
+          "afterSha256": "9542523fd66b5565d55b86817a80ca0a9169f71b0707366737d5eab7575b7ea5",
           "existingBytesPreserved": true
         }
       ],
@@ -1527,8 +1527,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/carolina-herrera.json#hero",
-          "beforeSha256": "00d57e35613ef043a4ea0723a5f631409d14ec6850986876580ee8202b8dd90f",
-          "afterSha256": "a82d56b1a7f52e28e41909a4f799bbd2e7ed76d19d9cb972da8c54150353304a",
+          "beforeSha256": "597098bfb1f06982a77e9d97fc192c3f8324b2e610e256a25f64871e3e22ee61",
+          "afterSha256": "ce7b4363f1caf4a5243651aa4a214ba4f6f2889086cd5962641b337a86b8ccad",
           "existingBytesPreserved": true
         }
       ],
@@ -1575,8 +1575,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/37.json#/marca/carolina-herrera",
-          "beforeSha256": "2b703d30c63cb66807c1ad5e29ed521fc5fa3e3f5e940e8ba22d4bbf780a5ed4",
-          "afterSha256": "10fb58bf9b4aad5cd7ae7e9049a4a844f3a6b6700a27ab8f5d08c569c76ebc93",
+          "beforeSha256": "d49fa1d0ead63b63cb4a07ac19422d529448b6dfb4639e21bb99c5b451593942",
+          "afterSha256": "429ff749644bd7a9fcda5feec308d9e39d82605a535220607ff0b1d2f86e7504",
           "existingBytesPreserved": true
         }
       ],
@@ -1705,8 +1705,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/prada.json#hero",
-          "beforeSha256": "d6b7a41e18e9e5b80d4a0f75431f87f8a475f13eb3f09331a9f0cbdd13d9da22",
-          "afterSha256": "9217387e04b30ca36def96f11370b0a983b1d8d4a3366590543e7ab63800169d",
+          "beforeSha256": "ab199a6a4030c0b98caddf2acd355bbf4e31dbbb5658d950ee52b3a1f49f13c6",
+          "afterSha256": "81f2d7979416fb4080541c0f6ae48d294330760821b3973ddb0a8f64dbe2d473",
           "existingBytesPreserved": true
         }
       ],
@@ -1743,8 +1743,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/42.json#/marca/prada",
-          "beforeSha256": "b1c44244918c1d40b9471dce0ce730de39c61928a9dcf6ad307c7f463bc7ef1a",
-          "afterSha256": "f6080501f0581acf6b5728c541f975cec35bd11d1b28f6ac4b42cf10b4e4b772",
+          "beforeSha256": "369c4dc11093f268bd30b3c36a4dfaed50e859611f4de241917f812dc8acd056",
+          "afterSha256": "b20c12bbc7b61a6fa59f9251f428e1aa67c41269d730bb98a877ca317fd9bd43",
           "existingBytesPreserved": true
         }
       ],
@@ -1761,7 +1761,7 @@
         "Which I Want Choo sizes are being compared?",
         "The linked Jimmy Choo I Want Choo Eau De Parfum Spray records specify 1.3 oz and 2 oz. The literal listing names distinguish these units from other I Want Choo variants; no shared-name performance claim is made."
       ],
-      "blockHTML": "<section data-consolidated-93-95=\"jimmy\" style=\"overflow-wrap:anywhere\"><h2>Which I Want Choo sizes are being compared?</h2><p data-consolidated-answer>The linked Jimmy Choo I Want Choo Eau De Parfum Spray records specify 1.3 oz and 2 oz. The literal listing names distinguish these units from other I Want Choo variants; no shared-name performance claim is made.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz\">Jimmy Choo I Want Choo Eau De Parfum Spray 1.3 oz</a><p>SKU 556623 · Jimmy Choo · Eau De Parfum Spray 1.3 oz · 1.3 oz · womens</p></li><li><a href=\"/products/jimmy-choo-i-want-choo-eau-de-parfum-spray-2-oz\">Jimmy Choo I Want Choo Eau De Parfum Spray 2 oz</a><p>SKU 556622 · Jimmy Choo · Eau De Parfum Spray 2 oz · 2 oz · womens</p></li></ul><p>Notes: Not verified</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
+      "blockHTML": "<section data-consolidated-93-95=\"jimmy\" style=\"overflow-wrap:anywhere\"><h2>Which I Want Choo sizes are being compared?</h2><p data-consolidated-answer>The linked Jimmy Choo I Want Choo Eau De Parfum Spray records specify 1.3 oz and 2 oz. The literal listing names distinguish these units from other I Want Choo variants; no shared-name performance claim is made.</p><h3>Literal catalog fields</h3><ul><li><a href=\"/products/jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz\">Jimmy Choo I Want Choo Eau De Parfum Spray 1.3 oz</a><p data-consolidated-unavailable>Published reference unavailable; not currently orderable.</p><p>SKU 556623 · Jimmy Choo · Eau De Parfum Spray 1.3 oz · 1.3 oz · womens</p></li><li><a href=\"/products/jimmy-choo-i-want-choo-eau-de-parfum-spray-2-oz\">Jimmy Choo I Want Choo Eau De Parfum Spray 2 oz</a><p>SKU 556622 · Jimmy Choo · Eau De Parfum Spray 2 oz · 2 oz · womens</p></li></ul><p>Notes: Not verified</p><p>Free US shipping at $50.00+; $7.95 under $50.00.</p></section>",
       "targets": [
         "/products/jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz",
         "/products/jimmy-choo-i-want-choo-eau-de-parfum-spray-2-oz"
@@ -1789,8 +1789,8 @@
       "mutations": [
         {
           "source": "public/assets/brand-pages/jimmy-choo.json#hero",
-          "beforeSha256": "a276f9857469af41cc1b55c08bb2b786d45671591d3faf74c71ed3b5dbad3b6d",
-          "afterSha256": "35ebf0116d9d6abdd7e26cf91a578cebfab00f30ab527e379c036792efd6ddb3",
+          "beforeSha256": "3be99974121c4e8c4dc8da42523450ac6ff47fc44f6241de609b530caa3d8830",
+          "afterSha256": "abe40bca70420e35b373fdeb9d19a3b965f9a4bf8f9e1b4c68dd6266650d680b",
           "existingBytesPreserved": true
         }
       ],
@@ -1807,7 +1807,7 @@
         "¿Qué tamaños I Want Choo se comparan?",
         "Las fichas Jimmy Choo I Want Choo Eau De Parfum Spray enlazadas especifican 1.3 oz y 2 oz. Los nombres literales distinguen estas unidades de otras variantes I Want Choo; no se afirma rendimiento por compartir nombre."
       ],
-      "blockHTML": "<section data-consolidated-93-95=\"jimmy\" style=\"overflow-wrap:anywhere\"><h2>¿Qué tamaños I Want Choo se comparan?</h2><p data-consolidated-answer>Las fichas Jimmy Choo I Want Choo Eau De Parfum Spray enlazadas especifican 1.3 oz y 2 oz. Los nombres literales distinguen estas unidades de otras variantes I Want Choo; no se afirma rendimiento por compartir nombre.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz\">Jimmy Choo I Want Choo Eau De Parfum Spray 1.3 oz</a><p>SKU 556623 · Jimmy Choo · Eau De Parfum Spray 1.3 oz · 1.3 oz · womens</p></li><li><a href=\"/es/productos/jimmy-choo-i-want-choo-eau-de-parfum-spray-2-oz\">Jimmy Choo I Want Choo Eau De Parfum Spray 2 oz</a><p>SKU 556622 · Jimmy Choo · Eau De Parfum Spray 2 oz · 2 oz · womens</p></li></ul><p>Notas: No verificadas</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
+      "blockHTML": "<section data-consolidated-93-95=\"jimmy\" style=\"overflow-wrap:anywhere\"><h2>¿Qué tamaños I Want Choo se comparan?</h2><p data-consolidated-answer>Las fichas Jimmy Choo I Want Choo Eau De Parfum Spray enlazadas especifican 1.3 oz y 2 oz. Los nombres literales distinguen estas unidades de otras variantes I Want Choo; no se afirma rendimiento por compartir nombre.</p><h3>Campos literales del catálogo</h3><ul><li><a href=\"/es/productos/jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz\">Jimmy Choo I Want Choo Eau De Parfum Spray 1.3 oz</a><p data-consolidated-unavailable>Referencia publicada no disponible; no se puede comprar actualmente.</p><p>SKU 556623 · Jimmy Choo · Eau De Parfum Spray 1.3 oz · 1.3 oz · womens</p></li><li><a href=\"/es/productos/jimmy-choo-i-want-choo-eau-de-parfum-spray-2-oz\">Jimmy Choo I Want Choo Eau De Parfum Spray 2 oz</a><p>SKU 556622 · Jimmy Choo · Eau De Parfum Spray 2 oz · 2 oz · womens</p></li></ul><p>Notas: No verificadas</p><p>Envío EE. UU.: gratis $50.00+; $7.95 por debajo de $50.00.</p></section>",
       "targets": [
         "/es/productos/jimmy-choo-i-want-choo-eau-de-parfum-spray-1-3-oz",
         "/es/productos/jimmy-choo-i-want-choo-eau-de-parfum-spray-2-oz"
@@ -1835,8 +1835,8 @@
       "mutations": [
         {
           "source": "public/assets/spanish-seo/21.json#/brand/jimmy-choo",
-          "beforeSha256": "f2206520290192978cfcdd7109313622ede78d5e3803141da1853b753d8be4d0",
-          "afterSha256": "62fefda6abfbb1da599e04b28735d3d1276dd8b3dbd9b710f98c8e3f87cc46a6",
+          "beforeSha256": "1a04ba792f17f1dce2087d9182d13538a7b82b69e20faa6426df7df78c39e873",
+          "afterSha256": "7912953dfea3f99aa6ca97f73facd970f3d0d5895bd2d8faaf8b56becea120c0",
           "existingBytesPreserved": true
         }
       ],

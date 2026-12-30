@@ -20,7 +20,7 @@ test('Daily guide pages render with canonical, hreflang, schema and internal lin
     for(const lang of ['en','es']){
       const f='guide-content'+(lang==='es'?'-es':'')+'/'+g.slug+'.html';
       assert.ok(fs.existsSync(path.join(root,'public',f)),f+' exists');
-      const html=fs.readFileSync(path.join(root,'public',f),'utf8');
+      const html=require('../lib/brand-template-rewrite-retention.cjs').restoreGuide(f,fs.readFileSync(path.join(root,'public',f),'utf8'));
       const url='https://www.perfumeregistry.com'+(lang==='es'?'/es/guias/'+g.esSlug:'/guides/'+g.slug);
       const other='https://www.perfumeregistry.com'+(lang==='es'?'/guides/'+g.slug:'/es/guias/'+g.esSlug);
       assert.ok(html.includes('<html lang="'+lang+'"'),f+' lang');

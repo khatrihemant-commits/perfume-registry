@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');const {load,allSlugs,slugs}=require('./generate-citation-guides.cjs');const {clean}=require('./guide-link-policy.cjs');
 const {retailPrice}=require('../assets/catalog-policy.js');
 const {lastmod}=require('./guide-sitemap-date.cjs');
-const routes=require('./spanish-route-map.json'),products=require('../products.json'),title=require('../assets/spanish-product-title.js').title;
+const routes=({...require('./spanish-route-map.json'),...require('./data/guide-spanish-routes-extra.json')}),products=require('../products.json'),title=require('../assets/spanish-product-title.js').title;
 const retiredBySlug=new Map(require('./data/retired-guide-routes.json').map(r=>[r.slug,r]));
 const dict={...require('../assets/spanish-ui-dictionary.json'),...require('../assets/spanish-ui-overrides.json'),...require('./lib/brand-template-rewrites.cjs').translations()};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -35,7 +35,7 @@ function recordLegacy(g){if(g.cycle78Guide)return require('./lib/cycle78-guides.
  html+=require('./lib/intent-pathways.cjs').render(g,load(),routes,true,tr);
  html+=require('./lib/buyer-decisions.cjs').render(g,true);
  const meta=require('./lib/seo-presentation.cjs').createSeoPresentation().metadata(tr(g.title),tr(g.title)+'. '+tr(g.metaDescription||g.excerpt||g.title));
- const article={'@type':'Article',headline:tr(g.title),description:tr(g.metaDescription||g.excerpt||g.title),datePublished:g.publishDate,dateModified:g.modifiedDate,inLanguage:'es',author:{'@type':'Organization',name:'PerfumeRegistry Editorial Team'},mainEntityOfPage:'https://www.perfumeregistry.com'+es};
+ const article={'@type':'Article',headline:tr(g.title),description:meta.description,datePublished:g.publishDate,dateModified:g.modifiedDate,inLanguage:'es',author:{'@type':'Organization',name:'PerfumeRegistry Editorial Team'},url:'https://www.perfumeregistry.com'+es,mainEntityOfPage:'https://www.perfumeregistry.com'+es};
  const graph=[article];require('./normalize-business-identity.cjs').normalizeData(article);if(g.faq?.length)graph.push({'@type':'FAQPage',mainEntity:g.faq.map(f=>({'@type':'Question',name:tr(f.q),acceptedAnswer:{'@type':'Answer',text:tr(f.a)}}))});
  return {title:meta.title,description:meta.description,html:clean(html),index:true,schema:{'@context':'https://schema.org','@graph':graph},englishPath:en,spanishPath:es.slice(3)};
 }

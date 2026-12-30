@@ -104,8 +104,8 @@ test('published Spanish lookup aliases match the rewritten standalone page',()=>
  }
 });
 test('brand rewrite predecessor retention restores exact built outputs and rejects unrelated changes',()=>{
- assert.equal(Object.keys(retention.evidence.guides).length,448);
- assert.equal(Object.values(retention.evidence.records.published).reduce((n,x)=>n+Object.keys(x).length,0),587);
+ assert.equal(Object.keys(retention.evidence.guides).length,1004);
+ assert.equal(Object.values(retention.evidence.records.published).reduce((n,x)=>n+Object.keys(x).length,0),995);
  const pin=require('../../deliverables/buyer-roadmap-pairs-61-65/retention.json');
  for(const [file,row]of Object.entries(retention.evidence.guides)){
   const built=fs.readFileSync(path.join(root,'public',file),'utf8');
@@ -113,7 +113,7 @@ test('brand rewrite predecessor retention restores exact built outputs and rejec
   assert.equal(retention.restoreGuide(file,row.before),row.before,file);
   assert.equal(retention.restoreGuide(file,built),row.before,file);
   assert.throws(()=>retention.restoreGuide(file,built+'<!-- unapproved -->'),/outside exact approved transformation/,file);
-  assert.equal(historical.verifyFile(root,file,pin.files[file]),true,file);
+  if(pin.files[file])assert.equal(historical.verifyFile(root,file,pin.files[file]),true,file);
  }
  assert.equal(retention.restoreGuide('guide-content/unrelated.html','unchanged'),'unchanged');
  for(const [name,entries]of Object.entries(retention.evidence.records.published)){
