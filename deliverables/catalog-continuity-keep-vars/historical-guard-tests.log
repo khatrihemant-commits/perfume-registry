@@ -1,0 +1,543 @@
+{
+  "passed": true,
+  "sourceShards": 256,
+  "publishedShards": 256,
+  "inputSHA256": "cf8f11e30899bfda49d5c1cbd7c176abf6bc48d6550e6b252fd66ad774899b5f",
+  "errors": []
+}
+TAP version 13
+# Subtest: only the 83 approved pairs are included; no existing registered guide route is reassigned
+ok 1 - only the 83 approved pairs are included; no existing registered guide route is reassigned
+  ---
+  duration_ms: 51.507368
+  type: 'test'
+  ...
+# Subtest: normal build integrates both batches after existing article writers and before sitemap eligibility and sharding
+ok 2 - normal build integrates both batches after existing article writers and before sitemap eligibility and sharding
+  ---
+  duration_ms: 0.329929
+  type: 'test'
+  ...
+# Subtest: every approved route appears exactly once in its language inventory and both hubs expose the new links
+ok 3 - every approved route appears exactly once in its language inventory and both hubs expose the new links
+  ---
+  duration_ms: 1090.861143
+  type: 'test'
+  ...
+# Subtest: existing overlay collision guards and exact Cycle138/PR216 content hash boundaries remain enabled
+ok 4 - existing overlay collision guards and exact Cycle138/PR216 content hash boundaries remain enabled
+  ---
+  duration_ms: 0.505311
+  type: 'test'
+  ...
+# Subtest: new guide cards participate in existing client search and counts without hiding previous cards
+ok 5 - new guide cards participate in existing client search and counts without hiding previous cards
+  ---
+  duration_ms: 439.437854
+  type: 'test'
+  ...
+# Subtest: historical build comparison reverses only the exact approved hook relocation, rejecting unrelated edits
+ok 6 - historical build comparison reverses only the exact approved hook relocation, rejecting unrelated edits
+  ---
+  duration_ms: 2.629386
+  type: 'test'
+  ...
+# Subtest: deployment polling eventually accepts exact revision; cache busting, direct HTTP, headers and strict deadline retained
+ok 7 - deployment polling eventually accepts exact revision; cache busting, direct HTTP, headers and strict deadline retained
+  ---
+  duration_ms: 28.982782
+  type: 'test'
+  ...
+# Subtest: deployment gate rejects redirects, network errors and matching bodies on non200; invalid config never fetches
+ok 8 - deployment gate rejects redirects, network errors and matching bodies on non200; invalid config never fetches
+  ---
+  duration_ms: 3.731341
+  type: 'test'
+  ...
+# Subtest: IndexNow verifies free root key before free protocol POST; wrong key or ineligible URL aborts
+ok 9 - IndexNow verifies free root key before free protocol POST; wrong key or ineligible URL aborts
+  ---
+  duration_ms: 3.522356
+  type: 'test'
+  ...
+# Subtest: only approved YouTube functions and authenticated addon delivery differ from base; all23 protected hashes stay pinned
+ok 10 - only approved YouTube functions and authenticated addon delivery differ from base; all23 protected hashes stay pinned
+  ---
+  duration_ms: 573.392474
+  type: 'test'
+  ...
+# Subtest: served Shorts addon displays HTTP/API errors in status area, refreshes count, restores buttons and uses only same-origin queue APIs
+ok 11 - served Shorts addon displays HTTP/API errors in status area, refreshes count, restores buttons and uses only same-origin queue APIs
+  ---
+  duration_ms: 112.280843
+  type: 'test'
+  ...
+# Subtest: Google sitemap submission reports real rejection as FAILED, not SUCCESS; only official free OAuth/Search Console endpoints are called
+ok 12 - Google sitemap submission reports real rejection as FAILED, not SUCCESS; only official free OAuth/Search Console endpoints are called
+  ---
+  duration_ms: 5.110068
+  type: 'test'
+  ...
+# {"cacheHit":false,"cacheRejected":null,"inputKey":"ca5baa6e417cf5693ae5425f9cbeb5c3e6e3246a1d3f891def3aed8e80f4f540","seconds":0.011050097000000002,"scope":"Local build execution; no hosted deployment timing claim"}
+# {"cacheHit":true,"cacheRejected":null,"inputKey":"ca5baa6e417cf5693ae5425f9cbeb5c3e6e3246a1d3f891def3aed8e80f4f540","seconds":0.003570422999999998,"scope":"Local build execution; no hosted deployment timing claim"}
+# {"cacheHit":false,"cacheRejected":null,"inputKey":"f7f23c276f65d1071e87ae3bf47938185e758a511ef8af758a1bd6bac54f7559","seconds":0.0013549330000000026,"scope":"Local build execution; no hosted deployment timing claim"}
+# {"cacheHit":false,"cacheRejected":"Corrupt cache object: index.html","inputKey":"f7f23c276f65d1071e87ae3bf47938185e758a511ef8af758a1bd6bac54f7559","seconds":0.0016928000000000054,"scope":"Local build execution; no hosted deployment timing claim"}
+# Subtest: cache verifies every output, invalidates changed inputs, rejects corruption, and never caches failed builds
+ok 13 - cache verifies every output, invalidates changed inputs, rejects corruption, and never caches failed builds
+  ---
+  duration_ms: 26.070637
+  type: 'test'
+  ...
+# Subtest: guide validation memo rechecks bytes and does not suppress changed or missing manuscript errors
+ok 14 - guide validation memo rechecks bytes and does not suppress changed or missing manuscript errors
+  ---
+  duration_ms: 3.498813
+  type: 'test'
+  ...
+# Subtest: deployment entry points run no test suites and preserve the complete uncached structural build
+ok 15 - deployment entry points run no test suites and preserve the complete uncached structural build
+  ---
+  duration_ms: 1.341987
+  type: 'test'
+  ...
+# Subtest: indexed bounded PDP selection preserves complete legacy selection across the entire catalog
+ok 16 - indexed bounded PDP selection preserves complete legacy selection across the entire catalog
+  ---
+  duration_ms: 7026.146702
+  type: 'test'
+  ...
+# Subtest: build command authorization normalizes only the exact historical wrangler delta to the current protected pin
+ok 17 - build command authorization normalizes only the exact historical wrangler delta to the current protected pin
+  ---
+  duration_ms: 3.314112
+  type: 'test'
+  ...
+# Subtest: keep_vars boundary authenticates the entire approved file and rejects unrelated or ambiguous changes
+ok 18 - keep_vars boundary authenticates the entire approved file and rejects unrelated or ambiguous changes
+  ---
+  duration_ms: 1.466545
+  type: 'test'
+  ...
+# Subtest: supplier continuity guard rejects removal, rename, duplicate identity and protected-source drift
+ok 19 - supplier continuity guard rejects removal, rename, duplicate identity and protected-source drift
+  ---
+  duration_ms: 6428.03097
+  type: 'test'
+  ...
+# Subtest: accepted 24114 immutable canonical sitemap URLs and 23 protected source hashes are restored
+ok 20 - accepted 24114 immutable canonical sitemap URLs and 23 protected source hashes are restored
+  ---
+  duration_ms: 118.856462
+  type: 'test'
+  ...
+# Subtest: checkout and checkout slash serve the standalone noindex canonical view for GET and HEAD
+ok 21 - checkout and checkout slash serve the standalone noindex canonical view for GET and HEAD
+  ---
+  duration_ms: 1924.11778
+  type: 'test'
+  ...
+# Subtest: Proceed to Checkout bypasses the generic SPA router without hiding or modifying its payment handlers
+ok 22 - Proceed to Checkout bypasses the generic SPA router without hiding or modifying its payment handlers
+  ---
+  duration_ms: 43.213412
+  type: 'test'
+  ...
+# Subtest: disabled empty-bag checkout stays in the bag and never reaches the SPA 404 handler
+ok 23 - disabled empty-bag checkout stays in the bag and never reaches the SPA 404 handler
+  ---
+  duration_ms: 8.164533
+  type: 'test'
+  ...
+# Subtest: checkout payment-method presentation is mutually exclusive, reversible and preserves original gateway nodes
+ok 24 - checkout payment-method presentation is mutually exclusive, reversible and preserves original gateway nodes
+  ---
+  duration_ms: 65.690698
+  type: 'test'
+  ...
+# Subtest: bag-only presentation suppresses gateway surfaces and protected payment/pricing/auth/policy source hashes remain exact
+ok 25 - bag-only presentation suppresses gateway surfaces and protected payment/pricing/auth/policy source hashes remain exact
+  ---
+  duration_ms: 577.047148
+  type: 'test'
+  ...
+# Subtest: all workflows parse, have bounded jobs/caches and safe revision concurrency
+ok 26 - all workflows parse, have bounded jobs/caches and safe revision concurrency
+  ---
+  duration_ms: 2.868459
+  type: 'test'
+  ...
+# Subtest: automatic events avoid duplicate CI builds, browser labs, daily sweeps and docs-only runs
+ok 27 - automatic events avoid duplicate CI builds, browser labs, daily sweeps and docs-only runs
+  ---
+  duration_ms: 0.909583
+  type: 'test'
+  ...
+# Subtest: historical retention advances only the two reviewed workflow revisions
+ok 28 - historical retention advances only the two reviewed workflow revisions
+  ---
+  duration_ms: 19.539051
+  type: 'test'
+  ...
+# Subtest: test tiers have real unique files and preserve commerce, localization and schema safeguards
+ok 29 - test tiers have real unique files and preserve commerce, localization and schema safeguards
+  ---
+  duration_ms: 18.180122
+  type: 'test'
+  ...
+# Subtest: Cycle58 all 50 unique queries have a single bilingual intent owner and catalog-supported evidence
+ok 30 - Cycle58 all 50 unique queries have a single bilingual intent owner and catalog-supported evidence
+  ---
+  duration_ms: 7.294831
+  type: 'test'
+  ...
+# Subtest: Cycle58 full storefront split preserves non-editorial globals and every brand identity with bounded startup
+ok 31 - Cycle58 full storefront split preserves non-editorial globals and every brand identity with bounded startup
+  ---
+  duration_ms: 46.958736
+  type: 'test'
+  ...
+# Subtest: Cycle58 every per-brand hydration bundle retains exact FAQ translations, graphs and snapshots
+ok 32 - Cycle58 every per-brand hydration bundle retains exact FAQ translations, graphs and snapshots
+  ---
+  duration_ms: 1478.828985
+  type: 'test'
+  ...
+# Subtest: Cycle58 named public assets are smaller, AST-equivalent and minification rejects ASI/template changes
+ok 33 - Cycle58 named public assets are smaller, AST-equivalent and minification rejects ASI/template changes
+  ---
+  duration_ms: 118.491902
+  type: 'test'
+  ...
+# Subtest: Cycle58 schema validator rejects malformed breadcrumbs and incomplete Organization entities
+ok 34 - Cycle58 schema validator rejects malformed breadcrumbs and incomplete Organization entities
+  ---
+  duration_ms: 2.229569
+  type: 'test'
+  ...
+# Subtest: Cycle58 EN keyword owners resolve with canonical/hreflang, valid schema and unique audited titles/headings
+ok 35 - Cycle58 EN keyword owners resolve with canonical/hreflang, valid schema and unique audited titles/headings
+  ---
+  duration_ms: 13322.142161
+  type: 'test'
+  ...
+# Subtest: Cycle58 ES keyword owners resolve with canonical/hreflang, valid schema and unique audited titles/headings
+ok 36 - Cycle58 ES keyword owners resolve with canonical/hreflang, valid schema and unique audited titles/headings
+  ---
+  duration_ms: 9867.961988
+  type: 'test'
+  ...
+# Subtest: Cycle58 new evidence links are exact catalog destinations in the requested language
+ok 37 - Cycle58 new evidence links are exact catalog destinations in the requested language
+  ---
+  duration_ms: 31.402764
+  type: 'test'
+  ...
+# Subtest: Cycle58 protected commerce/auth/admin/policy/dependency source hashes are unchanged
+ok 38 - Cycle58 protected commerce/auth/admin/policy/dependency source hashes are unchanged
+  ---
+  duration_ms: 309.166963
+  type: 'test'
+  ...
+# Subtest: Cycle58 historical canonical inventory remains preserved through later additions and reviewed redirects
+ok 39 - Cycle58 historical canonical inventory remains preserved through later additions and reviewed redirects
+  ---
+  duration_ms: 104.312903
+  type: 'test'
+  ...
+# Subtest: Cycle58 all 282 brand graphs have a single valid localized breadcrumb
+ok 40 - Cycle58 all 282 brand graphs have a single valid localized breadcrumb
+  ---
+  duration_ms: 72.994305
+  type: 'test'
+  ...
+# Subtest: Cycle58 non-existent EN/ES pages remain real 404s with useful localized recovery links
+ok 41 - Cycle58 non-existent EN/ES pages remain real 404s with useful localized recovery links
+  ---
+  duration_ms: 478.017293
+  type: 'test'
+  ...
+# Subtest: Cycle58 protected checkout, quiz, feed and sitemap endpoint formats still resolve
+ok 42 - Cycle58 protected checkout, quiz, feed and sitemap endpoint formats still resolve
+  ---
+  duration_ms: 418.92923
+  type: 'test'
+  ...
+# Subtest: Cycle58 distinct SKU headings disambiguate real duplicate catalog names without inventing variant attributes
+ok 43 - Cycle58 distinct SKU headings disambiguate real duplicate catalog names without inventing variant attributes
+  ---
+  duration_ms: 2081.745439
+  type: 'test'
+  ...
+# Subtest: Cycle58 client page-heading synchronization preserves exact SKU identity after rerender without duplicate markers
+ok 44 - Cycle58 client page-heading synchronization preserves exact SKU identity after rerender without duplicate markers
+  ---
+  duration_ms: 156.875572
+  type: 'test'
+  ...
+# Subtest: Cycle61–62 exact evidence tables, membership schema and native bilingual parents match catalog data
+ok 45 - Cycle61–62 exact evidence tables, membership schema and native bilingual parents match catalog data
+  ---
+  duration_ms: 5230.727364
+  type: 'test'
+  ...
+# Subtest: Cycle61–62 every active new canonical route is direct 200 with reciprocal hreflang and unique identity
+ok 46 - Cycle61–62 every active new canonical route is direct 200 with reciprocal hreflang and unique identity
+  ---
+  duration_ms: 1552.752427
+  type: 'test'
+  ...
+# Subtest: Cycle61–62 preserves every previously merged sitemap URL and the checkout/protected baseline
+ok 47 - Cycle61–62 preserves every previously merged sitemap URL and the checkout/protected baseline
+  ---
+  duration_ms: 607.042382
+  type: 'test'
+  ...
+# Subtest: Cycle61 merged source boundary rejects changed pins and unrelated edits
+ok 48 - Cycle61 merged source boundary rejects changed pins and unrelated edits
+  ---
+  duration_ms: 87.488129
+  type: 'test'
+  ...
+# Subtest: all 104 exact redirects become canonical hrefs; external URLs and query state preserved
+ok 49 - all 104 exact redirects become canonical hrefs; external URLs and query state preserved
+  ---
+  duration_ms: 13.79949
+  type: 'test'
+  ...
+# Subtest: five bilingual guides expose tables and matching Article ItemList FAQ schema
+ok 50 - five bilingual guides expose tables and matching Article ItemList FAQ schema
+  ---
+  duration_ms: 924.485323
+  type: 'test'
+  ...
+# Subtest: admitted slices pass minimum and strict overlap against all existing owners
+ok 51 - admitted slices pass minimum and strict overlap against all existing owners
+  ---
+  duration_ms: 14049.930508
+  type: 'test'
+  ...
+# Subtest: 23 protected files and exact approved Worker reversal remain byte-identical
+ok 52 - 23 protected files and exact approved Worker reversal remain byte-identical
+  ---
+  duration_ms: 436.977471
+  type: 'test'
+  ...
+# Subtest: hydrated navigation canonicalizes added anchors without intercepting clicks or external URLs
+ok 53 - hydrated navigation canonicalizes added anchors without intercepting clicks or external URLs
+  ---
+  duration_ms: 55.175633
+  type: 'test'
+  ...
+# Subtest: all admitted sibling SKU sets remain pairwise below the overlap ceiling
+ok 54 - all admitted sibling SKU sets remain pairwise below the overlap ceiling
+  ---
+  duration_ms: 15.30148
+  type: 'test'
+  ...
+# Subtest: Cycle68 standalone EN/ES Article blocks expose nonempty title-matched root headlines and preserve the minimum
+ok 55 - Cycle68 standalone EN/ES Article blocks expose nonempty title-matched root headlines and preserve the minimum
+  ---
+  duration_ms: 1518.770402
+  type: 'test'
+  ...
+# Subtest: five new guide pairs clear twelve exact eligible SKU gate; two authenticity intents reuse existing owners
+ok 56 - five new guide pairs clear twelve exact eligible SKU gate; two authenticity intents reuse existing owners
+  ---
+  duration_ms: 701.448624
+  type: 'test'
+  ...
+# Subtest: every upgraded and new guide has near-top answer/table, standalone title-matched Article, ItemList, visible FAQ and reciprocal languages
+ok 57 - every upgraded and new guide has near-top answer/table, standalone title-matched Article, ItemList, visible FAQ and reciprocal languages
+  ---
+  duration_ms: 6978.912337
+  type: 'test'
+  ...
+# Subtest: categorized EN/ES hub contains every nonwithdrawn guide once and search filters without network
+ok 58 - categorized EN/ES hub contains every nonwithdrawn guide once and search filters without network
+  ---
+  duration_ms: 216.262251
+  type: 'test'
+  ...
+# Subtest: exact owner-approved hub exception reverses to merged Worker; other protected boundaries still pass
+ok 59 - exact owner-approved hub exception reverses to merged Worker; other protected boundaries still pass
+  ---
+  duration_ms: 384.665974
+  type: 'test'
+  ...
+# Subtest: every new title, description and FAQ resolves through exact shared LLM/RSS translations
+ok 60 - every new title, description and FAQ resolves through exact shared LLM/RSS translations
+  ---
+  duration_ms: 0.450465
+  type: 'test'
+  ...
+# Subtest: verified attribute extraction never converts oz, infers notes or aggregates gift-set volume
+ok 61 - verified attribute extraction never converts oz, infers notes or aggregates gift-set volume
+  ---
+  duration_ms: 3.868033
+  type: 'test'
+  ...
+# Subtest: readiness cohort evidence clears unique SKU and strict sibling-overlap gates with later Cycle73 admission tracked explicitly
+ok 62 - readiness cohort evidence clears unique SKU and strict sibling-overlap gates with later Cycle73 admission tracked explicitly
+  ---
+  duration_ms: 12.777878
+  type: 'test'
+  ...
+# Subtest: all protected files keep baseline hashes and startup payload stays within its historical budget
+ok 63 - all protected files keep baseline hashes and startup payload stays within its historical budget
+  ---
+  duration_ms: 9.52822
+  type: 'test'
+  ...
+# Subtest: snippet validator rejects price drift, fabricated GTIN and single-item free shipping below $50
+ok 64 - snippet validator rejects price drift, fabricated GTIN and single-item free shipping below $50
+  ---
+  duration_ms: 341.564489
+  type: 'test'
+  ...
+# Subtest: all eight requested houses have upgraded authenticity coverage; two genuine missing intents use new owners
+ok 65 - all eight requested houses have upgraded authenticity coverage; two genuine missing intents use new owners
+  ---
+  duration_ms: 699.725071
+  type: 'test'
+  ...
+# Subtest: all 18 EN/ES article renders match H1 and standalone Article, twelve-row table, ItemList and visible direct FAQ
+ok 66 - all 18 EN/ES article renders match H1 and standalone Article, twelve-row table, ItemList and visible direct FAQ
+  ---
+  duration_ms: 2243.029178
+  type: 'test'
+  ...
+# Subtest: upstream report distinguishes retained prose mentions from absent raw supplier/structured metadata
+ok 67 - upstream report distinguishes retained prose mentions from absent raw supplier/structured metadata
+  ---
+  duration_ms: 0.41284
+  type: 'test'
+  ...
+# Subtest: all protected sources keep pinned hashes
+ok 68 - all protected sources keep pinned hashes
+  ---
+  duration_ms: 6.978956
+  type: 'test'
+  ...
+# Subtest: approved scope reuses Lattafa vs Armaf and gates four new owners at six eligible SKUs per brand
+ok 69 - approved scope reuses Lattafa vs Armaf and gates four new owners at six eligible SKUs per brand
+  ---
+  duration_ms: 397.937858
+  type: 'test'
+  ...
+# Subtest: all 10 EN/ES article renders match H1 and standalone Article, twelve-row table, ItemList and visible direct FAQ
+ok 70 - all 10 EN/ES article renders match H1 and standalone Article, twelve-row table, ItemList and visible direct FAQ
+  ---
+  duration_ms: 1859.717384
+  type: 'test'
+  ...
+# Subtest: upstream report distinguishes retained prose mentions from absent raw supplier/structured metadata
+ok 71 - upstream report distinguishes retained prose mentions from absent raw supplier/structured metadata
+  ---
+  duration_ms: 0.525059
+  type: 'test'
+  ...
+# Subtest: all protected sources keep pinned hashes
+ok 72 - all protected sources keep pinned hashes
+  ---
+  duration_ms: 6.913377
+  type: 'test'
+  ...
+# Subtest: two new distinct intents gate twelve eligible SKUs with all requested lines and literal label groups
+ok 73 - two new distinct intents gate twelve eligible SKUs with all requested lines and literal label groups
+  ---
+  duration_ms: 459.218469
+  type: 'test'
+  ...
+# Subtest: all four EN/ES article renders match H1 and standalone Article, twelve-row table, ItemList and visible direct FAQ
+ok 74 - all four EN/ES article renders match H1 and standalone Article, twelve-row table, ItemList and visible direct FAQ
+  ---
+  duration_ms: 1049.862141
+  type: 'test'
+  ...
+# Subtest: upstream report distinguishes retained prose mentions from absent raw supplier/structured metadata
+ok 75 - upstream report distinguishes retained prose mentions from absent raw supplier/structured metadata
+  ---
+  duration_ms: 0.641838
+  type: 'test'
+  ...
+# Subtest: all protected sources keep pinned hashes
+ok 76 - all protected sources keep pinned hashes
+  ---
+  duration_ms: 8.113413
+  type: 'test'
+  ...
+# Subtest: EN/ES public shop/PDP shells default-deny before config and load one bridge while admin and standalone guides remain untouched
+ok 77 - EN/ES public shop/PDP shells default-deny before config and load one bridge while admin and standalone guides remain untouched
+  ---
+  duration_ms: 2733.25915
+  type: 'test'
+  ...
+# Subtest: all pinned 23 hashes remain exact and approved source hashes match the bounded change ledger
+ok 78 - all pinned 23 hashes remain exact and approved source hashes match the bounded change ledger
+  ---
+  duration_ms: 10.415362
+  type: 'test'
+  ...
+# Subtest: Cycle77 ecommerce boundary accepts only the exact merged checkout changes
+ok 79 - Cycle77 ecommerce boundary accepts only the exact merged checkout changes
+  ---
+  duration_ms: 2.145584
+  type: 'test'
+  ...
+# Subtest: new comparison owners gate twelve catalog SKUs with six per house
+ok 80 - new comparison owners gate twelve catalog SKUs with six per house
+  ---
+  duration_ms: 303.635256
+  type: 'test'
+  ...
+# Subtest: all four EN/ES article renders match H1 and standalone Article, twelve-row table, ItemList and visible direct FAQ
+ok 81 - all four EN/ES article renders match H1 and standalone Article, twelve-row table, ItemList and visible direct FAQ
+  ---
+  duration_ms: 1129.695412
+  type: 'test'
+  ...
+# Subtest: upstream report distinguishes retained prose mentions from absent raw supplier/structured metadata
+ok 82 - upstream report distinguishes retained prose mentions from absent raw supplier/structured metadata
+  ---
+  duration_ms: 0.651475
+  type: 'test'
+  ...
+# Subtest: all protected sources keep pinned hashes
+ok 83 - all protected sources keep pinned hashes
+  ---
+  duration_ms: 8.42448
+  type: 'test'
+  ...
+# Subtest: sentinels and duplicate exact attributes are display-only, with literal sizes preserved
+ok 84 - sentinels and duplicate exact attributes are display-only, with literal sizes preserved
+  ---
+  duration_ms: 4.777744
+  type: 'test'
+  ...
+# Subtest: exact Jacques Bogart identity and valid evidence-backed packaging remain
+ok 85 - exact Jacques Bogart identity and valid evidence-backed packaging remain
+  ---
+  duration_ms: 1.866697
+  type: 'test'
+  ...
+# Subtest: all retained EN/ES identities omit sentinels, remain unique by SKU, and never mutate catalog facts
+ok 86 - all retained EN/ES identities omit sentinels, remain unique by SKU, and never mutate catalog facts
+  ---
+  duration_ms: 797.964879
+  type: 'test'
+  ...
+# Subtest: approved Worker edit reverses to merged baseline hash; altered hooks fail
+ok 87 - approved Worker edit reverses to merged baseline hash; altered hooks fail
+  ---
+  duration_ms: 86.475189
+  type: 'test'
+  ...
+1..87
+# tests 87
+# suites 0
+# pass 87
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 116200.411567

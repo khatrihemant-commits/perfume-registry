@@ -33,13 +33,30 @@ def published_urls(root):
         urls.update(rows)
     return urls
 
+# PR 74 preserves dashboard variables. Authenticate the entire approved file,
+# then reverse only its unique addition to verify the unchanged shared pin.
+WRANGLER_KEEP_VARS_SHA256 = '2ec999eb63f9118f497ed83951a963c0e9be8ff2037691f7c02a90b4754ffd05'
+WRANGLER_SHARED_SHA256 = '1c939f886e712dd0f633efb0076841c917f3c310f7bd95d6634626aba0edac7b'
+
+def protected_matches(root, file, expected, actual):
+    if actual == expected:
+        return True
+    if (file != 'wrangler.jsonc' or expected != WRANGLER_SHARED_SHA256
+            or actual != WRANGLER_KEEP_VARS_SHA256):
+        return False
+    source = (root/file).read_bytes()
+    addition = b'  "keep_vars": true,\n'
+    return (source.count(addition) == 1
+            and hashlib.sha256(source.replace(addition, b'', 1)).hexdigest() == expected)
+
 def capture(root):
     expected = json.loads((root/'scripts/cycle58-protected.json').read_text())
     # The complete Worker is locked as well as the 23 source files. This avoids
     # requiring Node dependencies during the early, pre-translation check.
+    # Store actual bytes, not normalized hashes: check() rejects all later drift.
     hashes = {p: hashlib.sha256((root/p).read_bytes()).hexdigest() for p in [*expected, '_worker.js']}
     for p, value in expected.items():
-        if hashes[p] != value:
+        if not protected_matches(root, p, value, hashes[p]):
             raise ValueError('Protected baseline already drifted: '+p)
     return {'version': 1, 'products': identities(json.loads((root/'products.json').read_text())), 'hashes': hashes, 'urls': sorted(published_urls(root))}
 
