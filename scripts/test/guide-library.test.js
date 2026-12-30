@@ -16,7 +16,12 @@ test('all English guide routes have full HTML, truthful review status and matchi
  const guides=load();assert.equal(liveSlugs().length,285);
  const xml=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
  const expected=[...xml.matchAll(/<loc>https:\/\/www.perfumeregistry.com\/guides\/([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
- assert.deepEqual(liveSlugs().filter(s=>!guides[s].editorialWithdrawn),expected);
+ assert.equal(new Set(expected).size,expected.length,'Duplicate guide sitemap URL');
+ for(const slug of liveSlugs()){
+  const withdrawn=!!guides[slug].editorialWithdrawn;
+  assert.equal(expected.includes(slug),!withdrawn,(withdrawn?'Withdrawn':'Missing live')+' guide sitemap entry: '+slug);
+ }
+ for(const slug of retired)assert.ok(!expected.includes(slug),'Retired guide sitemap entry: '+slug);
  for(const slug of liveSlugs()){
   const g=guides[slug],html=render(g,catalog);
   assert.ok(html.includes('data-guide-slug="'+slug+'"'),slug);
