@@ -48,6 +48,6 @@ shard, editorial record and historical guide independently. The checked-in
 proof's hash is pinned, and changes require review rather than regeneration to
 silence a failure.
 
-## Brand Topic Pages batch 1 predecessor boundary
+## Brand Topic Pages batches 1 and 2 predecessor boundary
 
-`brand-template-rewrite-predecessors.json.gz` records the exact ten standalone guide pages and fifteen published Spanish guide aliases changed by `finalize-brand-template-rewrites.cjs`. The verifier restores those exact approved already-built projections before applying the historical and answer-first-pilot checks. The original retention pins remain unchanged. A changed page or shard record that does not match the authenticated predecessor and after-hash fails verification.
+`brand-template-rewrite-predecessors.json.gz` records the exact twenty standalone guide pages and thirty published Spanish guide aliases changed by `finalize-brand-template-rewrites.cjs` across batches 1 and 2. The verifier restores those exact approved already-built projections before applying the historical and answer-first-pilot checks. The original retention pins remain unchanged. A changed page or shard record that does not match the authenticated predecessor and after-hash fails verification.

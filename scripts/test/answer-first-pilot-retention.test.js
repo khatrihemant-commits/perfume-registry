@@ -25,7 +25,8 @@ test('nine published aliases reject missing records and unrelated field changes'
 test('only approved observation entries can restore to the original complete baseline',()=>{
  const file='scripts/data/spanish-ranking-baseline.json',source=fs.readFileSync(path.join(__dirname,'../..',file),'utf8'),restored=retention.restoreBaseline(file,source),before=JSON.parse(restored),after=JSON.parse(source);
  assert.equal(before.pages.length,205);assert.equal(after.pages.length,205);
- assert.equal(before.pages.filter((r,i)=>JSON.stringify(r)!==JSON.stringify(after.pages[i])).length,4);
+ const approved=new Set([...require('../data/answer-first-pilot-baseline-advance.json').pages,...require('../data/brand-template-rewrite-baseline-advance.json').pages].map(r=>r.index));
+ assert.equal(before.pages.filter((r,i)=>JSON.stringify(r)!==JSON.stringify(after.pages[i])).length,approved.size);
  assert.equal(retention.restoreBaseline(file,restored),restored);
  assert.throws(()=>retention.restoreBaseline(file,source+' '),/Unreviewed .* observation baseline change/);
  const bad=JSON.parse(source);bad.pages[3].observed={};assert.throws(()=>retention.restoreBaseline(file,JSON.stringify(bad,null,2)+'\n'),/Unreviewed .* observation baseline change/);

@@ -4,12 +4,12 @@ const {JSDOM}=require('jsdom');
 const lib=require('../lib/brand-template-rewrites.cjs'),retention=require('../lib/brand-template-rewrite-retention.cjs');
 const historical=require('../lib/historical-guide-retention.cjs'),source=require('../generate-citation-guides.cjs');
 const root=path.resolve(__dirname,'../..'),routes=require('../spanish-route-map.json'),sha=x=>crypto.createHash('sha256').update(x).digest('hex');
-const expected=['best-armaf-fragrances-under-50','best-carolina-herrera-gift','best-chanel-for-the-office','dior-vs-chanel','is-calvin-klein-authentic-how-to-verify'];
+const expected=['best-armaf-fragrances-under-50','best-calvin-klein-gift','best-carolina-herrera-for-the-office','best-carolina-herrera-gift','best-chanel-for-the-office','best-chanel-gift','best-dior-fragrances-under-50','dior-vs-chanel','is-armaf-authentic-how-to-verify','is-calvin-klein-authentic-how-to-verify'];
 function dom(file){return new JSDOM(fs.readFileSync(path.join(root,'public',file),'utf8'));}
 function schemaNodes(d){return [...d.querySelectorAll('script[type="application/ld+json"]')].flatMap(n=>{const v=JSON.parse(n.textContent);return v['@graph']||[v];});}
-test('brand template batch 1 has five unique bilingual rewrites, official sources and unchanged routes',()=>{
+test('brand template batches 1 and 2 have ten unique bilingual rewrites, official sources and unchanged routes',()=>{
  assert.deepEqual(lib.batchSlugs,expected);
- assert.deepEqual(lib.validate(),{pages:5});
+ assert.deepEqual(lib.validate(),{pages:10});
  assert.match(lib.data.reviewedBy,/AI editorial draft; owner approval pending/);
  assert.match(lib.data.reviewedAt,/^\d{4}-\d{2}-\d{2}$/);
  const templates=source.loadLegacy();
@@ -88,7 +88,7 @@ test('published Spanish lookup aliases match the rewritten standalone page',()=>
    found.set(key,{name,slug,record});
   }
  }
- assert.equal(found.size,15,'Each batch page must keep its English route, Spanish route and Spanish aliases');
+ assert.equal(found.size,30,'Each batch page must keep its English route, Spanish route and Spanish aliases');
  for(const slug of expected){
   const d=dom('guide-content-es/'+slug+'.html').window.document;
   const records=[...found.values()].filter(x=>x.slug===slug);
@@ -104,8 +104,8 @@ test('published Spanish lookup aliases match the rewritten standalone page',()=>
  }
 });
 test('brand rewrite predecessor retention restores exact built outputs and rejects unrelated changes',()=>{
- assert.equal(Object.keys(retention.evidence.guides).length,10);
- assert.equal(Object.values(retention.evidence.records.published).reduce((n,x)=>n+Object.keys(x).length,0),15);
+ assert.equal(Object.keys(retention.evidence.guides).length,20);
+ assert.equal(Object.values(retention.evidence.records.published).reduce((n,x)=>n+Object.keys(x).length,0),30);
  const pin=require('../../deliverables/buyer-roadmap-pairs-61-65/retention.json');
  for(const [file,row]of Object.entries(retention.evidence.guides)){
   const built=fs.readFileSync(path.join(root,'public',file),'utf8');

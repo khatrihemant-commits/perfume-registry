@@ -1,5 +1,5 @@
 'use strict';
-// Final source-owned projection for brand template batch 1. Runs after every
+// Final source-owned projection for brand template batches 1 and 2. Runs after every
 // historical article writer through the answer-first-pilot final stage.
 const fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom');
 const {batchSlugs,validate,renderAll,data}=require('./lib/brand-template-rewrites.cjs');
@@ -117,7 +117,21 @@ function finalize(root=path.resolve(__dirname,'..')){
   }
   if(dirty){fs.writeFileSync(file,JSON.stringify(bucket)+'\n');shards++;}
  }
+ let consolidated=0;
+ for(let i=0;i<256;i++){
+  const file=path.join(root,'public/assets/spanish-seo',i.toString(16).padStart(2,'0')+'.json');
+  const input=fs.readFileSync(file,'utf8'),bucket=JSON.parse(input);let dirty=false;
+  for(const record of Object.values(bucket)){
+   if(typeof record?.html!=='string'||!record.html.includes('data-consolidated-93-95'))continue;
+   const html=record.html.replace(/<section data-consolidated-93-95[\s\S]*?<\/section>/g,section=>section.replace(/<a\b([^>]*href="([^"]+)"[^>]*)>[\s\S]*?<\/a>/g,(all,attrs,href)=>{
+    const slug=batchSlugs.find(s=>routes['/guides/'+s]===href);
+    return slug?all.replace(/>[\s\S]*<\/a>$/, '>'+escXml(data.pages[slug].title.es)+'</a>'):all;
+   }));
+   if(html!==record.html){record.html=html;dirty=true;consolidated++;}
+  }
+  if(dirty)fs.writeFileSync(file,JSON.stringify(bucket)+'\n');
+ }
  const listings=updateListings(root);
- return {scope:'Brand Topic Pages batch 1, generated public projections only',pages:batchSlugs.length,spanishShardsUpdated:shards,spanishLookupRecordsUpdated:records,listings};
+ return {scope:'Brand Topic Pages batches 1 and 2, generated public projections only',pages:batchSlugs.length,spanishShardsUpdated:shards,spanishLookupRecordsUpdated:records,spanishConsolidatedLinksUpdated:consolidated,listings};
 }
 module.exports={finalize,rewritePage,applySitePipeline,recordFromPage,updateListings};if(require.main===module)console.log(JSON.stringify(finalize()));

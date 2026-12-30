@@ -1,9 +1,9 @@
 'use strict';
-// Restore only the exact Brand Topic Pages batch 1 projection to its reviewed
+// Restore only the exact Brand Topic Pages batches 1 and 2 projection to its reviewed
 // predecessor bytes before historical retention verification runs.
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const raw=fs.readFileSync(path.join(__dirname,'../data/brand-template-rewrite-predecessors.json.gz'));
-assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'341357b545790436a7ed263aed3cd436dd1a4a219136d6e7f21af98e483a8a18','Brand rewrite predecessor archive changed');
+assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'c19bcfa97125ed7b824d27ccf9daf9d1e7e94faa2879f59a2c1ccd5273927264','Brand rewrite predecessor archive changed');
 const evidence=JSON.parse(zlib.gunzipSync(raw)),sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 function restoreGuide(file,source){
  const row=evidence.guides[file];if(!row)return source;

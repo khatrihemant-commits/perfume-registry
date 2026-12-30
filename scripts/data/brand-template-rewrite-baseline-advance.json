@@ -1,7 +1,250 @@
 {
   "beforeSHA256": "d64cd78552e9c28d18902b2a593ae5c740a37e0e88bada374c8d0903be7bc667",
-  "afterSHA256": "25a2e40deb8826e954e7841d56421223b210624984817b30364eaf0e588e4169",
+  "afterSHA256": "aaa586dac0041ef23d66cee51e00f222a529a6b47447cc9d16ba0f72f89de164",
   "pages": [
+    {
+      "index": 0,
+      "before": {
+        "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "Armaf auténtico: vendedor, frasco y código de lote",
+            "h1": [
+              "Armaf: cómo comprobar frasco, vendedor y código de lote"
+            ],
+            "headings": [
+              [
+                "H2",
+                "1. Identifica qué Club de Nuit has comprado"
+              ],
+              [
+                "H2",
+                "2. Usa el lote para consultar, no como certificado"
+              ],
+              [
+                "H2",
+                "3. Prepara una consulta que se pueda investigar"
+              ],
+              [
+                "H2",
+                "¿Y si tiene QR o dura menos de lo esperado?"
+              ],
+              [
+                "H2",
+                "Fuentes oficiales y límites"
+              ],
+              [
+                "H2",
+                "Información editorial y consulta del catálogo"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/is-armaf-authentic-how-to-verify"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/is-armaf-authentic-how-to-verify"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Armaf: Club de Nuit Intense Man Limited Edition con gemelos",
+                "https://armaf.com/products/club-de-nuit-intense-man-limited-edition-with-cufflinks-3-6"
+              ],
+              [
+                "Armaf US",
+                "https://armaf.com/"
+              ],
+              [
+                "Armaf: Club de Nuit Intense Man Limited Edition con gemelos",
+                "https://armaf.com/products/club-de-nuit-intense-man-limited-edition-with-cufflinks-3-6"
+              ],
+              [
+                "Armaf US",
+                "https://armaf.com/"
+              ],
+              [
+                "Consultar catálogo",
+                "/es/tienda"
+              ],
+              [
+                "Más guías",
+                "/es/guias"
+              ]
+            ],
+            "coreSHA256": "7669e541d2901d8c208b007b366d829d8b6e488e2c1cb2bc0def4e24803cd266"
+          }
+        }
+      },
+      "after": {
+        "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf",
+        "observed": {
+          "chain": [
+            {
+              "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf",
+              "status": 200,
+              "location": null
+            }
+          ],
+          "signature": {
+            "title": "¿Es auténtico mi Armaf? Revisa edición exacta, vendedor y",
+            "h1": [
+              "¿Es auténtico mi Armaf? Revisa edición exacta, vendedor y registros"
+            ],
+            "headings": [
+              [
+                "H2",
+                "Compara el nombre completo Armaf con una página oficial"
+              ],
+              [
+                "H2",
+                "Trata Club de Nuit como una línea, no como un solo perfume"
+              ],
+              [
+                "H2",
+                "Revisa impresión, sello y envase solo como pistas"
+              ],
+              [
+                "H2",
+                "Lee las marcas de lote sin suponer que existe una base pública"
+              ],
+              [
+                "H2",
+                "Verifica al vendedor y conserva el registro del pedido"
+              ],
+              [
+                "H2",
+                "Compara precio, formato y condición antes de juzgar"
+              ],
+              [
+                "H2",
+                "Documenta las dudas y pide devolución o revisión"
+              ],
+              [
+                "H2",
+                "Preguntas y respuestas"
+              ],
+              [
+                "H3",
+                "¿Una marca de lote prueba que un frasco Armaf es original?"
+              ],
+              [
+                "H3",
+                "¿Cómo distingo Club de Nuit Intense Man de otro Club de Nuit?"
+              ],
+              [
+                "H3",
+                "¿Los frascos Armaf tester o sin caja son inferiores?"
+              ],
+              [
+                "H3",
+                "¿Por qué una ficha Armaf es mucho más barata que otras?"
+              ],
+              [
+                "H3",
+                "¿Qué fotos debo pedir antes de comprar Armaf en línea?"
+              ],
+              [
+                "H3",
+                "¿Qué puedo hacer si el frasco Armaf no coincide con la ficha?"
+              ],
+              [
+                "H2",
+                "Fuentes y alcance"
+              ],
+              [
+                "H2",
+                "Método editorial"
+              ],
+              [
+                "H2",
+                "Fichas relacionadas del catálogo, no una clasificación"
+              ]
+            ],
+            "canonicals": [
+              "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf"
+            ],
+            "hreflang": [
+              [
+                "en",
+                "https://www.perfumeregistry.com/guides/is-armaf-authentic-how-to-verify"
+              ],
+              [
+                "es",
+                "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf"
+              ],
+              [
+                "x-default",
+                "https://www.perfumeregistry.com/guides/is-armaf-authentic-how-to-verify"
+              ]
+            ],
+            "coreLinks": [
+              [
+                "Armaf: sitio oficial de Estados Unidos",
+                "https://armaf.com/"
+              ],
+              [
+                "Armaf: página oficial de Club de Nuit Intense Man Limited Edition 3.6",
+                "https://armaf.com/products/club-de-nuit-intense-man-limited-edition-with-cufflinks-3-6"
+              ],
+              [
+                "Armaf: referencia oficial de Club de Nuit Intense Eau de Toilette 105 ml",
+                "https://armafperfume.com/collections/for-men/products/armaf-club-de-nuit-intense-eau-de-toilette-for-man-105ml"
+              ],
+              [
+                "Armaf: página oficial de Odyssey Homme",
+                "https://armaf.com/products/odyssey-homme-29562"
+              ],
+              [
+                "Armaf Club De Nuit Intense Eau De Toilette vaporizador 3.6 oz",
+                "/es/productos/armaf-club-de-nuit-intense-eau-de-toilette-spray-3-6-oz"
+              ],
+              [
+                "Armaf Odyssey Homme Eau De Parfum vaporizador 3.4 oz",
+                "/es/productos/armaf-odyssey-homme-eau-de-parfum-spray-3-4-oz"
+              ],
+              [
+                "Armaf Club De Nuit Urban Man Eau De Parfum vaporizador 3.4 oz",
+                "/es/productos/armaf-club-de-nuit-urban-man-eau-de-parfum-spray-3-4-oz"
+              ],
+              [
+                "Ver fichas de Armaf",
+                "/es/marca/armaf"
+              ],
+              [
+                "Compara concentraciones y versiones",
+                "/es/guias/edt-frente-a-edp-vs-parfum"
+              ],
+              [
+                "Ver todas las guías",
+                "/es/guias"
+              ],
+              [
+                "Read in English",
+                "/guides/is-armaf-authentic-how-to-verify"
+              ]
+            ],
+            "coreSHA256": "c4c43652cec49a0e43587dd01b5dea68f1eb2aef0330bc56eedfdd009b3e8498"
+          }
+        }
+      }
+    },
     {
       "index": 2,
       "url": "https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-calvin-klein",

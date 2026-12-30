@@ -1,5 +1,5 @@
 'use strict';
-// Authored batch 1 brand template rewrites. Final source-owned projection after
+// Authored brand template rewrite batches 1 and 2. Final source-owned projection after
 // every historical editorial writer. No generated page is hand edited.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const data=require('../data/brand-template-rewrites.json');
@@ -17,7 +17,7 @@ function pairsFor(p){
  for(const s of p.sources)add(s.label.en,s.label.es);
  return pairs;
 }
-function translations(){const map={};for(const p of Object.values(data.pages))for(const [en,es] of pairsFor(p)){assert.ok(en&&es,'Missing bilingual pair');map[en]=es;}return map;}
+function translations(){const map={};for(const p of Object.values(data.pages))for(const [en,es] of pairsFor(p)){assert.ok(en&&es,'Missing bilingual pair');if(Object.hasOwn(map,en))assert.equal(map[en],es,'Conflicting Spanish translation for shared English text: '+en);map[en]=es;}return map;}
 function guide(base,slug){
  const p=data.pages[slug];assert.ok(p&&base,'Unknown brand template rewrite: '+slug);
  const out={...base,
@@ -36,7 +36,7 @@ function guide(base,slug){
 function wordCount(value){return String(value).trim().split(/\s+/).filter(Boolean).length;}
 function validate(){
  const routes=require('../spanish-route-map.json'),catalog=require('../../products.json');
- assert.equal(batchSlugs.length,5,'Batch 1 must contain exactly five pages');
+ assert.equal(batchSlugs.length,10,'Brand rewrite batches 1 and 2 must contain exactly ten pages');
  for(const language of ['en','es']){assert.ok(data.transparency?.[language],'Missing transparency notice '+language);assert.ok(!banned.test(data.transparency[language]),'Unsupported claim in transparency '+language);assert.ok(!/[–—]/.test(data.transparency[language]),'Dash in transparency '+language);}
  const headings=new Map(),questions=new Map(),hashes=new Set();
  for(const slug of batchSlugs){
