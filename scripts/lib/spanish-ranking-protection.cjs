@@ -19,7 +19,7 @@ function signature(html){const dom=new JSDOM(html,{url:base});try{const d=dom.wi
   'https://www.perfumeregistry.com/es/guias/hugo-boss-frente-a-calvin-klein':'guide-content-es/hugo-boss-vs-calvin-klein.html',
   'https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-calvin-klein':'guide-content-es/is-calvin-klein-authentic-how-to-verify.html'
  };
- const approvedPilot=Object.hasOwn(require('../data/answer-first-pilot.json').pages,canonical?.replace(base,'')||''),brandRoutes=new Set(Object.keys(require('../data/brand-template-rewrites.json').pages).map(s=>require('../spanish-route-map.json')['/guides/'+s])),rewriteApproved=brandRoutes.has(canonical?.replace(base,''));
+ const approvedPilot=Object.hasOwn(require('../data/answer-first-pilot.json').pages,canonical?.replace(base,'')||''),brandRoutes=new Set(require('./brand-template-rewrites.cjs').allSlugs.map(s=>require('../spanish-route-map.json')['/guides/'+s])),rewriteApproved=brandRoutes.has(canonical?.replace(base,''));
  // Approved answer first pages have no commercial comparison table. Their full
  // signature still matches the three explicitly approved observations exactly.
  // Historical fixtures with a table continue through every price/stock guard.

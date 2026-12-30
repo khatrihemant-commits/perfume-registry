@@ -2,7 +2,8 @@
 // Authored brand template rewrites for all 120 Brand Topic Pages. Final source-owned projection after
 // every historical editorial writer. No generated page is hand edited.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const data=require('../data/brand-template-rewrites.json');
+const data=require('../data/brand-template-rewrites.json'),legacyData=require('../data/legacy-guide-rewrites.json');
+const legacySlugs=Object.keys(legacyData.pages).sort(),allPages={...data.pages,...legacyData.pages},allSlugs=[...Object.keys(data.pages),...legacySlugs].sort();
 const root=path.resolve(__dirname,'../..');
 const batchSlugs=Object.keys(data.pages).sort();
 const officialHosts=new Set(["afnanperfumes.com","armaf.com","armafperfume.com","carolinaherrera.com","chanel.com","creedboutique.com","dior.com","lattafa.com","manceraparfums.us","us.afnan.com","us.burberry.com","world.dolcegabbana.com","www.afnanperfumes.com","www.armaf.com","www.armafperfume.com","www.armani.com","www.burberry.com","www.bvlgari.com","www.calvinklein.co.uk","www.calvinklein.com","www.calvinklein.us","www.carolinaherrera.com","www.chanel.com","www.creedfragrance.com","www.dior.com","www.dolcegabbana.com","www.franciskurkdjian.com","www.giorgioarmanibeauty-usa.com","www.givenchy.com","www.givenchybeauty.com","www.gucci.com","www.hugoboss.com","www.lattafa.com","www.manceraparfums.com","www.montaleparfums.com","www.montblanc.com","www.prada-beauty.com","www.prada.com","www.pradabeauty.com","www.rabanne.com","www.tomfordbeauty.com","www.versace.com","www.yslbeautyus.com"]);
@@ -17,9 +18,9 @@ function pairsFor(p){
  for(const s of p.sources)add(s.label.en,s.label.es);
  return pairs;
 }
-function translations(){const map={};for(const p of Object.values(data.pages))for(const [en,es] of pairsFor(p)){assert.ok(en&&es,'Missing bilingual pair');if(Object.hasOwn(map,en))assert.equal(map[en],es,'Conflicting Spanish translation for shared English text: '+en);map[en]=es;}return map;}
+function translations(){const map={};for(const p of Object.values(allPages))for(const [en,es] of pairsFor(p)){assert.ok(en&&es,'Missing bilingual pair');if(Object.hasOwn(map,en))assert.equal(map[en],es,'Conflicting Spanish translation for shared English text: '+en);map[en]=es;}return map;}
 function guide(base,slug){
- const p=data.pages[slug];assert.ok(p&&base,'Unknown brand template rewrite: '+slug);
+ const p=allPages[slug];assert.ok(p&&base,'Unknown brand template rewrite: '+slug);
  const out={...base,
   title:p.title.en,metaDescription:p.metaDescription.en,excerpt:p.metaDescription.en,breadcrumb:p.title.en,
   intro:[...p.intro.en],
@@ -72,11 +73,56 @@ function validate(){
  // New headings and FAQ questions must not collide with the other 115 legacy templates or existing guides.
  const all=require('../generate-citation-guides.cjs').loadLegacy();
  for(const [slug,g] of Object.entries(all)){
-  if(data.pages[slug])continue;
+  if(allPages[slug])continue;
   for(const item of g.items||[])assert.ok(!headings.has(item.name),'Heading collides with '+slug+': '+item.name);
   for(const f of g.faq||[])assert.ok(!questions.has(f.q),'FAQ collides with '+slug+': '+f.q);
  }
  return {pages:batchSlugs.length};
+}
+function validateLegacy(){
+ const routes=require('../spanish-route-map.json'),catalog=require('../../products.json');
+ const allowed=new Set(legacyData.officialHosts||[]);
+ assert.ok(legacySlugs.length>=1,'Legacy rewrite batches must contain pages');
+ const headings=new Map(),questions=new Map(),hashes=new Set(),rewrites=new Map();
+ for(const slug of legacySlugs){
+  const p=legacyData.pages[slug];assert.equal(p.slug,slug);
+  assert.ok(typeof routes['/guides/'+slug]==='string'&&routes['/guides/'+slug].startsWith('/es/guias/'),'Missing Spanish route: '+slug);
+  for(const field of ['title','metaDescription']){assert.ok(p[field].en&&p[field].es,slug+' '+field);assert.notEqual(p[field].en,p[field].es,slug+' '+field);assert.ok(!banned.test(p[field].en+p[field].es),slug+' '+field);}
+  assert.ok(p.intro.en.length>=2&&p.intro.en.length===p.intro.es.length,slug+' intro');
+  assert.ok(p.items.en.length>=6&&p.items.en.length===p.items.es.length,slug+' items');
+  assert.ok(p.faq.en.length>=5&&p.faq.en.length===p.faq.es.length,slug+' faq');
+  assert.ok(p.sources.length>=3,slug+' sources');
+  assert.ok(p.featuredSkus.length>=1,slug+' featuredSkus');
+  for(const id of p.featuredSkus)assert.ok(catalog.some(x=>String(x.id)===String(id)),'Unknown featured SKU '+id+' for '+slug);
+  for(const language of ['en','es']){
+   const text=[p.title[language],p.metaDescription[language],...p.intro[language],...p.items[language].flatMap(i=>[i.heading,i.paragraph]),...p.faq[language].flatMap(f=>[f.q,f.a]),...p.sources.map(s=>s.label[language])].join(' ');
+   assert.ok(wordCount(text)>=1200,slug+' '+language+' word count '+wordCount(text));
+   assert.ok(!/[–—]/.test(text),'Dash found in '+slug+' '+language);
+   assert.ok(!banned.test(text),'Unsupported claim in '+slug+' '+language);
+  }
+  for(const [i,it] of p.items.en.entries()){
+   assert.ok(it.heading&&it.paragraph&&p.items.es[i].heading&&p.items.es[i].paragraph,slug+' item '+i);
+   assert.ok(!headings.has(it.heading),'Shared heading: '+it.heading);headings.set(it.heading,slug);
+  }
+  for(const [i,f] of p.faq.en.entries()){
+   assert.ok(f.q&&f.a&&p.faq.es[i].q&&p.faq.es[i].a,slug+' faq '+i);
+   assert.ok(!questions.has(f.q),'Shared FAQ question: '+f.q);questions.set(f.q,slug);
+  }
+  for(const s of p.sources){
+   const url=new URL(s.url);assert.equal(url.protocol,'https:');assert.ok(allowed.has(url.hostname),'Non-official source '+url.hostname+' for '+slug);
+   assert.ok(s.label.en&&s.label.es,'Source label missing in '+slug);
+  }
+  rewrites.set(slug,1);
+ }
+ function checkPairs(){const map={};for(const p of Object.values(allPages))for(const [en,es] of pairsFor(p)){assert.ok(en&&es,'Missing bilingual pair');if(Object.hasOwn(map,en))assert.equal(map[en],es,'Conflicting Spanish translation for shared English text: '+en);map[en]=es;}return map;}
+ checkPairs();
+ const all=require('../generate-citation-guides.cjs').loadLegacy();
+ for(const [slug,g] of Object.entries(all)){
+  if(allPages[slug])continue;
+  for(const item of g.items||[])assert.ok(!headings.has(item.name),'Heading collides with '+slug+': '+item.name);
+  for(const f of g.faq||[])assert.ok(!questions.has(f.q),'FAQ collides with '+slug+': '+f.q);
+ }
+ return {pages:legacySlugs.length};
 }
 function renderAll(){
  const {load,slugs:audited,render}=require('../generate-citation-guides.cjs');
@@ -84,21 +130,21 @@ function renderAll(){
  const {page}=require('../generate-spanish-guide-pages.cjs');
  const catalog=JSON.parse(fs.readFileSync(path.join(root,'products.json'),'utf8'));
  const guides=load(),backups={},added=[];
- for(const slug of batchSlugs){
+ for(const slug of allSlugs){
   const base=guides[slug];assert.ok(base,'Missing brand template guide: '+slug);
-  backups[slug]=structuredClone(base);const next=guide(base,slug);for(const key of legacyMarkers)delete base[key];Object.assign(base,next);
+  backups[slug]={...base};const next=guide(base,slug);for(const key of legacyMarkers)delete base[key];Object.assign(base,next);
   if(!audited.includes(slug)){audited.push(slug);added.push(slug);}
  }
  try{
   const output={};
-  for(const slug of batchSlugs){
+  for(const slug of allSlugs){
    const g=guides[slug],r=record(g);
    output[slug]={en:render(g,catalog),es:page(r),record:r};
   }
   return output;
  }finally{
-  for(const slug of batchSlugs){const base=guides[slug];for(const key of Object.keys(base))delete base[key];Object.assign(base,backups[slug]);}
+  for(const slug of allSlugs){const base=guides[slug];for(const key of Object.keys(base))delete base[key];Object.assign(base,backups[slug]);}
   for(const slug of added){const i=audited.lastIndexOf(slug);if(i>=0)audited.splice(i,1);}
  }
 }
-module.exports={data,batchSlugs,translations,guide,validate,renderAll};
+module.exports={data,legacyData,batchSlugs,legacySlugs,allSlugs,allPages,translations,guide,validate,validateLegacy,renderAll};

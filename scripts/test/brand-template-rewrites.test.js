@@ -104,8 +104,8 @@ test('published Spanish lookup aliases match the rewritten standalone page',()=>
  }
 });
 test('brand rewrite predecessor retention restores exact built outputs and rejects unrelated changes',()=>{
- assert.equal(Object.keys(retention.evidence.guides).length,240);
- assert.equal(Object.values(retention.evidence.records.published).reduce((n,x)=>n+Object.keys(x).length,0),362);
+ assert.equal(Object.keys(retention.evidence.guides).length,448);
+ assert.equal(Object.values(retention.evidence.records.published).reduce((n,x)=>n+Object.keys(x).length,0),587);
  const pin=require('../../deliverables/buyer-roadmap-pairs-61-65/retention.json');
  for(const [file,row]of Object.entries(retention.evidence.guides)){
   const built=fs.readFileSync(path.join(root,'public',file),'utf8');
@@ -128,8 +128,11 @@ test('brand rewrite predecessor retention restores exact built outputs and rejec
    assert.throws(()=>retention.restoreShard('published',name,Buffer.from(JSON.stringify(missing)+'\n')),/outside exact approved projection/,name+' '+key);
   }
  }
- assert.equal(retention.restoreShard('published','00.json',Buffer.from('{}\n')).toString(),'{}\n');
- assert.equal(retention.restoreShard('source','a7.json',Buffer.from('{}\n')).toString(),'{}\n');
+ const emptyPub=Array.from({length:256},(_,i)=>i.toString(16).padStart(2,'0')+'.json').find(n=>!retention.evidence.records.published[n]);
+ const emptySrc=Array.from({length:256},(_,i)=>i.toString(16).padStart(2,'0')+'.json').find(n=>!retention.evidence.records.source[n]);
+ assert.ok(emptyPub&&emptySrc);
+ assert.equal(retention.restoreShard('published',emptyPub,Buffer.from('{}\n')).toString(),'{}\n');
+ assert.equal(retention.restoreShard('source',emptySrc,Buffer.from('{}\n')).toString(),'{}\n');
  const baselineFile='scripts/data/spanish-ranking-baseline.json',currentBaseline=fs.readFileSync(path.join(root,baselineFile),'utf8');
  const baselinePin=require('../data/brand-template-rewrite-baseline-advance.json');
  const preBrand=retention.restoreBaseline(baselineFile,currentBaseline);

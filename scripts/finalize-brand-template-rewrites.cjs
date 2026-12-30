@@ -2,7 +2,7 @@
 // Final source-owned projection for all Brand Topic Pages. Runs after every
 // historical article writer through the answer-first-pilot final stage.
 const fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom');
-const {batchSlugs,validate,renderAll,data}=require('./lib/brand-template-rewrites.cjs');
+const {batchSlugs,allSlugs,allPages,validate,validateLegacy,renderAll,data}=require('./lib/brand-template-rewrites.cjs');
 const routes=require('./spanish-route-map.json');
 const {inject}=require('./lib/brand-directory.cjs');
 const canonicalize=require('./canonicalize-internal-links.cjs');
@@ -56,11 +56,11 @@ function recordFromPage(html,base){
 }
 function escXml(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
 function updateListings(root){
- const pages=data.pages,result={hubPages:0,feedFiles:0,feedItems:0,llmsLinks:0};
+ const pages=allPages,result={hubPages:0,feedFiles:0,feedItems:0,llmsLinks:0};
  for(const [file,lang,target] of [['public/guide-content/index.html','en',s=>'/guides/'+s],['public/guide-content-es/index.html','es',s=>routes['/guides/'+s]]]){
   const pathName=path.join(root,file);if(!fs.existsSync(pathName))continue;const dom=new JSDOM(fs.readFileSync(pathName,'utf8'));let changed=false;try{
    const d=dom.window.document;
-   for(const slug of batchSlugs){
+   for(const slug of allSlugs){
     const p=pages[slug],href=target(slug),links=[...d.querySelectorAll('li[data-guide-card] a[href]')].filter(a=>a.getAttribute('href')===href);
     for(const a of links){const card=a.closest('li');a.textContent=p.title[lang];const desc=card.querySelector('p');if(desc)desc.textContent=p.metaDescription[lang];card.setAttribute('data-search',p.title[lang].toLowerCase()+' '+slug);changed=true;}
    }
@@ -68,36 +68,34 @@ function updateListings(root){
   }finally{dom.window.close();}
  }
  const hubDir=path.join(root,'public/hub-content');
+ const hubTitles=new Map();for(const slug of allSlugs){const p=pages[slug];hubTitles.set('/guides/'+slug,p.title.en);hubTitles.set(routes['/guides/'+slug],p.title.es);}
+ const escHtml=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
  if(fs.existsSync(hubDir))for(const name of fs.readdirSync(hubDir).filter(n=>n.endsWith('.html')).sort()){
-  const pathName=path.join(hubDir,name),raw=fs.readFileSync(pathName,'utf8');if(!batchSlugs.some(slug=>raw.includes('/guides/'+slug)||raw.includes(routes['/guides/'+slug])))continue;
-  const dom=new JSDOM(raw);let changed=false;try{const d=dom.window.document;for(const a of d.querySelectorAll('a[href]')){
-    const href=a.getAttribute('href');for(const slug of batchSlugs){const p=pages[slug];
-     if(href==='/guides/'+slug){a.textContent=p.title.en;changed=true;}
-     else if(href===routes['/guides/'+slug]){a.textContent=p.title.es;changed=true;}
-    }
-   }if(changed){fs.writeFileSync(pathName,dom.serialize());result.hubPages++;}}finally{dom.window.close();}
+  const pathName=path.join(hubDir,name),raw=fs.readFileSync(pathName,'utf8');
+  let changed=false;const next=raw.replace(/<a\b([^>]*href="([^"]+)"[^>]*)>([\s\S]*?)<\/a>/g,(all,attrs,href)=>{const title=hubTitles.get(href);if(title===undefined)return all;changed=true;return '<a'+attrs+'>'+escHtml(title)+'</a>';});
+  if(changed){fs.writeFileSync(pathName,next);result.hubPages++;}
  }
  for(const [file,lang,target] of [['public/guides-feed.xml','en',s=>'/guides/'+s],['public/guides-es-feed.xml','es',s=>routes['/guides/'+s]],['public/guides-es.xml','es',s=>routes['/guides/'+s]]]){
   const pathName=path.join(root,file);if(!fs.existsSync(pathName))continue;let xml=fs.readFileSync(pathName,'utf8'),changed=false;
-  for(const slug of batchSlugs){const p=pages[slug],url=BASE+target(slug);
+  for(const slug of allSlugs){const p=pages[slug],url=BASE+target(slug);
    xml=xml.replace(/<item>[\s\S]*?<\/item>/g,item=>{if(!item.includes('<guid isPermaLink="true">'+url+'</guid>')&&!item.includes('<link>'+url+'</link>'))return item;const next=item.replace(/<title>[\s\S]*?<\/title>/,'<title>'+escXml(p.title[lang])+'</title>').replace(/<description>[\s\S]*?<\/description>/,'<description>'+escXml(p.metaDescription[lang])+'</description>');if(next!==item){changed=true;result.feedItems++;}return next;});
   }
   if(changed){fs.writeFileSync(pathName,xml);result.feedFiles++;}
  }
  for(const file of ['public/llms.txt','public/llms-full.txt']){
   const pathName=path.join(root,file);if(!fs.existsSync(pathName))continue;let text=fs.readFileSync(pathName,'utf8'),changed=false;
-  for(const slug of batchSlugs){const p=pages[slug],url=BASE+'/guides/'+slug,escaped=url.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),re=new RegExp('- \\[[^\\]]*\\]\\('+escaped+'\\)','g');text=text.replace(re,()=>{changed=true;result.llmsLinks++;return '- ['+p.title.en+']('+url+')';});}
+  for(const slug of allSlugs){const p=pages[slug],url=BASE+'/guides/'+slug,escaped=url.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),re=new RegExp('- \\[[^\\]]*\\]\\('+escaped+'\\)','g');text=text.replace(re,()=>{changed=true;result.llmsLinks++;return '- ['+p.title.en+']('+url+')';});}
   if(changed)fs.writeFileSync(pathName,text);
  }
  return result;
 }
 function finalize(root=path.resolve(__dirname,'..')){
- validate();
+ validate();validateLegacy();
  const rendered=renderAll();
  const bridgeFile=path.join(root,'public/assets/curated-bridge.json');
  const bridgeAsset=fs.existsSync(bridgeFile)?JSON.parse(fs.readFileSync(bridgeFile,'utf8')):{};
  const out={};
- for(const slug of batchSlugs){
+ for(const slug of allSlugs){
   const existingEn=fs.readFileSync(path.join(root,'public','guide-content',slug+'.html'),'utf8');
   const existingEs=fs.readFileSync(path.join(root,'public','guide-content-es',slug+'.html'),'utf8');
   const en=applySitePipeline(rewritePage(existingEn,rendered[slug].en,bridgeAsset.en||'','en'),slug);
@@ -112,7 +110,7 @@ function finalize(root=path.resolve(__dirname,'..')){
   const input=fs.readFileSync(file,'utf8'),bucket=JSON.parse(input);let dirty=false;
   for(const key of Object.keys(bucket)){
    const current=bucket[key],slug=String(current?.englishPath||'').startsWith('/guides/')?current.englishPath.slice('/guides/'.length):null;
-   if(!slug||!batchSlugs.includes(slug))continue;
+   if(!slug||!allSlugs.includes(slug))continue;
    Object.assign(current,recordFromPage(out[slug],current));dirty=true;records++;
   }
   if(dirty){fs.writeFileSync(file,JSON.stringify(bucket)+'\n');shards++;}
@@ -124,14 +122,14 @@ function finalize(root=path.resolve(__dirname,'..')){
   for(const record of Object.values(bucket)){
    if(typeof record?.html!=='string'||!record.html.includes('data-consolidated-93-95'))continue;
    const html=record.html.replace(/<section data-consolidated-93-95[\s\S]*?<\/section>/g,section=>section.replace(/<a\b([^>]*href="([^"]+)"[^>]*)>[\s\S]*?<\/a>/g,(all,attrs,href)=>{
-    const slug=batchSlugs.find(s=>routes['/guides/'+s]===href);
-    return slug?all.replace(/>[\s\S]*<\/a>$/, '>'+escXml(data.pages[slug].title.es)+'</a>'):all;
+    const slug=allSlugs.find(s=>routes['/guides/'+s]===href);
+    return slug?all.replace(/>[\s\S]*<\/a>$/, '>'+escXml(allPages[slug].title.es)+'</a>'):all;
    }));
    if(html!==record.html){record.html=html;dirty=true;consolidated++;}
   }
   if(dirty)fs.writeFileSync(file,JSON.stringify(bucket)+'\n');
  }
  const listings=updateListings(root);
- return {scope:'Brand Topic Pages, generated public projections only',pages:batchSlugs.length,spanishShardsUpdated:shards,spanishLookupRecordsUpdated:records,spanishConsolidatedLinksUpdated:consolidated,listings};
+ return {scope:'Brand Topic Pages and legacy guide templates, generated public projections only',pages:allSlugs.length,spanishShardsUpdated:shards,spanishLookupRecordsUpdated:records,spanishConsolidatedLinksUpdated:consolidated,listings};
 }
 module.exports={finalize,rewritePage,applySitePipeline,recordFromPage,updateListings};if(require.main===module)console.log(JSON.stringify(finalize()));
