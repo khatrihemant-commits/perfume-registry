@@ -41,7 +41,8 @@ function aiParity(dir,inventory,data){
  const manifests=['ai-catalog.json','.well-known/ai-catalog.json','.well-known/ard.json'];
  if(fs.readFileSync(path.join(dir,manifests[0]),'utf8')!==fs.readFileSync(path.join(dir,manifests[1]),'utf8'))errors.push('AI catalog mirrors differ');
  const resources=new Set(['/feed.xml','/feed-es.xml','/guides-feed.xml','/guides-es-feed.xml','/ai','/products.json','/ai-catalog.json','/.well-known/ai-catalog.json','/.well-known/ard.json','/llms.txt','/llms-full.txt','/sitemap.xml','/sitemap-es.xml','/robots.txt','/catalog/page/1','/wishlist','/track-order'].map(p=>origin+p));
- let links=0;for(const file of ['llms.txt','llms-full.txt',...manifests]){const content=fs.readFileSync(path.join(dir,file),'utf8');for(const m of content.matchAll(/https:\/\/(?:www\.)?perfumeregistry\.com[^\s<>"`|)\]]*/g)){const url=new URL(m[0].replace(/[.,;]+$/,'')).href;links++;if(!inventory.has(url)&&!resources.has(url))errors.push(file+': stale resource '+url);}}
+ const liveProducts=new Set(catalog.flatMap(p=>[origin+'/products/'+p.slug,origin+'/es/productos/'+p.slug]));
+ let links=0;for(const file of ['llms.txt','llms-full.txt',...manifests]){const content=fs.readFileSync(path.join(dir,file),'utf8');for(const m of content.matchAll(/https:\/\/(?:www\.)?perfumeregistry\.com[^\s<>"`|)\]]*/g)){const url=new URL(m[0].replace(/[.,;]+$/,'')).href;links++;if(!inventory.has(url)&&!resources.has(url)&&!liveProducts.has(url))errors.push(file+': stale resource '+url);}}
  for(const text of [summary,full])for(const b of data.brands)for(const p of [b.path,data.routes[b.path]])if(!text.includes(origin+p))errors.push('Missing AI brand hub: '+p);
  return {errors,links,products:catalog.length,fullCatalogRows:rows.length,supportedBrandPairs:data.brands.length,nonindexableUtilityResources:['/wishlist','/track-order'],scope:'Resource URLs may be intentionally noindex; they are not indexable product/brand canonicals.'};
 }

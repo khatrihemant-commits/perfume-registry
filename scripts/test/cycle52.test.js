@@ -1,15 +1,17 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{JSDOM}=require('jsdom');
 const paa=require('../lib/brand-paa.cjs'),selection=require('../lib/brand-selection-path.cjs'),snapshot=require('../lib/brand-catalog-snapshot.cjs');
-const read=p=>fs.readFileSync(p,'utf8'),facts=require('../../assets/brand-paa-facts.json'),snapshots=require('../../assets/brand-paa-snapshots.json'),catalog=require('../../products.json');
-
-test('Cycle52 every localized shortlist links unique actual brand records with exact price, size and condition evidence',()=>{
+const read=p=>fs.readFileSync(p,'utf8'),facts=require('../../assets/brand-paa-facts.json'),snapshots=require('../../assets/brand-paa-snapshots.json'),catalog=require('../../products.json'),routes=require('../spanish-route-map.json');
+test('Cycle52 every localized shortlist links unique actual brand records, or the brand hub when no orderable line matches, with exact price, size and condition evidence',()=>{
  let checked=0;for(const [slug,f]of Object.entries(facts)){
-  const expected=selection.choices(f);assert.ok(expected.length>=1&&expected.length<=3);assert.equal(new Set(expected.map(p=>p.id)).size,expected.length);
-  for(const es of [false,true]){const dom=new JSDOM(snapshots[slug][es?'es':'en']);try{const d=dom.window.document,section=d.querySelector('[data-brand-selection-path]'),rows=[...section.querySelectorAll('[data-brand-selection-id]')];assert.deepEqual(rows.map(el=>el.dataset.brandSelectionId),expected.map(p=>p.id));assert.ok(section.textContent.includes(f.name));assert.doesNotMatch(section.textContent,paa.prohibited);assert.doesNotMatch(section.textContent,/US fragrance discounters|no expired|batch.code|factory sealed|best price|guaranteed savings/i);assert.match(section.textContent,es?/no recomendaciones con existencias verificadas/:/not verified in-stock recommendations/);assert.equal(d.querySelectorAll('table tr').length,5);assert.equal(d.querySelectorAll('script').length,0);
-   rows.forEach((row,i)=>{const p=expected[i],actual=catalog.find(r=>String(r.id)===p.id);assert.ok(actual);assert.equal(actual.slug,p.slug);assert.equal(row.querySelector('a').textContent,p.title);assert.ok(row.querySelector('a').getAttribute('href').startsWith(es?'/es/productos/':'/products/'));assert.ok(row.textContent.includes(p.price.toFixed(2)));assert.ok(row.textContent.includes(p.size));
-    const labels=es?{inStock:'existencias indicadas explícitamente',outOfStock:'ficha marcada como agotada',other:'otro estado de disponibilidad',unknown:'disponibilidad sin verificar'}:{inStock:'explicitly in stock',outOfStock:'explicitly out of stock',other:'other availability status',unknown:'availability unverified'};
-    assert.equal(p.stock,paa.stockEvidence(actual),p.id+' stock evidence');assert.ok(row.textContent.includes(labels[p.stock]),p.id+' availability label');});checked++;
+  const expected=selection.choices(f);assert.ok(expected.length<=3);assert.equal(new Set(expected.map(p=>p.id)).size,expected.length);
+  for(const es of [false,true]){const dom=new JSDOM(snapshots[slug][es?'es':'en']);try{const d=dom.window.document,section=d.querySelector('[data-brand-selection-path]'),rows=[...section.querySelectorAll('[data-brand-selection-id]')];assert.ok(section.textContent.includes(f.name));assert.doesNotMatch(section.textContent,paa.prohibited);assert.doesNotMatch(section.textContent,/US fragrance discounters|no expired|batch.code|factory sealed|best price|guaranteed savings/i);assert.match(section.textContent,es?/no recomendaciones con existencias verificadas/:/not verified in-stock recommendations/);assert.equal(d.querySelectorAll('table tr').length,5);assert.equal(d.querySelectorAll('script').length,0);
+   if(!expected.length){const enHub='/brand/'+slug,hub=es?(routes[enHub]||'/es/marca/'+slug):enHub;assert.equal(rows.length,1,slug+' hub fallback row');assert.equal(rows[0].dataset.brandSelectionId,'hub-'+slug);assert.equal(rows[0].querySelector('a').getAttribute('href'),hub);}
+   else{assert.deepEqual(rows.map(el=>el.dataset.brandSelectionId),expected.map(p=>p.id));
+    rows.forEach((row,i)=>{const p=expected[i],actual=catalog.find(r=>String(r.id)===p.id);assert.ok(actual);assert.equal(actual.slug,p.slug);assert.equal(row.querySelector('a').textContent,p.title);assert.ok(row.querySelector('a').getAttribute('href').startsWith(es?'/es/productos/':'/products/'));assert.ok(row.textContent.includes(p.price.toFixed(2)));assert.ok(row.textContent.includes(p.size));
+     const labels=es?{inStock:'existencias indicadas explícitamente',outOfStock:'ficha marcada como agotada',other:'otro estado de disponibilidad',unknown:'disponibilidad sin verificar'}:{inStock:'explicitly in stock',outOfStock:'explicitly out of stock',other:'other availability status',unknown:'availability unverified'};
+     assert.equal(p.stock,paa.stockEvidence(actual),p.id+' stock evidence');assert.ok(row.textContent.includes(labels[p.stock]),p.id+' availability label');});}
+   checked++;
   }finally{dom.window.close();}}
  }assert.equal(checked,282);
 });
