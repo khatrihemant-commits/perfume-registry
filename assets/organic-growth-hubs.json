@@ -199,37 +199,14 @@
     "title": "French Avenue perfume | Sizes and formats",
     "description": "Compare French Avenue perfume by size, concentration and packaging. Check exact SKU, current price, shipping and tax before buying.",
     "heading": "French Avenue perfume",
-    "html": "<nav data-organic-growth aria-label=\"Check before buying\"><h2>Compare listings and plan your order</h2><p>Compare exact edition, concentration, literal size and packaging for each listing. These examples are not a ranking or a scent similarity test. Confirm current price and availability before ordering.</p><ul><li><a href=\"/products/french-avenue-liquid-brun-eau-de-parfum-spray-3-4-oz\">French Avenue Liquid Brun Eau De Parfum Spray 3.4 oz · SKU 567870</a></li><li><a href=\"/products/french-avenue-liquid-brun-extrait-de-parfum-spray-limited-edition-5-07-oz\">French Avenue Liquid Brun Extrait De Parfum Spray (Limited Edition) 5.07 oz · SKU 572674</a></li><li><a href=\"/guides/birthday-holiday-perfume-gift-format-check\">Birthday and holiday perfume gifts: verify the format</a></li><li><a href=\"/discover/curated-delivered-under-50\">Delivered budget collection</a></li><li><a href=\"/shipping-and-returns\">Shipping and unopened returns</a></li></ul><p>Scent profiles in merchant descriptions are attributed to the merchant, not independently tested. For similar fragrance research, compare edition and format first; equivalence is not guaranteed.</p></nav>",
+    "html": "<nav data-organic-growth aria-label=\"Check before buying\"><h2>Compare listings and plan your order</h2><p>Compare exact edition, concentration, literal size and packaging for each listing. These examples are not a ranking or a scent similarity test. Confirm current price and availability before ordering.</p><ul><li><a href=\"/guides/birthday-holiday-perfume-gift-format-check\">Birthday and holiday perfume gifts: verify the format</a></li><li><a href=\"/discover/curated-delivered-under-50\">Delivered budget collection</a></li><li><a href=\"/shipping-and-returns\">Shipping and unopened returns</a></li></ul><p>Scent profiles in merchant descriptions are attributed to the merchant, not independently tested. For similar fragrance research, compare edition and format first; equivalence is not guaranteed.</p></nav>",
     "schema": {
       "@context": "https://schema.org",
       "@type": "ItemList",
       "name": "French Avenue perfume · listing examples",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "url": "https://www.perfumeregistry.com/products/french-avenue-liquid-brun-eau-de-parfum-spray-3-4-oz",
-          "name": "French Avenue Liquid Brun Eau De Parfum Spray 3.4 oz · SKU 567870"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "url": "https://www.perfumeregistry.com/products/french-avenue-liquid-brun-extrait-de-parfum-spray-limited-edition-5-07-oz",
-          "name": "French Avenue Liquid Brun Extrait De Parfum Spray (Limited Edition) 5.07 oz · SKU 572674"
-        }
-      ]
+      "itemListElement": []
     },
     "links": [
-      {
-        "href": "/products/french-avenue-liquid-brun-eau-de-parfum-spray-3-4-oz",
-        "label": "French Avenue Liquid Brun Eau De Parfum Spray 3.4 oz · SKU 567870",
-        "sku": "567870"
-      },
-      {
-        "href": "/products/french-avenue-liquid-brun-extrait-de-parfum-spray-limited-edition-5-07-oz",
-        "label": "French Avenue Liquid Brun Extrait De Parfum Spray (Limited Edition) 5.07 oz · SKU 572674",
-        "sku": "572674"
-      },
       {
         "href": "/guides/birthday-holiday-perfume-gift-format-check",
         "label": "Birthday and holiday perfume gifts: verify the format"
@@ -248,37 +225,14 @@
     "title": "Perfumes French Avenue | Tamaños y formatos",
     "description": "Compara Perfumes French Avenue por tamaño, concentración y embalaje. Revisa el SKU, precio actual, envío e impuestos antes de comprar.",
     "heading": "Perfumes French Avenue",
-    "html": "<nav data-organic-growth aria-label=\"Comprobar antes de comprar\"><h2>Compara fichas y prepara tu pedido</h2><p>Compara edición exacta, concentración, tamaño literal y embalaje de cada ficha. Los ejemplos no son una clasificación ni una prueba de similitud de aroma. Confirma precio y disponibilidad antes de pedir.</p><ul><li><a href=\"/es/productos/french-avenue-liquid-brun-eau-de-parfum-spray-3-4-oz\">French Avenue Liquid Brun Eau De Parfum Spray 3.4 oz · SKU 567870</a></li><li><a href=\"/es/productos/french-avenue-liquid-brun-extrait-de-parfum-spray-limited-edition-5-07-oz\">French Avenue Liquid Brun Extrait De Parfum Spray (Limited Edition) 5.07 oz · SKU 572674</a></li><li><a href=\"/es/guias/regalo-perfume-cumpleanos-fiestas-revisar-formato\">Perfumes para cumpleaños y fiestas: verifica el formato</a></li><li><a href=\"/es/descubrir/curated-delivered-under-50\">Presupuesto con envío</a></li><li><a href=\"/es/envios-y-devoluciones\">Envíos y devoluciones sin abrir</a></li></ul><p>Los perfiles aromáticos de las descripciones comerciales se atribuyen al comerciante; no son pruebas independientes. Para buscar parecidos a una fragancia, compara primero edición y formato: no se garantiza equivalencia.</p></nav>",
+    "html": "<nav data-organic-growth aria-label=\"Comprobar antes de comprar\"><h2>Compara fichas y prepara tu pedido</h2><p>Compara edición exacta, concentración, tamaño literal y embalaje de cada ficha. Los ejemplos no son una clasificación ni una prueba de similitud de aroma. Confirma precio y disponibilidad antes de pedir.</p><ul><li><a href=\"/es/guias/regalo-perfume-cumpleanos-fiestas-revisar-formato\">Perfumes para cumpleaños y fiestas: verifica el formato</a></li><li><a href=\"/es/descubrir/curated-delivered-under-50\">Presupuesto con envío</a></li><li><a href=\"/es/envios-y-devoluciones\">Envíos y devoluciones sin abrir</a></li></ul><p>Los perfiles aromáticos de las descripciones comerciales se atribuyen al comerciante; no son pruebas independientes. Para buscar parecidos a una fragancia, compara primero edición y formato: no se garantiza equivalencia.</p></nav>",
     "schema": {
       "@context": "https://schema.org",
       "@type": "ItemList",
       "name": "Perfumes French Avenue · ejemplos de fichas",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "url": "https://www.perfumeregistry.com/es/productos/french-avenue-liquid-brun-eau-de-parfum-spray-3-4-oz",
-          "name": "French Avenue Liquid Brun Eau De Parfum Spray 3.4 oz · SKU 567870"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "url": "https://www.perfumeregistry.com/es/productos/french-avenue-liquid-brun-extrait-de-parfum-spray-limited-edition-5-07-oz",
-          "name": "French Avenue Liquid Brun Extrait De Parfum Spray (Limited Edition) 5.07 oz · SKU 572674"
-        }
-      ]
+      "itemListElement": []
     },
     "links": [
-      {
-        "href": "/es/productos/french-avenue-liquid-brun-eau-de-parfum-spray-3-4-oz",
-        "label": "French Avenue Liquid Brun Eau De Parfum Spray 3.4 oz · SKU 567870",
-        "sku": "567870"
-      },
-      {
-        "href": "/es/productos/french-avenue-liquid-brun-extrait-de-parfum-spray-limited-edition-5-07-oz",
-        "label": "French Avenue Liquid Brun Extrait De Parfum Spray (Limited Edition) 5.07 oz · SKU 572674",
-        "sku": "572674"
-      },
       {
         "href": "/es/guias/regalo-perfume-cumpleanos-fiestas-revisar-formato",
         "label": "Perfumes para cumpleaños y fiestas: verifica el formato"
@@ -297,37 +251,14 @@
     "title": "Khadlaj perfume | Sizes and formats",
     "description": "Compare Khadlaj perfume by size, concentration and packaging. Check exact SKU, current price, shipping and tax before buying.",
     "heading": "Khadlaj perfume",
-    "html": "<nav data-organic-growth aria-label=\"Check before buying\"><h2>Compare listings and plan your order</h2><p>Compare exact edition, concentration, literal size and packaging for each listing. These examples are not a ranking or a scent similarity test. Confirm current price and availability before ordering.</p><ul><li><a href=\"/products/khadlaj-shiyaaka-gold-eau-de-parfum-spray-3-4-oz\">Khadlaj Shiyaaka Gold Eau De Parfum Spray 3.4 oz · SKU 565710</a></li><li><a href=\"/products/khadlaj-shiyaaka-white-eau-de-parfum-spray-3-4-oz\">Khadlaj Shiyaaka White Eau De Parfum Spray 3.4 oz · SKU 565711</a></li><li><a href=\"/guides/starter-perfume-bottle-delivered-budget-check\">Your first perfume bottle: a delivered budget checklist</a></li><li><a href=\"/discover/curated-delivered-under-50\">Delivered budget collection</a></li><li><a href=\"/shipping-and-returns\">Shipping and unopened returns</a></li></ul><p>Scent profiles in merchant descriptions are attributed to the merchant, not independently tested. For similar fragrance research, compare edition and format first; equivalence is not guaranteed.</p></nav>",
+    "html": "<nav data-organic-growth aria-label=\"Check before buying\"><h2>Compare listings and plan your order</h2><p>Compare exact edition, concentration, literal size and packaging for each listing. These examples are not a ranking or a scent similarity test. Confirm current price and availability before ordering.</p><ul><li><a href=\"/guides/starter-perfume-bottle-delivered-budget-check\">Your first perfume bottle: a delivered budget checklist</a></li><li><a href=\"/discover/curated-delivered-under-50\">Delivered budget collection</a></li><li><a href=\"/shipping-and-returns\">Shipping and unopened returns</a></li></ul><p>Scent profiles in merchant descriptions are attributed to the merchant, not independently tested. For similar fragrance research, compare edition and format first; equivalence is not guaranteed.</p></nav>",
     "schema": {
       "@context": "https://schema.org",
       "@type": "ItemList",
       "name": "Khadlaj perfume · listing examples",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "url": "https://www.perfumeregistry.com/products/khadlaj-shiyaaka-gold-eau-de-parfum-spray-3-4-oz",
-          "name": "Khadlaj Shiyaaka Gold Eau De Parfum Spray 3.4 oz · SKU 565710"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "url": "https://www.perfumeregistry.com/products/khadlaj-shiyaaka-white-eau-de-parfum-spray-3-4-oz",
-          "name": "Khadlaj Shiyaaka White Eau De Parfum Spray 3.4 oz · SKU 565711"
-        }
-      ]
+      "itemListElement": []
     },
     "links": [
-      {
-        "href": "/products/khadlaj-shiyaaka-gold-eau-de-parfum-spray-3-4-oz",
-        "label": "Khadlaj Shiyaaka Gold Eau De Parfum Spray 3.4 oz · SKU 565710",
-        "sku": "565710"
-      },
-      {
-        "href": "/products/khadlaj-shiyaaka-white-eau-de-parfum-spray-3-4-oz",
-        "label": "Khadlaj Shiyaaka White Eau De Parfum Spray 3.4 oz · SKU 565711",
-        "sku": "565711"
-      },
       {
         "href": "/guides/starter-perfume-bottle-delivered-budget-check",
         "label": "Your first perfume bottle: a delivered budget checklist"
@@ -346,37 +277,14 @@
     "title": "Perfumes Khadlaj | Tamaños y formatos",
     "description": "Compara Perfumes Khadlaj por tamaño, concentración y embalaje. Revisa el SKU, precio actual, envío e impuestos antes de comprar.",
     "heading": "Perfumes Khadlaj",
-    "html": "<nav data-organic-growth aria-label=\"Comprobar antes de comprar\"><h2>Compara fichas y prepara tu pedido</h2><p>Compara edición exacta, concentración, tamaño literal y embalaje de cada ficha. Los ejemplos no son una clasificación ni una prueba de similitud de aroma. Confirma precio y disponibilidad antes de pedir.</p><ul><li><a href=\"/es/productos/khadlaj-shiyaaka-gold-eau-de-parfum-spray-3-4-oz\">Khadlaj Shiyaaka Gold Eau De Parfum Spray 3.4 oz · SKU 565710</a></li><li><a href=\"/es/productos/khadlaj-shiyaaka-white-eau-de-parfum-spray-3-4-oz\">Khadlaj Shiyaaka White Eau De Parfum Spray 3.4 oz · SKU 565711</a></li><li><a href=\"/es/guias/primer-frasco-perfume-presupuesto-con-envio\">Tu primer frasco de perfume: presupuesto con envío</a></li><li><a href=\"/es/descubrir/curated-delivered-under-50\">Presupuesto con envío</a></li><li><a href=\"/es/envios-y-devoluciones\">Envíos y devoluciones sin abrir</a></li></ul><p>Los perfiles aromáticos de las descripciones comerciales se atribuyen al comerciante; no son pruebas independientes. Para buscar parecidos a una fragancia, compara primero edición y formato: no se garantiza equivalencia.</p></nav>",
+    "html": "<nav data-organic-growth aria-label=\"Comprobar antes de comprar\"><h2>Compara fichas y prepara tu pedido</h2><p>Compara edición exacta, concentración, tamaño literal y embalaje de cada ficha. Los ejemplos no son una clasificación ni una prueba de similitud de aroma. Confirma precio y disponibilidad antes de pedir.</p><ul><li><a href=\"/es/guias/primer-frasco-perfume-presupuesto-con-envio\">Tu primer frasco de perfume: presupuesto con envío</a></li><li><a href=\"/es/descubrir/curated-delivered-under-50\">Presupuesto con envío</a></li><li><a href=\"/es/envios-y-devoluciones\">Envíos y devoluciones sin abrir</a></li></ul><p>Los perfiles aromáticos de las descripciones comerciales se atribuyen al comerciante; no son pruebas independientes. Para buscar parecidos a una fragancia, compara primero edición y formato: no se garantiza equivalencia.</p></nav>",
     "schema": {
       "@context": "https://schema.org",
       "@type": "ItemList",
       "name": "Perfumes Khadlaj · ejemplos de fichas",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "url": "https://www.perfumeregistry.com/es/productos/khadlaj-shiyaaka-gold-eau-de-parfum-spray-3-4-oz",
-          "name": "Khadlaj Shiyaaka Gold Eau De Parfum Spray 3.4 oz · SKU 565710"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "url": "https://www.perfumeregistry.com/es/productos/khadlaj-shiyaaka-white-eau-de-parfum-spray-3-4-oz",
-          "name": "Khadlaj Shiyaaka White Eau De Parfum Spray 3.4 oz · SKU 565711"
-        }
-      ]
+      "itemListElement": []
     },
     "links": [
-      {
-        "href": "/es/productos/khadlaj-shiyaaka-gold-eau-de-parfum-spray-3-4-oz",
-        "label": "Khadlaj Shiyaaka Gold Eau De Parfum Spray 3.4 oz · SKU 565710",
-        "sku": "565710"
-      },
-      {
-        "href": "/es/productos/khadlaj-shiyaaka-white-eau-de-parfum-spray-3-4-oz",
-        "label": "Khadlaj Shiyaaka White Eau De Parfum Spray 3.4 oz · SKU 565711",
-        "sku": "565711"
-      },
       {
         "href": "/es/guias/primer-frasco-perfume-presupuesto-con-envio",
         "label": "Tu primer frasco de perfume: presupuesto con envío"
@@ -395,37 +303,14 @@
     "title": "Arabiyat Prestige perfume | Sizes and formats",
     "description": "Compare Arabiyat Prestige perfume by size, concentration and packaging. Check exact SKU, current price, shipping and tax before buying.",
     "heading": "Arabiyat Prestige perfume",
-    "html": "<nav data-organic-growth aria-label=\"Check before buying\"><h2>Compare listings and plan your order</h2><p>Compare exact edition, concentration, literal size and packaging for each listing. These examples are not a ranking or a scent similarity test. Confirm current price and availability before ordering.</p><ul><li><a href=\"/products/arabiyat-prestige-lady-way-eau-de-parfum-spray-3-4-oz\">Arabiyat Prestige Lady Way Eau De Parfum Spray 3.4 oz · SKU 561667</a></li><li><a href=\"/products/arabiyat-prestige-floret-eau-de-parfum-spray-3-4-oz\">Arabiyat Prestige Floret Eau De Parfum Spray 3.4 oz · SKU 561668</a></li><li><a href=\"/guides/birthday-holiday-perfume-gift-format-check\">Birthday and holiday perfume gifts: verify the format</a></li><li><a href=\"/discover/curated-delivered-under-50\">Delivered budget collection</a></li><li><a href=\"/shipping-and-returns\">Shipping and unopened returns</a></li></ul><p>Scent profiles in merchant descriptions are attributed to the merchant, not independently tested. For similar fragrance research, compare edition and format first; equivalence is not guaranteed.</p></nav>",
+    "html": "<nav data-organic-growth aria-label=\"Check before buying\"><h2>Compare listings and plan your order</h2><p>Compare exact edition, concentration, literal size and packaging for each listing. These examples are not a ranking or a scent similarity test. Confirm current price and availability before ordering.</p><ul><li><a href=\"/guides/birthday-holiday-perfume-gift-format-check\">Birthday and holiday perfume gifts: verify the format</a></li><li><a href=\"/discover/curated-delivered-under-50\">Delivered budget collection</a></li><li><a href=\"/shipping-and-returns\">Shipping and unopened returns</a></li></ul><p>Scent profiles in merchant descriptions are attributed to the merchant, not independently tested. For similar fragrance research, compare edition and format first; equivalence is not guaranteed.</p></nav>",
     "schema": {
       "@context": "https://schema.org",
       "@type": "ItemList",
       "name": "Arabiyat Prestige perfume · listing examples",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "url": "https://www.perfumeregistry.com/products/arabiyat-prestige-lady-way-eau-de-parfum-spray-3-4-oz",
-          "name": "Arabiyat Prestige Lady Way Eau De Parfum Spray 3.4 oz · SKU 561667"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "url": "https://www.perfumeregistry.com/products/arabiyat-prestige-floret-eau-de-parfum-spray-3-4-oz",
-          "name": "Arabiyat Prestige Floret Eau De Parfum Spray 3.4 oz · SKU 561668"
-        }
-      ]
+      "itemListElement": []
     },
     "links": [
-      {
-        "href": "/products/arabiyat-prestige-lady-way-eau-de-parfum-spray-3-4-oz",
-        "label": "Arabiyat Prestige Lady Way Eau De Parfum Spray 3.4 oz · SKU 561667",
-        "sku": "561667"
-      },
-      {
-        "href": "/products/arabiyat-prestige-floret-eau-de-parfum-spray-3-4-oz",
-        "label": "Arabiyat Prestige Floret Eau De Parfum Spray 3.4 oz · SKU 561668",
-        "sku": "561668"
-      },
       {
         "href": "/guides/birthday-holiday-perfume-gift-format-check",
         "label": "Birthday and holiday perfume gifts: verify the format"
@@ -444,37 +329,14 @@
     "title": "Perfumes Arabiyat Prestige | Tamaños y formatos",
     "description": "Compara Perfumes Arabiyat Prestige por tamaño, concentración y embalaje. Revisa el SKU, precio actual, envío e impuestos antes de comprar.",
     "heading": "Perfumes Arabiyat Prestige",
-    "html": "<nav data-organic-growth aria-label=\"Comprobar antes de comprar\"><h2>Compara fichas y prepara tu pedido</h2><p>Compara edición exacta, concentración, tamaño literal y embalaje de cada ficha. Los ejemplos no son una clasificación ni una prueba de similitud de aroma. Confirma precio y disponibilidad antes de pedir.</p><ul><li><a href=\"/es/productos/arabiyat-prestige-lady-way-eau-de-parfum-spray-3-4-oz\">Arabiyat Prestige Lady Way Eau De Parfum Spray 3.4 oz · SKU 561667</a></li><li><a href=\"/es/productos/arabiyat-prestige-floret-eau-de-parfum-spray-3-4-oz\">Arabiyat Prestige Floret Eau De Parfum Spray 3.4 oz · SKU 561668</a></li><li><a href=\"/es/guias/regalo-perfume-cumpleanos-fiestas-revisar-formato\">Perfumes para cumpleaños y fiestas: verifica el formato</a></li><li><a href=\"/es/descubrir/curated-delivered-under-50\">Presupuesto con envío</a></li><li><a href=\"/es/envios-y-devoluciones\">Envíos y devoluciones sin abrir</a></li></ul><p>Los perfiles aromáticos de las descripciones comerciales se atribuyen al comerciante; no son pruebas independientes. Para buscar parecidos a una fragancia, compara primero edición y formato: no se garantiza equivalencia.</p></nav>",
+    "html": "<nav data-organic-growth aria-label=\"Comprobar antes de comprar\"><h2>Compara fichas y prepara tu pedido</h2><p>Compara edición exacta, concentración, tamaño literal y embalaje de cada ficha. Los ejemplos no son una clasificación ni una prueba de similitud de aroma. Confirma precio y disponibilidad antes de pedir.</p><ul><li><a href=\"/es/guias/regalo-perfume-cumpleanos-fiestas-revisar-formato\">Perfumes para cumpleaños y fiestas: verifica el formato</a></li><li><a href=\"/es/descubrir/curated-delivered-under-50\">Presupuesto con envío</a></li><li><a href=\"/es/envios-y-devoluciones\">Envíos y devoluciones sin abrir</a></li></ul><p>Los perfiles aromáticos de las descripciones comerciales se atribuyen al comerciante; no son pruebas independientes. Para buscar parecidos a una fragancia, compara primero edición y formato: no se garantiza equivalencia.</p></nav>",
     "schema": {
       "@context": "https://schema.org",
       "@type": "ItemList",
       "name": "Perfumes Arabiyat Prestige · ejemplos de fichas",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "url": "https://www.perfumeregistry.com/es/productos/arabiyat-prestige-lady-way-eau-de-parfum-spray-3-4-oz",
-          "name": "Arabiyat Prestige Lady Way Eau De Parfum Spray 3.4 oz · SKU 561667"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "url": "https://www.perfumeregistry.com/es/productos/arabiyat-prestige-floret-eau-de-parfum-spray-3-4-oz",
-          "name": "Arabiyat Prestige Floret Eau De Parfum Spray 3.4 oz · SKU 561668"
-        }
-      ]
+      "itemListElement": []
     },
     "links": [
-      {
-        "href": "/es/productos/arabiyat-prestige-lady-way-eau-de-parfum-spray-3-4-oz",
-        "label": "Arabiyat Prestige Lady Way Eau De Parfum Spray 3.4 oz · SKU 561667",
-        "sku": "561667"
-      },
-      {
-        "href": "/es/productos/arabiyat-prestige-floret-eau-de-parfum-spray-3-4-oz",
-        "label": "Arabiyat Prestige Floret Eau De Parfum Spray 3.4 oz · SKU 561668",
-        "sku": "561668"
-      },
       {
         "href": "/es/guias/regalo-perfume-cumpleanos-fiestas-revisar-formato",
         "label": "Perfumes para cumpleaños y fiestas: verifica el formato"
@@ -588,28 +450,28 @@
     ]
   },
   "/brand/yves-saint-laurent": {
-    "title": "YSL perfume and Libre Intense | Sizes and formats",
-    "description": "Compare YSL perfume and Libre Intense by size, concentration and packaging. Check exact SKU, current price, shipping and tax before buying.",
-    "heading": "YSL perfume and Libre Intense",
-    "html": "<nav data-organic-growth aria-label=\"Check before buying\"><h2>Compare listings and plan your order</h2><p>Compare exact edition, concentration, literal size and packaging for each listing. These examples are not a ranking or a scent similarity test. Confirm current price and availability before ordering.</p><ul><li><a href=\"/products/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz\">Yves Saint Laurent Libre Intense Eau De Parfum Intense Spray 3 oz · SKU 566342</a></li><li><a href=\"/guides/perfume-oz-ml-literal-size-check\">Perfume oz and mL: read the exact size before comparing</a></li><li><a href=\"/discover/curated-delivered-under-50\">Delivered budget collection</a></li><li><a href=\"/shipping-and-returns\">Shipping and unopened returns</a></li></ul><p>Scent profiles in merchant descriptions are attributed to the merchant, not independently tested. For similar fragrance research, compare edition and format first; equivalence is not guaranteed.</p></nav>",
+    "title": "YSL perfume and Libre | Sizes and formats",
+    "description": "Compare YSL perfume and Libre by size, concentration and packaging. Check exact SKU, current price, shipping and tax before buying.",
+    "heading": "YSL perfume and Libre",
+    "html": "<nav data-organic-growth aria-label=\"Check before buying\"><h2>Compare listings and plan your order</h2><p>Compare exact edition, concentration, literal size and packaging for each listing. These examples are not a ranking or a scent similarity test. Confirm current price and availability before ordering.</p><ul><li><a href=\"/products/yves-saint-laurent-libre-eau-de-parfum-spray-1-oz\">Yves Saint Laurent Libre Eau De Parfum Spray 1 oz · SKU 552852</a></li><li><a href=\"/guides/perfume-oz-ml-literal-size-check\">Perfume oz and mL: read the exact size before comparing</a></li><li><a href=\"/discover/curated-delivered-under-50\">Delivered budget collection</a></li><li><a href=\"/shipping-and-returns\">Shipping and unopened returns</a></li></ul><p>Scent profiles in merchant descriptions are attributed to the merchant, not independently tested. For similar fragrance research, compare edition and format first; equivalence is not guaranteed.</p></nav>",
     "schema": {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      "name": "YSL perfume and Libre Intense · listing examples",
+      "name": "YSL perfume and Libre · listing examples",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
-          "url": "https://www.perfumeregistry.com/products/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz",
-          "name": "Yves Saint Laurent Libre Intense Eau De Parfum Intense Spray 3 oz · SKU 566342"
+          "url": "https://www.perfumeregistry.com/products/yves-saint-laurent-libre-eau-de-parfum-spray-1-oz",
+          "name": "Yves Saint Laurent Libre Eau De Parfum Spray 1 oz · SKU 552852"
         }
       ]
     },
     "links": [
       {
-        "href": "/products/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz",
-        "label": "Yves Saint Laurent Libre Intense Eau De Parfum Intense Spray 3 oz · SKU 566342",
-        "sku": "566342"
+        "href": "/products/yves-saint-laurent-libre-eau-de-parfum-spray-1-oz",
+        "label": "Yves Saint Laurent Libre Eau De Parfum Spray 1 oz · SKU 552852",
+        "sku": "552852"
       },
       {
         "href": "/guides/perfume-oz-ml-literal-size-check",
@@ -626,28 +488,28 @@
     ]
   },
   "/es/marca/yves-saint-laurent": {
-    "title": "Perfumes YSL y Libre Intense | Tamaños y formatos",
-    "description": "Compara Perfumes YSL y Libre Intense por tamaño, concentración y embalaje. Revisa el SKU, precio actual, envío e impuestos antes de comprar.",
-    "heading": "Perfumes YSL y Libre Intense",
-    "html": "<nav data-organic-growth aria-label=\"Comprobar antes de comprar\"><h2>Compara fichas y prepara tu pedido</h2><p>Compara edición exacta, concentración, tamaño literal y embalaje de cada ficha. Los ejemplos no son una clasificación ni una prueba de similitud de aroma. Confirma precio y disponibilidad antes de pedir.</p><ul><li><a href=\"/es/productos/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz\">Yves Saint Laurent Libre Intense Eau De Parfum Intense Spray 3 oz · SKU 566342</a></li><li><a href=\"/es/guias/perfume-oz-ml-comprobar-tamano-literal\">Perfume en oz y mL: lee el tamaño exacto antes de comparar</a></li><li><a href=\"/es/descubrir/curated-delivered-under-50\">Presupuesto con envío</a></li><li><a href=\"/es/envios-y-devoluciones\">Envíos y devoluciones sin abrir</a></li></ul><p>Los perfiles aromáticos de las descripciones comerciales se atribuyen al comerciante; no son pruebas independientes. Para buscar parecidos a una fragancia, compara primero edición y formato: no se garantiza equivalencia.</p></nav>",
+    "title": "Perfumes YSL y Libre | Tamaños y formatos",
+    "description": "Compara Perfumes YSL y Libre por tamaño, concentración y embalaje. Revisa el SKU, precio actual, envío e impuestos antes de comprar.",
+    "heading": "Perfumes YSL y Libre",
+    "html": "<nav data-organic-growth aria-label=\"Comprobar antes de comprar\"><h2>Compara fichas y prepara tu pedido</h2><p>Compara edición exacta, concentración, tamaño literal y embalaje de cada ficha. Los ejemplos no son una clasificación ni una prueba de similitud de aroma. Confirma precio y disponibilidad antes de pedir.</p><ul><li><a href=\"/es/productos/yves-saint-laurent-libre-eau-de-parfum-spray-1-oz\">Yves Saint Laurent Libre Eau De Parfum Spray 1 oz · SKU 552852</a></li><li><a href=\"/es/guias/perfume-oz-ml-comprobar-tamano-literal\">Perfume en oz y mL: lee el tamaño exacto antes de comparar</a></li><li><a href=\"/es/descubrir/curated-delivered-under-50\">Presupuesto con envío</a></li><li><a href=\"/es/envios-y-devoluciones\">Envíos y devoluciones sin abrir</a></li></ul><p>Los perfiles aromáticos de las descripciones comerciales se atribuyen al comerciante; no son pruebas independientes. Para buscar parecidos a una fragancia, compara primero edición y formato: no se garantiza equivalencia.</p></nav>",
     "schema": {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      "name": "Perfumes YSL y Libre Intense · ejemplos de fichas",
+      "name": "Perfumes YSL y Libre · ejemplos de fichas",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
-          "url": "https://www.perfumeregistry.com/es/productos/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz",
-          "name": "Yves Saint Laurent Libre Intense Eau De Parfum Intense Spray 3 oz · SKU 566342"
+          "url": "https://www.perfumeregistry.com/es/productos/yves-saint-laurent-libre-eau-de-parfum-spray-1-oz",
+          "name": "Yves Saint Laurent Libre Eau De Parfum Spray 1 oz · SKU 552852"
         }
       ]
     },
     "links": [
       {
-        "href": "/es/productos/yves-saint-laurent-libre-intense-eau-de-parfum-intense-spray-3-oz",
-        "label": "Yves Saint Laurent Libre Intense Eau De Parfum Intense Spray 3 oz · SKU 566342",
-        "sku": "566342"
+        "href": "/es/productos/yves-saint-laurent-libre-eau-de-parfum-spray-1-oz",
+        "label": "Yves Saint Laurent Libre Eau De Parfum Spray 1 oz · SKU 552852",
+        "sku": "552852"
       },
       {
         "href": "/es/guias/perfume-oz-ml-comprobar-tamano-literal",
@@ -664,28 +526,28 @@
     ]
   },
   "/brand/parfums-de-marly": {
-    "title": "Parfums de Marly perfume and Althair | Sizes and formats",
-    "description": "Compare Parfums de Marly perfume and Althair by size, concentration and packaging. Check exact SKU, current price, shipping and tax before buying.",
-    "heading": "Parfums de Marly perfume and Althair",
-    "html": "<nav data-organic-growth aria-label=\"Check before buying\"><h2>Compare listings and plan your order</h2><p>Compare exact edition, concentration, literal size and packaging for each listing. These examples are not a ranking or a scent similarity test. Confirm current price and availability before ordering.</p><ul><li><a href=\"/products/parfums-de-marly-althair\">Parfums De Marly Althair · SKU 565548</a></li><li><a href=\"/guides/birthday-holiday-perfume-gift-format-check\">Birthday and holiday perfume gifts: verify the format</a></li><li><a href=\"/discover/curated-delivered-under-50\">Delivered budget collection</a></li><li><a href=\"/shipping-and-returns\">Shipping and unopened returns</a></li></ul><p>Scent profiles in merchant descriptions are attributed to the merchant, not independently tested. For similar fragrance research, compare edition and format first; equivalence is not guaranteed.</p></nav>",
+    "title": "Parfums de Marly perfume and Delina | Sizes and formats",
+    "description": "Compare Parfums de Marly perfume and Delina by size, concentration and packaging. Check exact SKU, current price, shipping and tax before buying.",
+    "heading": "Parfums de Marly perfume and Delina",
+    "html": "<nav data-organic-growth aria-label=\"Check before buying\"><h2>Compare listings and plan your order</h2><p>Compare exact edition, concentration, literal size and packaging for each listing. These examples are not a ranking or a scent similarity test. Confirm current price and availability before ordering.</p><ul><li><a href=\"/products/parfums-de-marly-delina\">Parfums De Marly Delina · SKU 540333</a></li><li><a href=\"/guides/birthday-holiday-perfume-gift-format-check\">Birthday and holiday perfume gifts: verify the format</a></li><li><a href=\"/discover/curated-delivered-under-50\">Delivered budget collection</a></li><li><a href=\"/shipping-and-returns\">Shipping and unopened returns</a></li></ul><p>Scent profiles in merchant descriptions are attributed to the merchant, not independently tested. For similar fragrance research, compare edition and format first; equivalence is not guaranteed.</p></nav>",
     "schema": {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      "name": "Parfums de Marly perfume and Althair · listing examples",
+      "name": "Parfums de Marly perfume and Delina · listing examples",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
-          "url": "https://www.perfumeregistry.com/products/parfums-de-marly-althair",
-          "name": "Parfums De Marly Althair · SKU 565548"
+          "url": "https://www.perfumeregistry.com/products/parfums-de-marly-delina",
+          "name": "Parfums De Marly Delina · SKU 540333"
         }
       ]
     },
     "links": [
       {
-        "href": "/products/parfums-de-marly-althair",
-        "label": "Parfums De Marly Althair · SKU 565548",
-        "sku": "565548"
+        "href": "/products/parfums-de-marly-delina",
+        "label": "Parfums De Marly Delina · SKU 540333",
+        "sku": "540333"
       },
       {
         "href": "/guides/birthday-holiday-perfume-gift-format-check",
@@ -702,28 +564,28 @@
     ]
   },
   "/es/marca/parfums-de-marly": {
-    "title": "Perfumes Parfums de Marly y Althair | Tamaños y formatos",
-    "description": "Compara Perfumes Parfums de Marly y Althair por tamaño, concentración y embalaje. Revisa el SKU, precio actual, envío e impuestos antes de comprar.",
-    "heading": "Perfumes Parfums de Marly y Althair",
-    "html": "<nav data-organic-growth aria-label=\"Comprobar antes de comprar\"><h2>Compara fichas y prepara tu pedido</h2><p>Compara edición exacta, concentración, tamaño literal y embalaje de cada ficha. Los ejemplos no son una clasificación ni una prueba de similitud de aroma. Confirma precio y disponibilidad antes de pedir.</p><ul><li><a href=\"/es/productos/parfums-de-marly-althair\">Parfums De Marly Althair · SKU 565548</a></li><li><a href=\"/es/guias/regalo-perfume-cumpleanos-fiestas-revisar-formato\">Perfumes para cumpleaños y fiestas: verifica el formato</a></li><li><a href=\"/es/descubrir/curated-delivered-under-50\">Presupuesto con envío</a></li><li><a href=\"/es/envios-y-devoluciones\">Envíos y devoluciones sin abrir</a></li></ul><p>Los perfiles aromáticos de las descripciones comerciales se atribuyen al comerciante; no son pruebas independientes. Para buscar parecidos a una fragancia, compara primero edición y formato: no se garantiza equivalencia.</p></nav>",
+    "title": "Perfumes Parfums de Marly y Delina | Tamaños y formatos",
+    "description": "Compara Perfumes Parfums de Marly y Delina por tamaño, concentración y embalaje. Revisa el SKU, precio actual, envío e impuestos antes de comprar.",
+    "heading": "Perfumes Parfums de Marly y Delina",
+    "html": "<nav data-organic-growth aria-label=\"Comprobar antes de comprar\"><h2>Compara fichas y prepara tu pedido</h2><p>Compara edición exacta, concentración, tamaño literal y embalaje de cada ficha. Los ejemplos no son una clasificación ni una prueba de similitud de aroma. Confirma precio y disponibilidad antes de pedir.</p><ul><li><a href=\"/es/productos/parfums-de-marly-delina\">Parfums De Marly Delina · SKU 540333</a></li><li><a href=\"/es/guias/regalo-perfume-cumpleanos-fiestas-revisar-formato\">Perfumes para cumpleaños y fiestas: verifica el formato</a></li><li><a href=\"/es/descubrir/curated-delivered-under-50\">Presupuesto con envío</a></li><li><a href=\"/es/envios-y-devoluciones\">Envíos y devoluciones sin abrir</a></li></ul><p>Los perfiles aromáticos de las descripciones comerciales se atribuyen al comerciante; no son pruebas independientes. Para buscar parecidos a una fragancia, compara primero edición y formato: no se garantiza equivalencia.</p></nav>",
     "schema": {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      "name": "Perfumes Parfums de Marly y Althair · ejemplos de fichas",
+      "name": "Perfumes Parfums de Marly y Delina · ejemplos de fichas",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
-          "url": "https://www.perfumeregistry.com/es/productos/parfums-de-marly-althair",
-          "name": "Parfums De Marly Althair · SKU 565548"
+          "url": "https://www.perfumeregistry.com/es/productos/parfums-de-marly-delina",
+          "name": "Parfums De Marly Delina · SKU 540333"
         }
       ]
     },
     "links": [
       {
-        "href": "/es/productos/parfums-de-marly-althair",
-        "label": "Parfums De Marly Althair · SKU 565548",
-        "sku": "565548"
+        "href": "/es/productos/parfums-de-marly-delina",
+        "label": "Parfums De Marly Delina · SKU 540333",
+        "sku": "540333"
       },
       {
         "href": "/es/guias/regalo-perfume-cumpleanos-fiestas-revisar-formato",
