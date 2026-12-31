@@ -2,9 +2,9 @@
 const assert=require('node:assert/strict'),{JSDOM}=require('jsdom'),prior=require('./cycle84-hub-depth.cjs');
 const owners=['lattafa-ajayeb-dubai-scent-price-guide','lattafa-khamrah-vs-qahwa','is-lattafa-authentic-how-to-verify','armaf-perfume-questions-and-buying-guide','is-armaf-authentic-how-to-verify','middle-eastern-edp-yara-liquid-brun-club-de-nuit','versace-eros-edt-vs-edp-vs-parfum','carolina-herrera-perfume-questions-and-buying-guide','carolina-herrera-vs-prada','paco-rabanne-perfume-questions-and-buying-guide','giorgio-armani-vs-paco-rabanne','dolce-gabbana-perfume-questions-and-buying-guide','best-middle-eastern-perfumes-winter-2026'];
 const hubs=[
- {brand:'lattafa',catalogBrand:'Lattafa',id:'563816',guides:['lattafa-khamrah-vs-qahwa','is-lattafa-authentic-how-to-verify']},
+ {brand:'lattafa',catalogBrand:'Lattafa',id:'558956',guides:['lattafa-khamrah-vs-qahwa','is-lattafa-authentic-how-to-verify']},
  {brand:'armaf',catalogBrand:'Armaf',id:'535142',guides:['armaf-perfume-questions-and-buying-guide','is-armaf-authentic-how-to-verify']},
- {brand:'al-haramain',catalogBrand:'Al Haramain',id:'566403',guides:['best-middle-eastern-perfumes-winter-2026']},
+ {brand:'al-haramain',catalogBrand:'Al Haramain',id:'533840',guides:['best-middle-eastern-perfumes-winter-2026']},
  {brand:'versace',catalogBrand:'Versace',id:'535123',guides:['versace-eros-edt-vs-edp-vs-parfum']},
  {brand:'carolina-herrera',catalogBrand:'Carolina Herrera',id:'536140',guides:['carolina-herrera-perfume-questions-and-buying-guide','carolina-herrera-vs-prada']},
  {brand:'paco-rabanne',catalogBrand:'Paco Rabanne',id:'460836',guides:['paco-rabanne-perfume-questions-and-buying-guide','giorgio-armani-vs-paco-rabanne']},

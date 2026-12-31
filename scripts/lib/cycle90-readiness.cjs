@@ -1,7 +1,7 @@
 'use strict';
 // Offline audit only; no Worker, browser payload or production generation hook.
 const assert=require('node:assert/strict'),catalog=require('../../products.json'),routes=require('../spanish-route-map.json'),base='https://www.perfumeregistry.com',norm=s=>String(s).replace(/\s+/g,' ').trim();
-const ids=[...require('./cycle89-strike-zone.cjs').ids,'535123','572890','566403'],brands=['boucheron','guerlain','yves-saint-laurent','guess','coach','lancome','versace'],guides=require('./cycle85-citation.cjs').owners;
+const ids=[...require('./cycle89-strike-zone.cjs').ids,'535123','571692','533840'],brands=['boucheron','guerlain','yves-saint-laurent','guess','coach','lancome','versace'],guides=require('./cycle85-citation.cjs').owners;
 function brandPath(slug,es){return es?routes['/brand/'+slug]||({'guerlain':'/es/brand/guerlain','coach':'/es/brand/coach'}[slug]||'/es/marca/'+slug):'/brand/'+slug;}
 function cases(){return [...ids.flatMap(id=>{const p=catalog.find(p=>p.id===id);assert.ok(p);return [false,true].map(es=>({kind:'pdp',id,es,route:(es?'/es/productos/':'/products/')+p.slug,pair:(es?'/products/':'/es/productos/')+p.slug}));}),...brands.flatMap(brand=>[false,true].map(es=>({kind:'brand',brand,es,route:brandPath(brand,es),pair:brandPath(brand,!es)}))),...guides.flatMap(slug=>[false,true].map(es=>({kind:'guide',slug,es,route:es?routes['/guides/'+slug]:'/guides/'+slug,pair:es?'/guides/'+slug:routes['/guides/'+slug]})))];}
 function entities(d){const result=[];function walk(v){if(Array.isArray(v))return v.forEach(walk);if(!v||typeof v!=='object')return;if(v['@type'])result.push(v);if(v['@graph'])walk(v['@graph']);}for(const n of d.querySelectorAll('script[type="application/ld+json"]'))walk(JSON.parse(n.textContent));return result;}
