@@ -2,14 +2,15 @@
 // Exhaustive offline catalog publication facts without rebuilding editorial assets.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),base='https://www.perfumeregistry.com';
-const policy=require('../assets/catalog-policy.js'),{availabilityPresentation}=require('./lib/availability-presentation.cjs'),{shard,productURL}=require('./lib/catalog-refresh-spanish.cjs');
+const policy=require('../assets/catalog-policy.js'),indexing=require('./lib/product-indexing-policy.cjs'),{availabilityPresentation}=require('./lib/availability-presentation.cjs'),{shard,productURL}=require('./lib/catalog-refresh-spanish.cjs');
 function read(directory,file){return fs.readFileSync(path.join(directory,file));}
 function sitemaps(directory,products,{newSlugs=new Set()}={}){
  const result={};for(const language of ['en','es']){
   const file=language==='en'?'sitemap.xml':'sitemap-es.xml',xml=read(directory,file).toString('utf8'),entries=require('./lib/sitemap-urlset.cjs').entries(xml,{serialize:false}),seen=new Set();
   for(const e of entries){assert.ok(!seen.has(e.location),'Duplicate sitemap URL: '+e.location);seen.add(e.location);}
-  for(const p of products)assert.ok(seen.has(productURL(p.slug,language)),'Missing '+language+' product sitemap URL: '+p.slug);
-  if(language==='es'||newSlugs.size){const nodes=new Map([...xml.matchAll(/<url(?:\s[^>]*)?>([\s\S]*?)<\/url>/g)].map(m=>[m[1].match(/<loc>([^<]+)<\/loc>/)?.[1],m[1]]));for(const p of products){if(language==='en'&&!newSlugs.has(p.slug))continue;const node=nodes.get(productURL(p.slug,language));assert.ok(node,'Missing sitemap entry: '+p.slug);for(const [lang,url] of [['en',productURL(p.slug)],['es',productURL(p.slug,'es')],['x-default',productURL(p.slug)]])assert.ok(node.includes('hreflang="'+lang+'" href="'+url+'"'),'Missing reciprocal '+lang+' link: '+p.slug);}}
+  // Sitemap policy: orderable products with enough supplier description text only.
+  for(const p of products){if(!indexing.inSitemap(p))continue;assert.ok(seen.has(productURL(p.slug,language)),'Missing '+language+' product sitemap URL: '+p.slug);}
+  if(language==='es'||newSlugs.size){const nodes=new Map([...xml.matchAll(/<url(?:\s[^>]*)?>([\s\S]*?)<\/url>/g)].map(m=>[m[1].match(/<loc>([^<]+)<\/loc>/)?.[1],m[1]]));for(const p of products){if(!indexing.inSitemap(p))continue;if(language==='en'&&!newSlugs.has(p.slug))continue;const node=nodes.get(productURL(p.slug,language));assert.ok(node,'Missing sitemap entry: '+p.slug);for(const [lang,url] of [['en',productURL(p.slug)],['es',productURL(p.slug,'es')],['x-default',productURL(p.slug)]])assert.ok(node.includes('hreflang="'+lang+'" href="'+url+'"'),'Missing reciprocal '+lang+' link: '+p.slug);}}
   result[file]=entries.length;
  }
  return result;
@@ -20,7 +21,7 @@ function publicSitemaps(directory,products){
   for(const url of children){const parsed=new URL(url),file=parsed.pathname.slice(1);assert.equal(parsed.origin,base);assert.match(file,/^sitemap-(en|es)-\d+\.xml$/);if(language==='es')assert.match(file,/^sitemap-es-/);assert.ok(!files.includes(file),'Duplicate sitemap shard: '+file);files.push(file);const xml=read(directory,'public/'+file).toString('utf8');for(const entry of require('./lib/sitemap-urlset.cjs').entries(xml,{serialize:false})){assert.ok(!seen.has(entry.location),'Duplicate deployed sitemap URL: '+entry.location);seen.add(entry.location);}}
   if(language==='en')for(const prefix of ['en','es'])assert.ok(files.some(file=>file.startsWith('sitemap-'+prefix+'-')),'Missing deployed '+prefix+' shards');
   for(const source of language==='en'?['sitemap.xml','sitemap-es.xml']:['sitemap-es.xml'])for(const entry of require('./lib/sitemap-urlset.cjs').entries(read(directory,source).toString('utf8'),{serialize:false}))assert.ok(seen.has(entry.location),'Missing deployed source URL: '+entry.location);
-  for(const p of products)assert.ok(seen.has(productURL(p.slug,language)),'Missing deployed '+language+' product: '+p.slug);result[name]={shards:files.length,urls:seen.size};
+  for(const p of products){if(!indexing.inSitemap(p))continue;assert.ok(seen.has(productURL(p.slug,language)),'Missing deployed '+language+' product: '+p.slug);}result[name]={shards:files.length,urls:seen.size};
  }
  return result;
 }
