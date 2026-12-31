@@ -13,6 +13,12 @@ const ROUTE_LINES = [
 function strip(source) {
   if (typeof source !== 'string') return source;
   source = require('./paytest-boundary.cjs').strip(source);
+  // Reverse the reviewed index-bloat PDP robots delta so historical Worker pins stay valid.
+  for (const p of require('../data/index-bloat-worker-boundary.json').replacements) {
+    if (!source.includes(p.after)) continue;
+    if (source.split(p.after).length !== 2) throw Error('Index-bloat Worker delta is not unique');
+    source = source.replace(p.after, () => p.before);
+  }
   // Restore exactly the protected Spanish brand head correction before older pins.
   const rankingAfter = "const protectedBrand=brandMatch[1]==='es/brand'&&['valentino','jean-paul-gaultier','byredo','davidoff'].includes(brandMatch[2]),meta=SEO_PRESENTATION.brandMeta(hub.name,brandMatch[1]!=='brand');if(protectedBrand)meta.title=SEO_PRESENTATION.collectionMeta('Fragancias '+hub.name,true).title;return new HTMLRewriter().on('h1',{element(e){if(protectedBrand)e.setInnerContent('Fragancias '+hub.name);}}).on('title'";
   const rankingBefore = "const meta=SEO_PRESENTATION.brandMeta(hub.name,brandMatch[1]!=='brand');return new HTMLRewriter().on('title'";

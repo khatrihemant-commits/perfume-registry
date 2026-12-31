@@ -36,6 +36,8 @@ step node scripts/generate-featured-picks.cjs
 parallel_steps scripts/generate-pdp-depth.cjs scripts/generate-spanish-seo.js
 # Canonical pairs must use this build, not stale tracked translation shards.
 parallel_steps scripts/add-guides-to-sitemap.js scripts/build-product-pages.cjs
+# Index bloat: drop not-orderable and boilerplate-short product URLs from the source sitemaps.
+step node scripts/prune-sitemap-products.cjs
 step node scripts/normalize-sitemap-dates.cjs
 step node scripts/sync-ai-manifests.cjs
 for required in index.html products.json sitemap.xml sitemap-es.xml robots.txt feed.xml llms.txt llms-full.txt ai.html ai-catalog.json; do

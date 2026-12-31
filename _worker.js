@@ -356,11 +356,12 @@ function availabilityPresentation(product, spanish=false) {
 }
 
 // --- 6. HTMLRewriter — COMBINED META + GALLERY ---
-function buildCombinedInjector(product, { title, description, image, canonical, jsonLd, brandFaqs }) {
+function buildCombinedInjector(product, { title, description, image, canonical, jsonLd, brandFaqs, robots }) {
   const productId = String(product.id || '');
   return new HTMLRewriter()
     .on('title', { element(el) { el.setInnerContent(title); } })
     .on('meta[name="description"]', { element(el) { el.setAttribute('content', description); } })
+    .on('meta[name="robots"]', { element(el) { if (robots) el.setAttribute('content', robots); } })
     .on('meta[property="og:type"]', { element(el) { el.setAttribute('content', productId ? 'product' : 'website'); } })
     .on('meta[property="og:title"]', { element(el) { el.setAttribute('content', title); } })
     .on('meta[property="og:description"]', { element(el) { el.setAttribute('content', description); } })
@@ -434,12 +435,15 @@ async function handleEdgeSEO(request, env, url) {
     const assetResp = await env.ASSETS.fetch(assetRequest);
     if (!assetResp.ok) return assetResp;
 
-    const transformed = activateEnglishView(buildCombinedInjector(product, { title, description, image, canonical, jsonLd }).transform(assetResp), "product", {product});
+    const searchable = product.orderable !== false && product.catalog_status !== 'missing_from_supplier';
+    const robots = searchable ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow';
+    const transformed = activateEnglishView(buildCombinedInjector(product, { title, description, image, canonical, jsonLd, robots }).transform(assetResp), "product", {product});
     const headers = new Headers(transformed.headers);
     headers.set('Content-Type', 'text/html; charset=utf-8');
     headers.set('Cache-Control', 'no-store, private, max-age=0');
     headers.set('CDN-Cache-Control', 'no-store');
     headers.set('X-Edge-SEO', 'no-store');
+    headers.set('X-Robots-Tag', robots);
     return new Response(transformed.body, { status: transformed.status, statusText: transformed.statusText, headers });
   }
 
@@ -728,13 +732,14 @@ async function handleEnglishPage(request, env, url) {
   if(/\.[^/]+$/.test(path)||/^\/(?:assets|\.well-known|guide-content|guide-content-es)(?:\/|$)/.test(path)||path==='/ai')return null;
   const legacyAliases={'/brand/montblanc':'/brand/mont-blanc','/brand/dolce-gabbana':'/brand/dolce-and-gabbana'};
   if(legacyAliases[path])return Response.redirect(url.origin+legacyAliases[path]+url.search,301);
-  let page=ENGLISH_PAGES[path], response;
+  let page=ENGLISH_PAGES[path], response, robotsOverride='';
   const parts=path.split('/').filter(Boolean);
   if(parts[0]==='products'||parts[0]==='brand'||(parts[0]==='shop'&&parts[1])) {
     if(parts.length!==2)return publicPageError(request,404);
     response=await handleEdgeSEO(new Request(request.url,{method:'GET',headers:request.headers}),env,new URL(url.origin+path+url.search));
     if(!response)return publicPageError(request,404);
     if(response.status!==200)return request.method==='HEAD'?new Response(null,response):response;
+    robotsOverride=response.headers.get('X-Robots-Tag')||'';
   } else if(page) {
     const shell=await env.ASSETS.fetch(new Request(new URL('/index.html',url),{method:'GET'}));
     if(!shell.ok||!(shell.headers.get('content-type')||'').includes('text/html'))return publicPageError(request,503);
@@ -767,7 +772,7 @@ async function handleEnglishPage(request, env, url) {
   // Redirect only successfully resolved public pages; never turn unknown URLs
   // into redirecting soft 404s. Alias/numeric routing has already run above.
   if (url.pathname !== path) return Response.redirect(SITE_URL+path+url.search,301);
-  const robots=url.search||['/track-order','/wishlist'].includes(path)?'noindex, follow':'index, follow';
+  const robots=robotsOverride||(url.search||['/track-order','/wishlist'].includes(path)?'noindex, follow':'index, follow');
   const alternates=await englishAlternates(path,request,env);
   response=new HTMLRewriter().on('link[rel="alternate"][hreflang="en"], link[rel="alternate"][hreflang="es"], link[rel="alternate"][hreflang="x-default"]',{element(el){el.remove();}})
     .on('meta[name="robots"]',{element(el){el.setAttribute('content',robots);}})
@@ -1555,7 +1560,7 @@ async function withPdpDelivery(request,response,env){
   .on('link[href="/assets/cart-presentation.css"]',{element(el){el.setAttribute('media','print');el.setAttribute('onload',"this.media='all'");}})
   .on('head',{element(el){el.append(preload+'<style data-pdp-delivery>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}</style><script defer src="/assets/pdp-delivery.js"></script>',{html:true});}})
   .on('#pdImage',{element(el){const src=el.getAttribute('src');if(!src)return;el.setAttribute('fetchpriority','high');el.setAttribute('loading','eager');el.setAttribute('decoding','async');}})
-  .on('meta[name="robots"]',{element(el){const value=el.getAttribute('content')||'index,follow';if(!value.includes('max-image-preview:large'))el.setAttribute('content',value+',max-image-preview:large');}})
+  .on('meta[name="robots"]',{element(el){const value=el.getAttribute('content')||'index,follow';if(/^index\b/i.test(value)&&!value.includes('max-image-preview:large'))el.setAttribute('content',value+',max-image-preview:large');}})
   .on('script[type="application/ld+json"]',pdpSchemaEnrichment(product,path.startsWith('/es/')?'es':'en'))
   .transform(response);
 }
@@ -1821,10 +1826,21 @@ const historicalContinuityWorker = {
     if (/^\/es(?:\/|$)/.test(url.pathname) && ['GET','HEAD'].includes(request.method)) {
       const localized = await handleSpanishSEO(request, env.ASSETS.fetch.bind(env.ASSETS));
       if (localized) {
-        const headers = new Headers(localized.headers);
+        let body = localized;
+        const esProduct = url.pathname.match(/^\/es\/productos\/([a-z0-9-]+)\/?$/);
+        if (esProduct && localized.status === 200) {
+          const catalog = await getCachedCatalog(env, request);
+          const product = catalog && getCatalogIndexes(catalog).bySlug.get(esProduct[1]);
+          if (product && (product.orderable === false || product.catalog_status === 'missing_from_supplier')) {
+            const headers = new Headers(localized.headers);
+            headers.set('X-Robots-Tag', 'noindex, follow');
+            body = new HTMLRewriter().on('meta[name="robots"]', { element(el) { el.setAttribute('content', 'noindex, follow'); } }).transform(new Response(localized.body, { status: localized.status, headers }));
+          }
+        }
+        const headers = new Headers(body.headers);
         headers.set('Cache-Control', 'no-store, private');
         headers.set('CDN-Cache-Control', 'no-store');
-        return withConfirmedProductVideo(request,await globalThis.ReviewHub.decorate(request,new Response(localized.body, {status:localized.status, headers}),env),env);
+        return withConfirmedProductVideo(request,await globalThis.ReviewHub.decorate(request,new Response(body.body, {status:body.status, headers}),env),env);
       }
     }
     // Full HTML for every known English guide, identically for people and crawlers.

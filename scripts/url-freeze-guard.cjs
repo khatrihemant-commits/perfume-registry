@@ -16,10 +16,20 @@ const SOURCES=[
 ];
 const loose=s=>s.toLowerCase().replace(/\/(?=$| )/g,'');
 
+// Product pages may leave a sitemap for the index-bloat policy, but the URL must still be live:
+// the product slug stays in products.json (frozen below), so no 404 is created.
+const PRODUCT_URL=/^https:\/\/www\.perfumeregistry\.com\/(?:products|es\/productos)\/([a-z0-9-]+)$/;
+function liveProductPaths(root){
+ const file=path.join(root,'products.json'),live=new Set();
+ if(!fs.existsSync(file))return live;
+ for(const product of JSON.parse(fs.readFileSync(file,'utf8')))
+  if(product&&product.slug){live.add('https://www.perfumeregistry.com/products/'+product.slug);live.add('https://www.perfumeregistry.com/es/productos/'+product.slug);}
+ return live;
+}
 function check(root,base){
  const git=args=>execFileSync('git',['-C',root,...args],{encoding:'utf8',maxBuffer:256*1024*1024,stdio:['ignore','pipe','pipe']});
  git(['rev-parse','--verify',base+'^{commit}']); // A bad base must fail, never pass silently.
- const failures=[],counts={};
+ const failures=[],counts={},liveProducts=liveProductPaths(root);
  for(const [label,file,parse]of SOURCES){
   if(!git(['ls-tree','--name-only',base,'--',file]).trim())continue; // Not present at base: nothing frozen yet.
   const before=parse(git(['show',base+':'+file]));
@@ -29,6 +39,7 @@ function check(root,base){
   counts[file]={frozen:before.length,current:after.size};
   for(const value of before)if(!after.has(value)){
    const drift=folded.get(loose(value));
+   if(/sitemap URL$/.test(label)&&!drift&&PRODUCT_URL.test(value)&&liveProducts.has(value)){counts[file].prunedLiveProductUrls=(counts[file].prunedLiveProductUrls||0)+1;continue;}
    failures.push(label+' missing from '+file+': '+value+(drift?' (casing or trailing-slash drift: '+drift+')':''));
   }
  }

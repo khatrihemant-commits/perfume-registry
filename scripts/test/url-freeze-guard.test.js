@@ -22,8 +22,19 @@ test('unchanged and additive revisions pass',()=>{
 });
 test('rename, removal and redirect loss fail',()=>{
  assert.match(run({'products.json':JSON.stringify([{id:'1',slug:'a-uno'}])})[0],/product SKU and slug missing/);
- assert.match(run({'sitemap.xml':'<urlset></urlset>'})[0],/EN sitemap URL missing/);
+ assert.match(run({'products.json':JSON.stringify([{id:'2',slug:'b-two'}]),'sitemap.xml':'<urlset></urlset>'})[0],/EN sitemap URL missing/);
  assert.match(run({'_redirects':''})[0],/redirect rule missing/);
+});
+test('a live product page may leave the sitemaps, but a removed product or non-product URL still fails',()=>{
+ assert.deepEqual(run({'sitemap.xml':'<urlset></urlset>'}),[]);
+ assert.deepEqual(run({'sitemap.xml':'<urlset><url><loc>'+url+'/</loc></url></urlset>'}).length,1);
+ const productOnly='<urlset><url><loc>'+url+'</loc></url></urlset>';
+ const root=repo();try{
+  fs.writeFileSync(path.join(root,'sitemap.xml'),'<urlset><url><loc>'+url+'</loc></url><url><loc>https://www.perfumeregistry.com/guides/example</loc></url></urlset>');
+  execFileSync('git',['-C',root,'add','.'],{stdio:'pipe'});execFileSync('git',['-C',root,'-c','user.name=t','-c','user.email=t@example.com','commit','-qm','guide'],{stdio:'pipe'});
+  fs.writeFileSync(path.join(root,'sitemap.xml'),productOnly);
+  const {failures}=check(root,'HEAD');assert.match(failures[0],/EN sitemap URL missing from sitemap\.xml: https:\/\/www\.perfumeregistry\.com\/guides\/example/);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
 test('casing and trailing-slash drift are named',()=>{
  for(const value of [url+'/',url.replace('a-one','A-One')])assert.match(run({'sitemap.xml':base['sitemap.xml'].replace(url,value)})[0],/drift/);

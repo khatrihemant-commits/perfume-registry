@@ -1,0 +1,37 @@
+{
+ "note": "Index-bloat PDP robots delta reversed before historical Worker hash pins.",
+ "replacements": [
+  {
+   "before": "function buildCombinedInjector(product, { title, description, image, canonical, jsonLd, brandFaqs }) {",
+   "after": "function buildCombinedInjector(product, { title, description, image, canonical, jsonLd, brandFaqs, robots }) {"
+  },
+  {
+   "before": "    .on('meta[name=\"description\"]', { element(el) { el.setAttribute('content', description); } })\n",
+   "after": "    .on('meta[name=\"description\"]', { element(el) { el.setAttribute('content', description); } })\n    .on('meta[name=\"robots\"]', { element(el) { if (robots) el.setAttribute('content', robots); } })\n"
+  },
+  {
+   "before": "    const transformed = activateEnglishView(buildCombinedInjector(product, { title, description, image, canonical, jsonLd }).transform(assetResp), \"product\", {product});\n    const headers = new Headers(transformed.headers);\n    headers.set('Content-Type', 'text/html; charset=utf-8');\n    headers.set('Cache-Control', 'no-store, private, max-age=0');\n    headers.set('CDN-Cache-Control', 'no-store');\n    headers.set('X-Edge-SEO', 'no-store');\n",
+   "after": "    const searchable = product.orderable !== false && product.catalog_status !== 'missing_from_supplier';\n    const robots = searchable ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow';\n    const transformed = activateEnglishView(buildCombinedInjector(product, { title, description, image, canonical, jsonLd, robots }).transform(assetResp), \"product\", {product});\n    const headers = new Headers(transformed.headers);\n    headers.set('Content-Type', 'text/html; charset=utf-8');\n    headers.set('Cache-Control', 'no-store, private, max-age=0');\n    headers.set('CDN-Cache-Control', 'no-store');\n    headers.set('X-Edge-SEO', 'no-store');\n    headers.set('X-Robots-Tag', robots);\n"
+  },
+  {
+   "before": ".on('meta[name=\"robots\"]',{element(el){const value=el.getAttribute('content')||'index,follow';if(!value.includes('max-image-preview:large'))el.setAttribute('content',value+',max-image-preview:large');}})",
+   "after": ".on('meta[name=\"robots\"]',{element(el){const value=el.getAttribute('content')||'index,follow';if(/^index\\b/i.test(value)&&!value.includes('max-image-preview:large'))el.setAttribute('content',value+',max-image-preview:large');}})"
+  },
+  {
+   "before": "  let page=ENGLISH_PAGES[path], response;\n  const parts=path.split('/').filter(Boolean);\n",
+   "after": "  let page=ENGLISH_PAGES[path], response, robotsOverride='';\n  const parts=path.split('/').filter(Boolean);\n"
+  },
+  {
+   "before": "    if(response.status!==200)return request.method==='HEAD'?new Response(null,response):response;\n  } else if(page) {",
+   "after": "    if(response.status!==200)return request.method==='HEAD'?new Response(null,response):response;\n    robotsOverride=response.headers.get('X-Robots-Tag')||'';\n  } else if(page) {"
+  },
+  {
+   "before": "  const robots=url.search||['/track-order','/wishlist'].includes(path)?'noindex, follow':'index, follow';\n  const alternates=await englishAlternates(path,request,env);",
+   "after": "  const robots=robotsOverride||(url.search||['/track-order','/wishlist'].includes(path)?'noindex, follow':'index, follow');\n  const alternates=await englishAlternates(path,request,env);"
+  },
+  {
+   "before": "      const localized = await handleSpanishSEO(request, env.ASSETS.fetch.bind(env.ASSETS));\n      if (localized) {\n        const headers = new Headers(localized.headers);\n        headers.set('Cache-Control', 'no-store, private');\n        headers.set('CDN-Cache-Control', 'no-store');\n        return withConfirmedProductVideo(request,await globalThis.ReviewHub.decorate(request,new Response(localized.body, {status:localized.status, headers}),env),env);\n      }",
+   "after": "      const localized = await handleSpanishSEO(request, env.ASSETS.fetch.bind(env.ASSETS));\n      if (localized) {\n        let body = localized;\n        const esProduct = url.pathname.match(/^\\/es\\/productos\\/([a-z0-9-]+)\\/?$/);\n        if (esProduct && localized.status === 200) {\n          const catalog = await getCachedCatalog(env, request);\n          const product = catalog && getCatalogIndexes(catalog).bySlug.get(esProduct[1]);\n          if (product && (product.orderable === false || product.catalog_status === 'missing_from_supplier')) {\n            const headers = new Headers(localized.headers);\n            headers.set('X-Robots-Tag', 'noindex, follow');\n            body = new HTMLRewriter().on('meta[name=\"robots\"]', { element(el) { el.setAttribute('content', 'noindex, follow'); } }).transform(new Response(localized.body, { status: localized.status, headers }));\n          }\n        }\n        const headers = new Headers(body.headers);\n        headers.set('Cache-Control', 'no-store, private');\n        headers.set('CDN-Cache-Control', 'no-store');\n        return withConfirmedProductVideo(request,await globalThis.ReviewHub.decorate(request,new Response(body.body, {status:body.status, headers}),env),env);\n      }"
+  }
+ ]
+}
