@@ -1,5 +1,7 @@
 #!/bin/bash
 set -euo pipefail
+# Keep Node heap large enough for the final guide step on Cloudflare builders.
+export NODE_OPTIONS="${NODE_OPTIONS:-} --max-old-space-size=6144"
 source scripts/lib/build-steps.sh
 # Install the nested build dependency on clean Cloudflare checkouts too.
 if ! node -e "require('./scripts/node_modules/jsdom')" >/dev/null 2>&1; then
