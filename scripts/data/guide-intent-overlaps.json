@@ -1,0 +1,47 @@
+{
+  "scope": "Reviewed guide pairs that target the same search intent. One page in each pair should remain the canonical answer. Retirement is pending because the URL freeze guard blocks removal of non-product URLs from sitemaps.",
+  "groups": [
+    {
+      "intent": "Hugo Boss vs Calvin Klein",
+      "slugs": ["hugo-boss-vs-calvin-klein", "calvin-klein-vs-hugo-boss"],
+      "keeper": "hugo-boss-vs-calvin-klein",
+      "reason": "Same brand pair in reverse order. The keeper is the pinned strike-zone target in generate-cycle78-strike-links.cjs."
+    },
+    {
+      "intent": "Dior vs Yves Saint Laurent",
+      "slugs": ["dior-vs-yves-saint-laurent", "yves-saint-laurent-vs-dior"],
+      "keeper": "dior-vs-yves-saint-laurent",
+      "reason": "Same brand pair in reverse order. The keeper is on the content-reviewed allowlist and has more body words."
+    },
+    {
+      "intent": "Tom Ford vs Creed",
+      "slugs": ["tom-ford-vs-creed", "creed-vs-tom-ford"],
+      "keeper": "tom-ford-vs-creed",
+      "reason": "Same brand pair in reverse order. The keeper has more body words and one more cited source."
+    },
+    {
+      "intent": "Giorgio Armani vs Burberry",
+      "slugs": ["giorgio-armani-vs-burberry", "burberry-vs-giorgio-armani"],
+      "keeper": "giorgio-armani-vs-burberry",
+      "reason": "Same brand pair in reverse order. The keeper has more body words."
+    },
+    {
+      "intent": "Dior vs Chanel",
+      "slugs": ["dior-vs-chanel", "chanel-vs-dior"],
+      "keeper": "dior-vs-chanel",
+      "reason": "Same brand pair in reverse order. The keeper has more body words and a focused Miss Dior / Coco Mademoiselle comparison."
+    },
+    {
+      "intent": "Dior Sauvage vs Bleu de Chanel",
+      "slugs": ["bleu-de-chanel-vs-dior-sauvage", "sauvage-vs-bleu-de-chanel"],
+      "keeper": "bleu-de-chanel-vs-dior-sauvage",
+      "reason": "Same product pair in reverse order. The keeper is on the content-reviewed allowlist."
+    },
+    {
+      "intent": "Make fragrance last longer",
+      "slugs": ["how-to-make-perfume-last-longer", "how-to-make-cologne-project-longer"],
+      "keeper": "how-to-make-perfume-last-longer",
+      "reason": "Both pages answer how to make fragrance last. The keeper has more body words."
+    }
+  ]
+}

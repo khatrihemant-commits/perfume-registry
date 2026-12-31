@@ -1,0 +1,256 @@
+{
+  "generatedAt": "2026-12-31T15:24:43.731Z",
+  "scope": "Offline audit of published guide rewrites only. Not a live crawl, human fact-check, ranking measurement or duplicate-intent proof for different-brand template families.",
+  "method": "Word counts and source counts use the same fields as the rewrite validators. Template similarity is pairwise Jaccard of word 5-grams inside one family, before and after replacing catalog brand names.",
+  "liveGuides": 502,
+  "retiredGuides": [
+    "difference-between-edt-edp-parfum"
+  ],
+  "thresholds": {
+    "minWords": 1200,
+    "ownHostExcludedFromSources": "perfumeregistry.com"
+  },
+  "thin": [],
+  "noOfficialSource": [
+    {
+      "slug": "acqua-di-gio-buying-guide",
+      "family": "editorial",
+      "words": {
+        "en": 2814,
+        "es": 1880
+      },
+      "minWords": 1880,
+      "sources": 3,
+      "externalSources": 0,
+      "unofficialSources": []
+    },
+    {
+      "slug": "armani-si-buying-guide",
+      "family": "editorial",
+      "words": {
+        "en": 2637,
+        "es": 1872
+      },
+      "minWords": 1872,
+      "sources": 3,
+      "externalSources": 0,
+      "unofficialSources": []
+    }
+  ],
+  "unofficialSource": [],
+  "reversedComparisonPairs": [
+    [
+      "burberry-vs-giorgio-armani",
+      "giorgio-armani-vs-burberry"
+    ],
+    [
+      "calvin-klein-vs-hugo-boss",
+      "hugo-boss-vs-calvin-klein"
+    ],
+    [
+      "chanel-vs-dior",
+      "dior-vs-chanel"
+    ],
+    [
+      "creed-vs-tom-ford",
+      "tom-ford-vs-creed"
+    ],
+    [
+      "dior-vs-yves-saint-laurent",
+      "yves-saint-laurent-vs-dior"
+    ]
+  ],
+  "intentOverlaps": [
+    {
+      "intent": "Hugo Boss vs Calvin Klein",
+      "keeper": "hugo-boss-vs-calvin-klein",
+      "reason": "Same brand pair in reverse order. The keeper is the pinned strike-zone target in generate-cycle78-strike-links.cjs.",
+      "live": [
+        "hugo-boss-vs-calvin-klein",
+        "calvin-klein-vs-hugo-boss"
+      ],
+      "retired": []
+    },
+    {
+      "intent": "Dior vs Yves Saint Laurent",
+      "keeper": "dior-vs-yves-saint-laurent",
+      "reason": "Same brand pair in reverse order. The keeper is on the content-reviewed allowlist and has more body words.",
+      "live": [
+        "dior-vs-yves-saint-laurent",
+        "yves-saint-laurent-vs-dior"
+      ],
+      "retired": []
+    },
+    {
+      "intent": "Tom Ford vs Creed",
+      "keeper": "tom-ford-vs-creed",
+      "reason": "Same brand pair in reverse order. The keeper has more body words and one more cited source.",
+      "live": [
+        "tom-ford-vs-creed",
+        "creed-vs-tom-ford"
+      ],
+      "retired": []
+    },
+    {
+      "intent": "Giorgio Armani vs Burberry",
+      "keeper": "giorgio-armani-vs-burberry",
+      "reason": "Same brand pair in reverse order. The keeper has more body words.",
+      "live": [
+        "giorgio-armani-vs-burberry",
+        "burberry-vs-giorgio-armani"
+      ],
+      "retired": []
+    },
+    {
+      "intent": "Dior vs Chanel",
+      "keeper": "dior-vs-chanel",
+      "reason": "Same brand pair in reverse order. The keeper has more body words and a focused Miss Dior / Coco Mademoiselle comparison.",
+      "live": [
+        "dior-vs-chanel",
+        "chanel-vs-dior"
+      ],
+      "retired": []
+    },
+    {
+      "intent": "Dior Sauvage vs Bleu de Chanel",
+      "keeper": "bleu-de-chanel-vs-dior-sauvage",
+      "reason": "Same product pair in reverse order. The keeper is on the content-reviewed allowlist.",
+      "live": [
+        "bleu-de-chanel-vs-dior-sauvage",
+        "sauvage-vs-bleu-de-chanel"
+      ],
+      "retired": []
+    },
+    {
+      "intent": "Make fragrance last longer",
+      "keeper": "how-to-make-perfume-last-longer",
+      "reason": "Both pages answer how to make fragrance last. The keeper has more body words.",
+      "live": [
+        "how-to-make-perfume-last-longer",
+        "how-to-make-cologne-project-longer"
+      ],
+      "retired": []
+    }
+  ],
+  "openIntentOverlaps": [
+    {
+      "intent": "Hugo Boss vs Calvin Klein",
+      "keeper": "hugo-boss-vs-calvin-klein",
+      "reason": "Same brand pair in reverse order. The keeper is the pinned strike-zone target in generate-cycle78-strike-links.cjs.",
+      "live": [
+        "hugo-boss-vs-calvin-klein",
+        "calvin-klein-vs-hugo-boss"
+      ],
+      "retired": []
+    },
+    {
+      "intent": "Dior vs Yves Saint Laurent",
+      "keeper": "dior-vs-yves-saint-laurent",
+      "reason": "Same brand pair in reverse order. The keeper is on the content-reviewed allowlist and has more body words.",
+      "live": [
+        "dior-vs-yves-saint-laurent",
+        "yves-saint-laurent-vs-dior"
+      ],
+      "retired": []
+    },
+    {
+      "intent": "Tom Ford vs Creed",
+      "keeper": "tom-ford-vs-creed",
+      "reason": "Same brand pair in reverse order. The keeper has more body words and one more cited source.",
+      "live": [
+        "tom-ford-vs-creed",
+        "creed-vs-tom-ford"
+      ],
+      "retired": []
+    },
+    {
+      "intent": "Giorgio Armani vs Burberry",
+      "keeper": "giorgio-armani-vs-burberry",
+      "reason": "Same brand pair in reverse order. The keeper has more body words.",
+      "live": [
+        "giorgio-armani-vs-burberry",
+        "burberry-vs-giorgio-armani"
+      ],
+      "retired": []
+    },
+    {
+      "intent": "Dior vs Chanel",
+      "keeper": "dior-vs-chanel",
+      "reason": "Same brand pair in reverse order. The keeper has more body words and a focused Miss Dior / Coco Mademoiselle comparison.",
+      "live": [
+        "dior-vs-chanel",
+        "chanel-vs-dior"
+      ],
+      "retired": []
+    },
+    {
+      "intent": "Dior Sauvage vs Bleu de Chanel",
+      "keeper": "bleu-de-chanel-vs-dior-sauvage",
+      "reason": "Same product pair in reverse order. The keeper is on the content-reviewed allowlist.",
+      "live": [
+        "bleu-de-chanel-vs-dior-sauvage",
+        "sauvage-vs-bleu-de-chanel"
+      ],
+      "retired": []
+    },
+    {
+      "intent": "Make fragrance last longer",
+      "keeper": "how-to-make-perfume-last-longer",
+      "reason": "Both pages answer how to make fragrance last. The keeper has more body words.",
+      "live": [
+        "how-to-make-perfume-last-longer",
+        "how-to-make-cologne-project-longer"
+      ],
+      "retired": []
+    }
+  ],
+  "templateFamilies": {
+    "comparison": {
+      "guides": 84,
+      "pairs": 3486,
+      "medianRawJaccard": 0.137,
+      "maxRawJaccard": 0.748,
+      "medianBrandNormalizedJaccard": 0.137,
+      "maxBrandNormalizedJaccard": 0.855
+    },
+    "budget": {
+      "guides": 25,
+      "pairs": 300,
+      "medianRawJaccard": 0.275,
+      "maxRawJaccard": 0.642,
+      "medianBrandNormalizedJaccard": 0.289,
+      "maxBrandNormalizedJaccard": 0.686
+    },
+    "office": {
+      "guides": 24,
+      "pairs": 276,
+      "medianRawJaccard": 0.354,
+      "maxRawJaccard": 0.621,
+      "medianBrandNormalizedJaccard": 0.367,
+      "maxBrandNormalizedJaccard": 0.666
+    },
+    "gift": {
+      "guides": 25,
+      "pairs": 300,
+      "medianRawJaccard": 0.121,
+      "maxRawJaccard": 0.516,
+      "medianBrandNormalizedJaccard": 0.131,
+      "maxBrandNormalizedJaccard": 0.56
+    },
+    "authenticity": {
+      "guides": 27,
+      "pairs": 351,
+      "medianRawJaccard": 0.325,
+      "maxRawJaccard": 0.642,
+      "medianBrandNormalizedJaccard": 0.345,
+      "maxBrandNormalizedJaccard": 0.693
+    }
+  },
+  "counts": {
+    "thin": 0,
+    "noOfficialSource": 2,
+    "unofficialSource": 0,
+    "reversedComparisonPairs": 5,
+    "openIntentOverlaps": 7
+  }
+}
