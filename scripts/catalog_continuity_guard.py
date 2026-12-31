@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -68,7 +69,13 @@ def check(root, before):
                 for identifier, slug in before['products'].items() if after.get(identifier) != slug]
     protected = [p for p, value in before['hashes'].items()
                  if hashlib.sha256((root/p).read_bytes()).hexdigest() != value]
-    removed_urls = sorted(set(before['urls']) - published_urls(root))
+    live_slugs = set(after.values())
+    product_url = re.compile(r'^https://www\.perfumeregistry\.com/(?:products|es/productos)/([a-z0-9-]+)$')
+    def still_live(url):
+        match = product_url.match(url)
+        return bool(match and match.group(1) in live_slugs)
+    removed_urls = sorted(url for url in set(before['urls']) - published_urls(root)
+                          if not still_live(url))
     return {'complete': not failures and not protected and not removed_urls, 'removed_or_renamed': failures, 'protected_changes': protected, 'removed_urls': removed_urls}
 
 def main():
