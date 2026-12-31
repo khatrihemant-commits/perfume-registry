@@ -92,6 +92,10 @@ class Continuity(unittest.TestCase):
                 target = root/file
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(guard.ROOT/file, target)
+            pin = root/'scripts/cycle58-protected.json'
+            baseline = json.loads(pin.read_text())
+            baseline['wrangler.jsonc'] = guard.WRANGLER_SHARED_SHA256
+            pin.write_text(json.dumps(baseline))
             target = root/'wrangler.jsonc'
             original = target.read_bytes()
             addition = b'  "keep_vars": true,\n'
