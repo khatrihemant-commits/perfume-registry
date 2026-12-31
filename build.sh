@@ -1,7 +1,5 @@
 #!/bin/bash
 set -euo pipefail
-# Keep Node heap large enough for the final guide step on Cloudflare builders.
-export NODE_OPTIONS="${NODE_OPTIONS:-} --max-old-space-size=6144"
 source scripts/lib/build-steps.sh
 # Install the nested build dependency on clean Cloudflare checkouts too.
 if ! node -e "require('./scripts/node_modules/jsdom')" >/dev/null 2>&1; then
@@ -103,6 +101,7 @@ step node scripts/audit-product-feeds.cjs
 step node scripts/integrate-approved-guide-batches.cjs
 # Five route pilot owns its answer after all historical editorial additions.
 step node scripts/finalize-answer-first-pilot.cjs
+step node scripts/finalize-brand-template-rewrites.cjs
 
 # Canonical/indexable route inventory only; exhaustive local/live HTTP is separate.
 step node scripts/audit-sitemap-purity.cjs --inventory-only

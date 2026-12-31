@@ -24,4 +24,4 @@ function finalize(root=path.resolve(__dirname,'..')){
  }
  return {scope:'Five approved pilot routes, generated public projections only',pages:5,spanishLookupRecordsUpdated:changed};
 }
-module.exports={finalize};if(require.main===module){const pilot=finalize();const brand=require('./finalize-brand-template-rewrites.cjs').finalize();console.log(JSON.stringify({...pilot,brandTemplateRewrites:brand}));}
+module.exports={finalize};if(require.main===module)console.log(JSON.stringify(finalize()));

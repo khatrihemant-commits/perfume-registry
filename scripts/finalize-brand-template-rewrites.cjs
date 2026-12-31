@@ -1,7 +1,7 @@
 'use strict';
 // Final source-owned projection for all Brand Topic Pages. Runs after every
 // historical article writer through the answer-first-pilot final stage.
-const fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom');
+const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process'),{JSDOM}=require('jsdom');
 const {batchSlugs,allSlugs,allPages,validate,validateLegacy,makeRenderer,data}=require('./lib/brand-template-rewrites.cjs');
 const routes=({...require('./spanish-route-map.json'),...require('./data/guide-spanish-routes-extra.json')});
 const {inject}=require('./lib/brand-directory.cjs');
@@ -108,51 +108,66 @@ function updateListings(root){
  }
  return result;
 }
-function finalize(root=path.resolve(__dirname,'..')){
- validate();validateLegacy();
+const BATCH_SIZE=40;
+function rewritePages(root,slugs){
  const renderer=makeRenderer();
  const bridgeFile=path.join(root,'public/assets/curated-bridge.json');
  const bridgeAsset=fs.existsSync(bridgeFile)?JSON.parse(fs.readFileSync(bridgeFile,'utf8')):{};
- const out={};
+ const esDir=path.join(root,'public','guide-content-es');
  try{
-  for(const slug of allSlugs){
+  for(const slug of slugs){
    const rendered=renderer.renderSlug(slug);
    const existingEn=fs.readFileSync(path.join(root,'public','guide-content',slug+'.html'),'utf8');
-   const existingEs=fs.readFileSync(path.join(root,'public','guide-content-es',slug+'.html'),'utf8');
+   const existingEs=fs.readFileSync(path.join(esDir,slug+'.html'),'utf8');
    const transparency=batchSlugs.includes(slug)?data.transparency:data.legacyTransparency;
    const en=applySitePipeline(rewritePage(existingEn,rendered.en,bridgeAsset.en||'','en',transparency),slug);
    const es=applySitePipeline(rewritePage(existingEs,rendered.es,bridgeAsset.es||'','es',transparency),slug);
    fs.writeFileSync(path.join(root,'public','guide-content',slug+'.html'),en);
-   fs.writeFileSync(path.join(root,'public','guide-content-es',slug+'.html'),es);
-   out[slug]=es;
+   fs.writeFileSync(path.join(esDir,slug+'.html'),es);
   }
  }finally{renderer.close();}
- let shards=0,records=0;
+}
+function updateShardRecords(root){
+ const guideSlugs=new Set(allSlugs),esDir=path.join(root,'public','guide-content-es');
+ const guideSlugFor=record=>{const slug=String(record?.englishPath||'').startsWith('/guides/')?record.englishPath.slice('/guides/'.length):null;return slug&&guideSlugs.has(slug)?slug:null;};
+ let shards=0,records=0,consolidated=0;
  for(let i=0;i<256;i++){
   const file=path.join(root,'public/assets/spanish-seo',i.toString(16).padStart(2,'0')+'.json');
   const input=fs.readFileSync(file,'utf8'),bucket=JSON.parse(input);let dirty=false;
-  for(const key of Object.keys(bucket)){
-   const current=bucket[key],slug=String(current?.englishPath||'').startsWith('/guides/')?current.englishPath.slice('/guides/'.length):null;
-   if(!slug||!allSlugs.includes(slug))continue;
-   Object.assign(current,recordFromPage(out[slug],current));dirty=true;records++;
+  const recordsList=Object.values(bucket),pages=new Map();
+  for(const current of recordsList){
+   const slug=guideSlugFor(current);
+   if(slug&&!pages.has(slug))pages.set(slug,fs.readFileSync(path.join(esDir,slug+'.html'),'utf8'));
   }
-  if(dirty){fs.writeFileSync(file,JSON.stringify(bucket)+'\n');shards++;}
- }
- let consolidated=0;
- for(let i=0;i<256;i++){
-  const file=path.join(root,'public/assets/spanish-seo',i.toString(16).padStart(2,'0')+'.json');
-  const input=fs.readFileSync(file,'utf8'),bucket=JSON.parse(input);let dirty=false;
-  for(const record of Object.values(bucket)){
-   if(typeof record?.html!=='string'||!record.html.includes('data-consolidated-93-95'))continue;
-   const html=record.html.replace(/<section data-consolidated-93-95[\s\S]*?<\/section>/g,section=>section.replace(/<a\b([^>]*href="([^"]+)"[^>]*)>[\s\S]*?<\/a>/g,(all,attrs,href)=>{
+  for(const current of recordsList){
+   const slug=guideSlugFor(current);
+   if(slug){Object.assign(current,recordFromPage(pages.get(slug),current));dirty=true;records++;}
+   if(typeof current?.html!=='string'||!current.html.includes('data-consolidated-93-95'))continue;
+   const html=current.html.replace(/<section data-consolidated-93-95[\s\S]*?<\/section>/g,section=>section.replace(/<a\b([^>]*href="([^"]+)"[^>]*)>[\s\S]*?<\/a>/g,(all,attrs,href)=>{
     const slug=allSlugs.find(s=>routes['/guides/'+s]===href);
     return slug?all.replace(/>[\s\S]*<\/a>$/, '>'+escXml(allPages[slug].title.es)+'</a>'):all;
    }));
-   if(html!==record.html){record.html=html;dirty=true;consolidated++;}
+   if(html!==current.html){current.html=html;dirty=true;consolidated++;}
   }
-  if(dirty)fs.writeFileSync(file,JSON.stringify(bucket)+'\n');
+  if(dirty){fs.writeFileSync(file,JSON.stringify(bucket)+'\n');shards++;}
  }
+ return {shards,records,consolidated};
+}
+function finalize(root=path.resolve(__dirname,'..')){
+ validate();validateLegacy();
+ // Each batch runs in its own process so jsdom memory is released between batches.
+ const batchSize=Number(process.env.FINALIZE_GUIDE_BATCH_SIZE)||BATCH_SIZE;
+ for(let start=0;start<allSlugs.length;start+=batchSize){
+  const end=Math.min(allSlugs.length,start+batchSize);
+  const result=spawnSync(process.execPath,[__filename,'--batch='+start+':'+end],{cwd:root,stdio:['ignore','ignore','inherit']});
+  if(result.status!==0)throw Error('Guide rewrite batch failed: '+start+'-'+end);
+ }
+ const {shards,records,consolidated}=updateShardRecords(root);
  const listings=updateListings(root);
  return {scope:'Brand Topic Pages and legacy guide templates, generated public projections only',pages:allSlugs.length,spanishShardsUpdated:shards,spanishLookupRecordsUpdated:records,spanishConsolidatedLinksUpdated:consolidated,listings};
 }
-module.exports={finalize,rewritePage,applySitePipeline,recordFromPage,updateListings};if(require.main===module)console.log(JSON.stringify(finalize()));
+module.exports={finalize,rewritePage,applySitePipeline,recordFromPage,updateListings};if(require.main===module){
+ const batch=process.argv.find(arg=>arg.startsWith('--batch='));
+ if(batch){const [start,end]=batch.slice('--batch='.length).split(':').map(Number);rewritePages(path.resolve(__dirname,'..'),allSlugs.slice(start,end));}
+ else console.log(JSON.stringify(finalize()));
+}
