@@ -19,7 +19,7 @@ function shard(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i
 const words=s=>String(s||'').split(/\s+/).filter(Boolean).length;
 function guideWords(g,lang){const sec=lang==='en'?g.sectionsEn:g.sectionsEs,ans=lang==='en'?g.directAnswerEn:g.directAnswerEs;let n=words(ans);for(const s of sec||[]){n+=words(s.heading);for(const p of s.paragraphs||[])n+=words(p);}return n;}
 function pairsOf(guides){return guides.map(g=>({slug:g.slug,en:'/guides/'+g.slug,es:'/es/guias/'+g.esSlug})).sort((a,b)=>a.en.localeCompare(b.en));}
-function validate(guides){
+function validate(guides,{reviews}={}){
   const errors=[],{allSlugs}=require('./generate-citation-guides.cjs');
   const slugs=new Set(allSlugs()),esRoutes=new Set(Object.values(routes));
   const dailySlugs=new Set(guides.map(g=>g.slug)),seenSlug=new Set(),seenEs=new Set(),seenKw=new Set();
@@ -54,7 +54,7 @@ function validate(guides){
     if(!/^\d{4}-\d{2}-\d{2}/.test(g.date||''))bad('date missing (YYYY-MM-DD)');
     for(const s of g.sources||[])if(!/^https:\/\//.test(s.url||'')||!s.labelEn)bad('source needs https url and labelEn');
   }
-  errors.push(...editorial.validateEditorial(guides));
+  errors.push(...editorial.validateEditorial(guides,reviews?{reviews}:undefined));
   return errors;
 }
 function render(g,lang,ctx){

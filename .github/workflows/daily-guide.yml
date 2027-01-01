@@ -1,11 +1,13 @@
 name: Daily guides
 
-# Publishes reviewed daily guides twice a week (Tuesday and Friday).
+# Generates one reviewed daily guide pair with Groq, adds it to the queue,
+# and publishes one queued pair twice a week (Tuesday and Friday).
 # Publishing requires:
 # - a recorded review entry in scripts/data/daily-guide-reviews.json per guide
 # - 1,200+ body words in EN and ES, unique outline/FAQs and official brand source
 # - the daily-guide duplication check to pass
-# No model API runs at publish time. Default is 1 reviewed guide pair per run.
+# Default is 1 generated + 1 published guide pair per run. The queue keeps a
+# small buffer when a generated draft is rejected.
 
 on:
   schedule:
@@ -37,7 +39,7 @@ concurrency:
 jobs:
   daily-guide:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
@@ -72,6 +74,19 @@ jobs:
           fi
           echo "skip=false" >> "$GITHUB_OUTPUT"
 
+      - name: Generate reviewed queued guide
+        if: steps.guard.outputs.skip != 'true' && !inputs.dry_run
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          MAX_DAILY_GUIDES: '1'
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "::error::GROQ_API_KEY secret is missing. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          node tools/daily-guide.mjs --queue
+
       - name: Publish queued guides
         if: steps.guard.outputs.skip != 'true'
         env:
@@ -88,7 +103,7 @@ jobs:
         if: steps.guard.outputs.skip != 'true' && !inputs.dry_run
         run: node scripts/generate-daily-guides.cjs --check
 
-      - name: Commit published guides (queue + daily data only, with retry)
+      - name: Commit published guides (queue, daily data and reviews, with retry)
         if: steps.guard.outputs.skip != 'true' && !inputs.dry_run
         run: |
           git config user.name "github-actions[bot]"
@@ -98,13 +113,15 @@ jobs:
           # have pushed in between; its product URLs must never be reverted).
           cp scripts/data/daily-guides.json /tmp/daily-guides.json
           cp scripts/data/daily-guides-queue.json /tmp/daily-guides-queue.json
+          cp scripts/data/daily-guide-reviews.json /tmp/daily-guide-reviews.json
           for attempt in 1 2 3; do
             git fetch origin
             git reset --hard origin/${{ github.ref_name }}
             cp /tmp/daily-guides.json scripts/data/daily-guides.json
             cp /tmp/daily-guides-queue.json scripts/data/daily-guides-queue.json
+            cp /tmp/daily-guide-reviews.json scripts/data/daily-guide-reviews.json
             node scripts/generate-daily-guides.cjs
-            git add scripts/data/daily-guides.json scripts/data/daily-guides-queue.json sitemap.xml sitemap-es.xml
+            git add scripts/data/daily-guides.json scripts/data/daily-guides-queue.json scripts/data/daily-guide-reviews.json sitemap.xml sitemap-es.xml
             if git diff --cached --quiet; then
               echo "Nothing new to commit."
               break

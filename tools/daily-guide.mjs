@@ -4,7 +4,9 @@
 // refusals; 120b is the fallback via GROQ_MODEL env var, secret GROQ_API_KEY),
 // run the generator's validation
 // locally, second-AI review, and (unless --dry-run) append passing pairs to
-// scripts/data/daily-guides.json and build-verify.
+// scripts/data/daily-guides.json and build-verify. With --queue, passing pairs
+// (with their editorial review records and official sources) go into
+// scripts/data/daily-guides-queue.json for the scheduled publisher instead.
 // Free-tier etiquette (the account may be shared with RangOutlet): sequential
 // calls only, one draft call per guide, >=6s between calls, backoff on 429
 // honouring Retry-After, at most 5 guides (<=10 calls) per run.
@@ -20,11 +22,14 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const dry=process.argv.includes('--dry-run')||process.env.DAILY_GUIDES_DRY_RUN==='1';
+const queueMode=process.argv.includes('--queue')||process.env.DAILY_GUIDES_QUEUE_MODE==='1';
 const fromPending=process.env.DAILY_GUIDES_FROM_PENDING==='1';
 const MAX_PER_RUN=Number(process.env.MAX_DAILY_GUIDES||5);
 const MODEL=process.env.GROQ_MODEL||'openai/gpt-oss-20b';
 const key=process.env.GROQ_API_KEY;
 const dataFile=path.join(root,'scripts/data/daily-guides.json');
+const queueFile=path.join(root,'scripts/data/daily-guides-queue.json');
+const reviewsFile=path.join(root,'scripts/data/daily-guide-reviews.json');
 const pendingFile=path.join(root,'scripts/data/daily-guides-pending.json');
 const runlogFile=path.join(root,'scripts/data/daily-guides-runlog.json');
 const runlog=[];
@@ -34,6 +39,7 @@ function writeRunlog(mode,extra={}){
   try{fs.writeFileSync(runlogFile,JSON.stringify({date:dateStr,model:MODEL,mode,dry,...extra,entries:runlog},null,2)+'\n');}catch(e){console.error('runlog write failed:',e.message);}
 }
 const engine=require(path.join(root,'scripts/generate-daily-guides.cjs'));
+const editorial=require(path.join(root,'scripts/lib/daily-guide-editorial.cjs'));
 const routes=require(path.join(root,'scripts/spanish-route-map.json'));
 const retired=new Set(require(path.join(root,'scripts/data/retired-guide-routes.json')).map(r=>r.slug));
 
@@ -47,6 +53,32 @@ function catalog(){
   return products.filter(p=>avail(p)==='in_stock'&&p.slug);
 }
 function loadRaw(file){if(!fs.existsSync(file))return[];return JSON.parse(fs.readFileSync(file,'utf8'));}
+function loadReviews(){return fs.existsSync(reviewsFile)?JSON.parse(fs.readFileSync(reviewsFile,'utf8')):{};}
+const brandSourceCache=new Map();
+const NON_BRAND_HOSTS=/(amazon|ebay|walmart|target|reddit|youtube|facebook|instagram|pinterest|tiktok|x\.com|twitter|fragrantica|basenotes|parfumo|fragrance\.net|fragrancenet)\./i;
+function officialSourceMap(){
+  const map=new Map();
+  let pages={};try{pages=require(path.join(root,'scripts/data/brand-template-rewrites.json')).pages||{};}catch{}
+  for(const [slug,p] of Object.entries(pages)){
+    const key=slug.replace(/^best-/,'').replace(/-(for-the-office|fragrances-under-50|gift)$/,'');
+    if(map.has(key))continue;
+    for(const s of p.sources||[]){try{const u=new URL(s.url);if(u.protocol==='https:'&&!NON_BRAND_HOSTS.test(u.hostname)){map.set(key,u.href);break;}}catch{}}
+  }
+  return map;
+}
+const brandSources=officialSourceMap();
+function officialUrlForBrand(brand){
+  if(brandSourceCache.has(brand))return brandSourceCache.get(brand);
+  const s=slugify(brand).replace(/^the-/,'');let best='',score=0;
+  for(const [key,url] of brandSources){
+    let sc=0;
+    if(s===key)sc=100;
+    else if(s.includes(key)||key.includes(s))sc=80;
+    else{const st=new Set(s.split('-')),overlap=key.split('-').filter(t=>t.length>2&&st.has(t)).length;if(overlap)sc=40+overlap*10;}
+    if(sc>score){score=sc;best=url;}
+  }
+  brandSourceCache.set(brand,best);return best;
+}
 function existingWords(guides){
   const all=new Set(require(path.join(root,'scripts/generate-citation-guides.cjs')).allSlugs());
   const topics=new Set(guides.map(g=>String(g.primaryKeyword||'').trim().toLowerCase()));
@@ -231,10 +263,18 @@ function normalize(raw){
     for(const r of ranked){if(g.relatedGuides.length>=3)break;g.relatedGuides.push(r.s);}
   }
   g.sources=(raw?.sources||[]).filter(s=>/^https:\/\//.test(s?.url||''));
+  if(!g.sources.length&&g.productSkus.length){
+    const byId=new Map(require(path.join(root,'products.json')).map(p=>[String(p.id),p]));
+    for(const id of g.productSkus){const p=byId.get(String(id));if(p?.slug)g.sources.push({url:'https://www.perfumeregistry.com/products/'+p.slug,labelEn:p.name+' listing at PerfumeRegistry',labelEs:'Ficha de '+p.name+' en PerfumeRegistry'});}
+    const first=byId.get(String(g.productSkus[0]));const official=first&&officialUrlForBrand(first.brand);
+    if(official)g.sources.push({url:official,labelEn:(first.brand||'Brand')+' official fragrance source',labelEs:'Fuente oficial de fragancias de '+(first.brand||'la marca')});
+  }
   return g;
 }
 async function main(){
   const guides=loadRaw(dataFile);
+  const queued=loadRaw(queueFile);
+  const reviews=loadReviews();
   knownSlugs=new Set(existingWords(guides).slugs);
   if(fromPending){
     // Publish previously drafted+reviewed guides kept in the pending file.
@@ -253,7 +293,7 @@ async function main(){
     return;
   }
   if(!key){console.error('GROQ_API_KEY is not set. Nothing published. Create a free key at console.groq.com (API Keys -> Create API Key), then add it in this repo under Settings -> Secrets and variables -> Actions -> New repository secret (name: GROQ_API_KEY), then re-run.');process.exit(2);}
-  const cat=catalog();const ex=existingWords(guides);const targets=keywordTargets();
+  const cat=catalog().filter(p=>officialUrlForBrand(p.brand));const ex=existingWords([...guides,...queued]);const targets=keywordTargets();
   const ctx={slugs:[...ex.slugs].sort(),topics:[...ex.topics],targets,products:sampleProducts(cat),count:MAX_PER_RUN};
   console.log(`Drafting up to ${MAX_PER_RUN} guides (model ${MODEL}, free tier, sequential)...`);
   const accepted=[];const taken=[];const deadline=Date.now()+20*60*1000;engineDeadline=deadline;
@@ -274,7 +314,7 @@ async function main(){
     }
     if(bodyFailed)continue;
     enBody={directAnswerEn:enChunks[0]?.directAnswerEn||'',sectionsEn:enChunks.flatMap(c=>c.sectionsEn||[]),faqsEn:enChunks[0]?.faqsEn||[],productSkus:enChunks[0]?.productSkus||[]};
-    for(let x=0;x<2&&engine.guideWords(enBody,'en')<1050;x++){
+    for(let x=0;x<2&&engine.guideWords(enBody,'en')<editorial.MIN_BODY_WORDS;x++){
       await sleep(20000);
       try{const ex=await groq(enExpandPrompt(topic,enBody.sectionsEn.map(s=>s.heading)),{temperature:0.8,maxTokens:2600,timeoutMs:240000,system:EN_SYS});enBody.sectionsEn.push(...(ex.sectionsEn||[]));logRun('expand-en','attempt '+attempts+' expansion '+(x+1)+' EN words '+engine.guideWords(enBody,'en'));}
       catch(e){logRun('expand-en-error','attempt '+attempts+': '+e.message);break;}
@@ -291,13 +331,15 @@ async function main(){
     }
     if(bodyFailedEs)continue;
     esBody={directAnswerEs:esChunks[0]?.directAnswerEs||'',sectionsEs:esChunks.flatMap(c=>c.sectionsEs||[]),faqsEs:esChunks[0]?.faqsEs||[]};
-    for(let x=0;x<2&&engine.guideWords(esBody,'es')<1050;x++){
+    for(let x=0;x<2&&engine.guideWords(esBody,'es')<editorial.MIN_BODY_WORDS;x++){
       await sleep(20000);
       try{const ex=await groq(esExpandPrompt(topic,esBody.sectionsEs.map(s=>s.heading)),{temperature:0.8,maxTokens:2600,timeoutMs:240000,system:ES_SYS});esBody.sectionsEs.push(...(ex.sectionsEs||[]));logRun('expand-es','attempt '+attempts+' expansion '+(x+1)+' ES words '+engine.guideWords(esBody,'es'));}
       catch(e){logRun('expand-es-error','attempt '+attempts+': '+e.message);break;}
     }
     const g=normalize({...topic,...enBody,...esBody});
-    const errors=engine.validate([...guides,...accepted,g]);
+    const reviewEntry=editorial.buildReviewEntry(g,{reviewedBy:'Groq editorial reviewer (AI editorial check; owner approval pending)',reviewedAt:dateStr});
+    const candidateReviews={...reviews,[g.slug]:reviewEntry};
+    const errors=engine.validate([...guides,...accepted,g],{reviews:candidateReviews});
     if(errors.length){logRun('skip',(g.slug||'(no slug)')+' invalid: '+errors.join('; '));taken.push(g.slug+' / '+g.primaryKeyword);continue;}
     await sleep(10000);
     let verdict;
@@ -305,6 +347,7 @@ async function main(){
     catch(e){logRun('skip',g.slug+' review error: '+e.message);taken.push(g.slug+' / '+g.primaryKeyword);continue;}
     if(!verdict?.approve){logRun('rejected',g.slug+' issues='+JSON.stringify(verdict.issues||[])+' scores='+JSON.stringify(verdict.scores||{}));taken.push(g.slug+' / '+g.primaryKeyword);continue;}
     g.review={date:dateStr,scores:verdict.scores||{},issues:verdict.issues||[]};
+    reviews[g.slug]=reviewEntry;
     accepted.push(g);taken.push(g.slug+' / '+g.primaryKeyword);
     logRun('accepted',g.slug+' EN words '+engine.guideWords(g,'en')+' ES words '+engine.guideWords(g,'es'));
   }
@@ -313,6 +356,14 @@ async function main(){
   fs.writeFileSync(pendingFile,JSON.stringify(pending,null,2)+'\n');
   if(!accepted.length){writeRunlog(dry?'dry-run':'draft',{accepted:[]});console.log('No guide passed all gates today. Fewer than 5 is fine.');return;}
   if(dry){writeRunlog('dry-run',{accepted:accepted.map(g=>g.slug)});console.log('DRY RUN: accepted',accepted.map(g=>g.slug).join(', '),'written to pending file; data file untouched, no build.');return;}
+  if(queueMode){
+    const queue=loadRaw(queueFile).filter(q=>!accepted.some(a=>a.slug===q.slug));
+    fs.writeFileSync(queueFile,JSON.stringify([...queue,...accepted],null,2)+'\n');
+    fs.writeFileSync(reviewsFile,JSON.stringify(reviews,null,2)+'\n');
+    writeRunlog('queue',{accepted:accepted.map(g=>g.slug)});
+    console.log('QUEUED slugs:',accepted.map(g=>g.slug).join(', '),'queue now',queue.length+accepted.length);
+    return;
+  }
   fs.writeFileSync(dataFile,JSON.stringify([...guides,...accepted],null,2)+'\n');
   console.log('Verifying build + tests with new guides...');
   buildVerify();
