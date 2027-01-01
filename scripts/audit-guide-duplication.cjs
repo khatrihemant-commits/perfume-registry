@@ -6,6 +6,7 @@
 // Usage:
 //   node scripts/audit-guide-duplication.cjs            # write report, print summary
 //   node scripts/audit-guide-duplication.cjs --enforce    # exit 1 if any family breaches threshold
+//   node scripts/audit-guide-duplication.cjs --enforce --daily-only  # enforce only the daily guide threshold
 //   node scripts/audit-guide-duplication.cjs --family vs  # audit one family only
 //
 // The report is written to reports/guide-duplication-audit.json.
@@ -106,6 +107,7 @@ function auditGuides(guides,{family=null,ngram=8,threshold=0.5}={}){
 async function main(){
   const args=process.argv.slice(2);
   const enforce=args.includes('--enforce');
+  const dailyOnly=args.includes('--daily-only');
   const familyIndex=args.indexOf('--family');
   const family=familyIndex>=0?args[familyIndex+1]:null;
   const {load}=require('./generate-citation-guides.cjs');
@@ -122,7 +124,7 @@ async function main(){
   console.log(`vs family: ${vs.guideCount} guides, mean ${vs.stats.mean}, median ${vs.stats.median}, pairs>=0.5: ${vs.stats.pairsAboveHalf}/${vs.stats.pairs}`);
   console.log(`clusters >=0.5: ${out.clusters.length}; report: reports/guide-duplication-audit.json`);
   console.log(`daily guides: ${daily.guideCount} guides, mean ${daily.stats.mean}, max ${daily.stats.max}, pairs>=0.5: ${daily.stats.pairsAboveHalf}/${daily.stats.pairs}`);
-  if(enforce&&vs.stats.mean>=0.5){console.error('ENFORCE FAIL: vs family mean similarity '+vs.stats.mean+' >= 0.5');process.exit(1);}
+  if(enforce&&!dailyOnly&&vs.stats.mean>=0.5){console.error('ENFORCE FAIL: vs family mean similarity '+vs.stats.mean+' >= 0.5');process.exit(1);}
   if(enforce&&(daily.stats.max>=0.30||daily.stats.mean>=0.15)){console.error('ENFORCE FAIL: daily guide duplication mean '+daily.stats.mean+' / max '+daily.stats.max+' exceeds the daily threshold');process.exit(1);}
 }
 

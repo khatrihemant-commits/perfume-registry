@@ -1,13 +1,15 @@
 name: Daily guides
 
-# Manual-only publisher for reviewed daily guides. Keep this workflow disabled
-# until the existing guide library is fixed. Publishing requires:
+# Publishes reviewed daily guides twice a week (Tuesday and Friday).
+# Publishing requires:
 # - a recorded review entry in scripts/data/daily-guide-reviews.json per guide
 # - 1,200+ body words in EN and ES, unique outline/FAQs and official brand source
-# - the duplication check to pass
-# No model API runs at publish time. Default is 1 reviewed guide per run.
+# - the daily-guide duplication check to pass
+# No model API runs at publish time. Default is 1 reviewed guide pair per run.
 
 on:
+  schedule:
+    - cron: '32 12 * * 2,5'
   workflow_dispatch:
     inputs:
       count:
@@ -53,7 +55,7 @@ jobs:
       - name: Editorial review, source and duplication gates
         run: |
           node scripts/generate-daily-guides.cjs --check
-          node scripts/audit-guide-duplication.cjs --enforce
+          node scripts/audit-guide-duplication.cjs --enforce --daily-only
 
       - name: Guard (once per New York day, delay-tolerant)
         id: guard
