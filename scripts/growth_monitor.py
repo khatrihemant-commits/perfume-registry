@@ -50,8 +50,14 @@ GENERIC_STOPWORDS = {
 }
 
 
+def stem(token: str) -> str:
+    if len(token) > 3 and token.endswith("s") and not token.endswith("ss"):
+        return token[:-1]
+    return token
+
+
 def tokens(text: str) -> set[str]:
-    return {t for t in re.findall(r"[a-z0-9]+", text.lower()) if len(t) >= 2}
+    return {stem(t) for t in re.findall(r"[a-z0-9]+", text.lower()) if len(t) >= 2}
 
 
 def normalized(text: str) -> str:
@@ -133,8 +139,12 @@ def select_targets(rows: list[dict], coverage: list[set[str]], exact: set[str], 
             continue
         if any(bad in q for bad in ("site:", "http:", "https:", '"', "---", "inurl:", "intitle:")):
             continue
+        if re.search(r"\b20\d\d\b", q):
+            continue
         words = re.findall(r"[a-z0-9]+", q)
         if len(words) < 2 or len(words) > 9 or all(w.isdigit() for w in words):
+            continue
+        if set(words) & {"com", "net", "org", "www", "coupon", "coupons", "promo", "sale", "sales", "clearance", "deal", "deals"}:
             continue
         text_tokens = set(words)
         if text_tokens & SPANISH_STOPWORDS:
