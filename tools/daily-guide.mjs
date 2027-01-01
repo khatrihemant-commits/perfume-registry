@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
 
 const require=createRequire(import.meta.url);
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
@@ -90,6 +91,17 @@ function existingWords(guides){
 function keywordTargets(){
   const f=path.join(root,'tools/keyword-targets.txt');if(!fs.existsSync(f))return[];
   return fs.readFileSync(f,'utf8').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+}
+const normalizeKeyword=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+function pickKeywordTarget(targets,used){
+  for(const target of targets){
+    const key=normalizeKeyword(target);
+    if(key&&!used.has(key))return String(target).trim();
+  }
+  return null;
+}
+function applyKeywordTarget(topic,target){
+  return {...topic,primaryKeyword:String(target).trim()};
 }
 function sampleProducts(cat,n=260){
   // Deterministic-ish spread across brands so prompts stay bounded.
@@ -171,11 +183,12 @@ async function groq(prompt,{temperature=0.7,maxTokens=16384,timeoutMs=120000,sys
 const TOPIC_SHAPE = `Return ONLY a JSON object:
 {"slug":"kebab-case-english-slug-3-to-10-words","esSlug":"kebab-case-spanish-slug-different-from-english","primaryKeyword":"the ONE primary search phrase (lowercase)","relatedKeywords":["2-8 natural variations"],"titleEn":"<=110 chars","titleEs":"<=110 chars, natural Spanish","descriptionEn":"140-160 chars","descriptionEs":"140-160 chars, natural Spanish","relatedGuides":["3-5 slugs copied EXACTLY from the existing list below"],"productNeed":["1-4 short search phrases like 'Armaf woody EDT 100ml' describing ideal in-stock example listings"]}
 Rules: pick ONE unused long-tail perfume buying search not covered by the existing slugs; relatedGuides must be copied character-for-character from the list; never use difference-between-edt-edp-parfum.`;
-function topicPrompt(ctx,taken){
+function topicPrompt(ctx,taken,assignedTarget){
   return `You are the editorial engine for PerfumeRegistry (US perfume shop). Choose ONE new buying-guide topic (English + Spanish pair) not duplicating existing coverage ${taken.length?'and different from these already chosen this run: '+taken.join(', '):''}.
 Existing guide slugs (DO NOT repeat these topics; relatedGuides must come from here): ${ctx.slugs.join(',')}
 Existing primary keywords already used: ${ctx.topics.join(', ')||'(none)'}
-${ctx.targets.length?'Keyword targets to prioritise (tools/keyword-targets.txt): '+ctx.targets.join(' | '):'No keyword-target file: choose a sensible unused long-tail perfume buying search.'}
+Assigned keyword target from tools/keyword-targets.txt: "${assignedTarget}"
+You MUST use this exact phrase as primaryKeyword: "${assignedTarget}". Do not change, shorten, reorder, or add words to it. Build the guide topic around this exact query.
 ${TOPIC_SHAPE}`;
 }
 const EN_SYS='You are an experienced copywriter for an established online perfume retailer in the United States. You write helpful, factual buying guides using catalogue data supplied in the prompt. You always complete editorial writing tasks like this one and write in full-length paragraphs.';
@@ -295,15 +308,20 @@ async function main(){
   if(!key){console.error('GROQ_API_KEY is not set. Nothing published. Create a free key at console.groq.com (API Keys -> Create API Key), then add it in this repo under Settings -> Secrets and variables -> Actions -> New repository secret (name: GROQ_API_KEY), then re-run.');process.exit(2);}
   const cat=catalog().filter(p=>officialUrlForBrand(p.brand));const ex=existingWords([...guides,...queued]);const targets=keywordTargets();
   const ctx={slugs:[...ex.slugs].sort(),topics:[...ex.topics],targets,products:sampleProducts(cat),count:MAX_PER_RUN};
+  const usedKeywords=new Set(ctx.topics.map(normalizeKeyword));
   console.log(`Drafting up to ${MAX_PER_RUN} guides (model ${MODEL}, free tier, sequential)...`);
   const accepted=[];const taken=[];const deadline=Date.now()+20*60*1000;engineDeadline=deadline;
   let attempts=0;
   while(accepted.length<MAX_PER_RUN&&attempts<MAX_PER_RUN+4&&Date.now()<deadline){
     attempts++;
     if(attempts>1)await sleep(10000);
+    const assignedTarget=pickKeywordTarget(targets,usedKeywords);
+    if(!assignedTarget){logRun('no-target','all keyword targets are already used or the target file is empty');break;}
+    usedKeywords.add(normalizeKeyword(assignedTarget));
     let topic,body;
-    try{topic=await groq(topicPrompt(ctx,taken),{temperature:0.7,maxTokens:1500,timeoutMs:90000});}
+    try{topic=await groq(topicPrompt(ctx,taken,assignedTarget),{temperature:0.7,maxTokens:1500,timeoutMs:90000});}
     catch(e){logRun('topic-error','attempt '+attempts+': '+e.message);continue;}
+    topic=applyKeywordTarget(topic,assignedTarget);
     await sleep(10000);
     let enBody,esBody,bodyFailed=false;
     const enChunks=[];
@@ -370,4 +388,7 @@ async function main(){
   writeRunlog('draft',{accepted:accepted.map(g=>g.slug)});
   console.log('DONE. Published slugs:',accepted.map(g=>g.slug).join(', '));
 }
-main().catch(e=>{console.error(e.message);process.exit(1);});
+export {keywordTargets,normalizeKeyword,pickKeywordTarget,applyKeywordTarget,topicPrompt};
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
+  main().catch(e=>{console.error(e.message);process.exit(1);});
+}

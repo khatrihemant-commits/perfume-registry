@@ -1,11 +1,25 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../..');
+const {pathToFileURL}=require('node:url');
 const engine=require('../generate-daily-guides.cjs');
 const guides=engine.loadData();
 const {allSlugs}=require('../generate-citation-guides.cjs');
 const byId=new Map(require('../../products.json').map(p=>[String(p.id),p]));
 const avail=require('../lib/product-feed.cjs').availability;
+
+test('Guide generator assigns one exact unused keyword target as primaryKeyword',async()=>{
+  const generator=await import(pathToFileURL(path.join(root,'tools/daily-guide.mjs')).href);
+  const targets=['best easiest cologne','victoria secret perfume sizes'];
+  const used=new Set(['best easiest cologne']);
+  assert.equal(generator.pickKeywordTarget(targets,used),'victoria secret perfume sizes');
+  used.add('victoria secret perfume sizes');
+  assert.equal(generator.pickKeywordTarget(targets,used),null);
+  const topic=generator.applyKeywordTarget({primaryKeyword:'model rewrote this'},'victoria secret perfume sizes');
+  assert.equal(topic.primaryKeyword,'victoria secret perfume sizes');
+  const prompt=generator.topicPrompt({slugs:[],topics:[]},[],'victoria secret perfume sizes');
+  assert.match(prompt,/MUST use this exact phrase as primaryKeyword: "victoria secret perfume sizes"/);
+});
 
 test('Daily guides data validates (unique slugs/keywords, >=1200 words each language, links, catalog SKUs)',()=>{
   assert.deepEqual(engine.validate(guides),[]);
