@@ -87,6 +87,7 @@ step node scripts/audit-guide-routes.cjs
 step node scripts/normalize-page-headings.cjs public
 step node scripts/normalize-business-identity.cjs public
 step node scripts/inject-google-consent.cjs public
+step node scripts/inject-openai-ads.cjs public
 step node scripts/audit-business-identity.cjs public
 step node scripts/audit-ai-resources.cjs public
 echo 'Public directory prepared (admin isolated behind Worker; source files excluded).'
