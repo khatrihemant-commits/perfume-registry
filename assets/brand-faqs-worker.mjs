@@ -3,19 +3,19 @@ export const BRAND_FAQS = {
   "4711": [
     [
       "What 4711 fragrances and collections are available on PerfumeRegistry?",
-      "The 4711 catalog contains 52 listings, with 0 explicitly confirmed in stock and 43 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: 4711 Acqua Colonia Blood Orange & Basil Eau De Cologne Spray (Unisex) 5.7 oz | 4711 Acqua Colonia Blood Orange & Basil Shower Gel 6.8 oz."
+      "The 4711 catalog contains 53 listings, with 0 explicitly confirmed in stock and 45 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: 4711 Acqua Colonia Blood Orange & Basil Eau De Cologne Spray (Unisex) 5.7 oz | 4711 Acqua Colonia Blood Orange & Basil Shower Gel 6.8 oz."
     ],
     [
       "Does 4711 list fragrances for men, women, or unisex wear?",
-      "4711 listings carry 2 supplied gender labels across 52 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 29; Women: 23."
+      "4711 listings carry 2 supplied gender labels across 53 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 30; Women: 23."
     ],
     [
       "Which 4711 formats can I compare here?",
-      "4711 records contain 6 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Cologne: 34; Body Spray: 1; Deodorant: 1; Not supplied: 9; Cologne: 6; After Shave: 1."
+      "4711 records contain 6 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Cologne: 34; Body Spray: 1; Deodorant: 1; Not supplied: 10; Cologne: 6; After Shave: 1."
     ],
     [
       "Which 4711 sizes appear in this catalog?",
-      "4711 has 50 listings with comparable simple bottle volumes and 2 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 1.7–27 oz; most frequent size labels: 3.4 oz (26); 6.8 oz (9); 5.7 oz (5)."
+      "4711 has 50 listings with comparable simple bottle volumes and 3 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 1.7–27 oz; most frequent size labels: 3.4 oz (26); 6.8 oz (9); 5.7 oz (5)."
     ],
     [
       "What is the smallest listed bottle volume for 4711?",
@@ -27,15 +27,15 @@ export const BRAND_FAQS = {
     ],
     [
       "What packaging conditions are disclosed for 4711 listings?",
-      "4711 catalog records include 0 explicitly boxed labels and 35 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 13; unboxed: 4; condition not labeled: 35."
+      "4711 catalog records include 0 explicitly boxed labels and 36 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 13; unboxed: 4; condition not labeled: 36."
     ],
     [
       "How much do 4711 perfumes and colognes cost?",
-      "Current 4711 catalog retail prices span $5.99–$72.89 USD across 52 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
+      "Current 4711 catalog retail prices span $1.48–$72.89 USD across 53 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
     ],
     [
       "Where do I check 4711 price and availability?",
-      "No 4711 listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 43 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $5.99 USD; its linked product page must be checked for availability."
+      "No 4711 listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 45 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $1.48 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to 4711 orders?",
@@ -45,7 +45,7 @@ export const BRAND_FAQS = {
   "viktor-and-rolf": [
     [
       "How should I compare Viktor & Rolf products?",
-      "For Viktor & Rolf, Match the full the brand fragrance name, format, size and packaging condition; Similar names do not establish that two listings are the same product, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 52 listings; 0 explicitly confirmed in stock; 44 availability unverified; Examples of supplied titles: Viktor & Rolf Bon Bon Eau De Parfum Spray (unboxed) 1 oz | Viktor & Rolf Bon Bon Eau De Parfum Spray (unboxed) 1.7 oz."
+      "For Viktor & Rolf, Match the full the brand fragrance name, format, size and packaging condition; Similar names do not establish that two listings are the same product, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 52 listings; 0 explicitly confirmed in stock; 45 availability unverified; Examples of supplied titles: Viktor & Rolf Bon Bon Eau De Parfum Spray (unboxed) 1 oz | Viktor & Rolf Bon Bon Eau De Parfum Spray (unboxed) 1.7 oz."
     ],
     [
       "Does Viktor & Rolf list fragrances for men, women, or unisex wear?",
@@ -65,7 +65,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Which Viktor & Rolf listing has the lowest eligible price per ounce?",
-      "The lowest eligible Viktor & Rolf comparison is $29.78 per listed ounce for the 3.4 oz listing identified below, using its current catalog retail price divided by the supplied ounces; this excludes shipping and tax and does not convert milliliters, add set components, or promise the same value for another edition. Eligible listing: Viktor & Rolf Flowerbomb Eau De Parfum Spray (Tester) 3.4 oz; catalog price $101.24 USD."
+      "The lowest eligible Viktor & Rolf comparison is $29.25 per listed ounce for the 3 oz listing identified below, using its current catalog retail price divided by the supplied ounces; this excludes shipping and tax and does not convert milliliters, add set components, or promise the same value for another edition. Eligible listing: Viktor & Rolf Spicebomb Eau De Toilette Spray 3 oz; catalog price $87.74 USD."
     ],
     [
       "What should I check before giving Viktor & Rolf as a gift?",
@@ -77,7 +77,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Viktor & Rolf fragrance?",
-      "No Viktor & Rolf listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 44 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
+      "No Viktor & Rolf listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 45 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Do store return terms apply to Viktor & Rolf orders?",
@@ -87,19 +87,19 @@ export const BRAND_FAQS = {
   "boucheron": [
     [
       "How should I compare Boucheron products?",
-      "For Boucheron, Match the full the brand fragrance name, format, size and packaging condition; Similar names do not establish that two listings are the same product, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 30 listings; 0 explicitly confirmed in stock; 26 availability unverified; Examples of supplied titles: Boucheron Ambre D'alexandrie Eau De Parfum Spray 4.1 oz | Boucheron Cuir De Venise Eau De Parfum Spray (Unisex) 4.2 oz."
+      "For Boucheron, Match the full the brand fragrance name, format, size and packaging condition; Similar names do not establish that two listings are the same product, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 31 listings; 0 explicitly confirmed in stock; 27 availability unverified; Examples of supplied titles: Boucheron Ambre D'alexandrie Eau De Parfum Spray 4.1 oz | Boucheron Cuir De Venise Eau De Parfum Spray (Unisex) 4.2 oz."
     ],
     [
       "Does Boucheron list fragrances for men, women, or unisex wear?",
-      "Boucheron listings carry 2 supplied gender labels across 30 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 13; Women: 17."
+      "Boucheron listings carry 2 supplied gender labels across 31 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 13; Women: 18."
     ],
     [
       "Which Boucheron concentrations and formats can I compare?",
-      "Boucheron records contain 2 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 22; Eau de Toilette: 8."
+      "Boucheron records contain 2 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 23; Eau de Toilette: 8."
     ],
     [
       "What bottle sizes are listed for Boucheron fragrances?",
-      "Boucheron has 26 listings with comparable simple bottle volumes and 4 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 1.7–4.2 oz; most frequent size labels: 3.4 oz (8); 1.7 oz (6); 3.3 oz (6)."
+      "Boucheron has 27 listings with comparable simple bottle volumes and 4 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 1.7–4.2 oz; most frequent size labels: 3.4 oz (8); 3.3 oz (7); 1.7 oz (6)."
     ],
     [
       "Does Boucheron have travel, roll-on or mini listings?",
@@ -111,7 +111,7 @@ export const BRAND_FAQS = {
     ],
     [
       "What should I check before giving Boucheron as a gift?",
-      "For Boucheron, Check the exact the brand listing for tester, unboxed or gift set conditions; Do not assume a sealed box, cap or extra items, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Recorded condition labels: explicitly boxed: 0; tester: 5; unboxed: 2; condition not labeled: 23."
+      "For Boucheron, Check the exact the brand listing for tester, unboxed or gift set conditions; Do not assume a sealed box, cap or extra items, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Recorded condition labels: explicitly boxed: 0; tester: 5; unboxed: 3; condition not labeled: 23."
     ],
     [
       "Where can I confirm the current Boucheron price?",
@@ -119,7 +119,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Boucheron fragrance?",
-      "No Boucheron listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 26 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $10.48 USD; its linked product page must be checked for availability."
+      "No Boucheron listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 27 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $10.48 USD; its linked product page must be checked for availability."
     ],
     [
       "Do store return terms apply to Boucheron orders?",
@@ -129,7 +129,7 @@ export const BRAND_FAQS = {
   "jo-malone": [
     [
       "How should I compare Jo Malone products?",
-      "For Jo Malone, Match the full the brand fragrance name, format, size and packaging condition; Similar names do not establish that two listings are the same product, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 51 listings; 0 explicitly confirmed in stock; 46 availability unverified; Examples of supplied titles: Jo Malone Wood Sage & Sea Salt Cologne Spray (Unisex) 3.4 oz | Jo Malone 154 Cologne Spray (unisex-unboxed) 3.4 oz."
+      "For Jo Malone, Match the full the brand fragrance name, format, size and packaging condition; Similar names do not establish that two listings are the same product, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 51 listings; 0 explicitly confirmed in stock; 45 availability unverified; Examples of supplied titles: Jo Malone Wood Sage & Sea Salt Cologne Spray (Unisex) 3.4 oz | Jo Malone 154 Cologne Spray (unisex-unboxed) 3.4 oz."
     ],
     [
       "Does Jo Malone list fragrances for men, women, or unisex wear?",
@@ -161,7 +161,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Jo Malone fragrance?",
-      "No Jo Malone listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 46 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $83.69 USD; its linked product page must be checked for availability."
+      "No Jo Malone listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 45 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $83.69 USD; its linked product page must be checked for availability."
     ],
     [
       "Do store return terms apply to Jo Malone orders?",
@@ -171,7 +171,7 @@ export const BRAND_FAQS = {
   "juicy-couture": [
     [
       "How should I compare Juicy Couture products?",
-      "For Juicy Couture, Match the full the brand fragrance name, format, size and packaging condition; Similar names do not establish that two listings are the same product, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 63 listings; 0 explicitly confirmed in stock; 50 availability unverified; Examples of supplied titles: Juicy Couture Bye Bye Blue Eau De Toilette Spray 2.5 oz | Juicy Couture Couture Couture Eau De Parfum Spray 1 oz."
+      "For Juicy Couture, Match the full the brand fragrance name, format, size and packaging condition; Similar names do not establish that two listings are the same product, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 63 listings; 0 explicitly confirmed in stock; 49 availability unverified; Examples of supplied titles: Juicy Couture Bye Bye Blue Eau De Toilette Spray 2.5 oz | Juicy Couture Couture Couture Eau De Parfum Spray 1 oz."
     ],
     [
       "Does Juicy Couture list fragrances for men, women, or unisex wear?",
@@ -203,7 +203,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Juicy Couture fragrance?",
-      "No Juicy Couture listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 50 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $25.48 USD; its linked product page must be checked for availability."
+      "No Juicy Couture listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 49 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $25.48 USD; its linked product page must be checked for availability."
     ],
     [
       "Do store return terms apply to Juicy Couture orders?",
@@ -213,19 +213,19 @@ export const BRAND_FAQS = {
   "lancome": [
     [
       "How should I compare Lancome products?",
-      "For Lancome, Match the full the brand fragrance name, format, size and packaging condition; Similar names do not establish that two listings are the same product, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 58 listings; 0 explicitly confirmed in stock; 55 availability unverified; Examples of supplied titles: Lancome Absolue I Flamed A Rose Eau De Parfum Spray (Unisex) 3.4 oz | Lancome Bi Facil Bi Facil 4.2 oz."
+      "For Lancome, Match the full the brand fragrance name, format, size and packaging condition; Similar names do not establish that two listings are the same product, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 59 listings; 0 explicitly confirmed in stock; 56 availability unverified; Examples of supplied titles: Lancome Absolue I Flamed A Rose Eau De Parfum Spray (Unisex) 3.4 oz | Lancome Bi Facil Bi Facil 4.2 oz."
     ],
     [
       "Does Lancome list fragrances for men, women, or unisex wear?",
-      "Lancome listings carry 1 supplied gender labels across 58 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Women: 58."
+      "Lancome listings carry 1 supplied gender labels across 59 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Women: 59."
     ],
     [
       "Which Lancome concentrations and formats can I compare?",
-      "Lancome records contain 4 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 49; Eau de Toilette: 7; Not supplied: 1; Extrait de Parfum: 1."
+      "Lancome records contain 4 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 49; Eau de Toilette: 8; Not supplied: 1; Extrait de Parfum: 1."
     ],
     [
       "What bottle sizes are listed for Lancome fragrances?",
-      "Lancome has 55 listings with comparable simple bottle volumes and 3 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.17–5 oz; most frequent size labels: 3.4 oz (20); 1.7 oz (14); 1 oz (8)."
+      "Lancome has 56 listings with comparable simple bottle volumes and 3 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.17–5 oz; most frequent size labels: 3.4 oz (20); 1.7 oz (15); 1 oz (8)."
     ],
     [
       "Does Lancome have travel, roll-on or mini listings?",
@@ -237,7 +237,7 @@ export const BRAND_FAQS = {
     ],
     [
       "What should I check before giving Lancome as a gift?",
-      "For Lancome, Check the exact the brand listing for tester, unboxed or gift set conditions; Do not assume a sealed box, cap or extra items, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Recorded condition labels: explicitly boxed: 0; tester: 3; unboxed: 4; condition not labeled: 51."
+      "For Lancome, Check the exact the brand listing for tester, unboxed or gift set conditions; Do not assume a sealed box, cap or extra items, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Recorded condition labels: explicitly boxed: 0; tester: 3; unboxed: 4; condition not labeled: 52."
     ],
     [
       "Where can I confirm the current Lancome price?",
@@ -245,7 +245,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Lancome fragrance?",
-      "No Lancome listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 55 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $28.48 USD; its linked product page must be checked for availability."
+      "No Lancome listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 56 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $28.48 USD; its linked product page must be checked for availability."
     ],
     [
       "Do store return terms apply to Lancome orders?",
@@ -297,7 +297,7 @@ export const BRAND_FAQS = {
   "ralph-lauren": [
     [
       "Does this list show every cologne Ralph Lauren has ever released?",
-      "For Ralph Lauren, Looking for a list of all colognes the brand has released; This table lists our current the brand catalog records only; It is not a complete release history and does not claim discontinued editions are available, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 76 listings; 0 explicitly confirmed in stock; 61 availability unverified; Examples of supplied titles: Ralph Lauren Polo Cologne Intense | Ralph Lauren Big Pony Blue Eau De Toilette Spray 1.7 oz."
+      "For Ralph Lauren, Looking for a list of all colognes the brand has released; This table lists our current the brand catalog records only; It is not a complete release history and does not claim discontinued editions are available, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 76 listings; 0 explicitly confirmed in stock; 60 availability unverified; Examples of supplied titles: Ralph Lauren Polo Cologne Intense | Ralph Lauren Big Pony Blue Eau De Toilette Spray 1.7 oz."
     ],
     [
       "Does Ralph Lauren list fragrances for men, women, or unisex wear?",
@@ -329,7 +329,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Ralph Lauren fragrance?",
-      "No Ralph Lauren listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 61 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
+      "No Ralph Lauren listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 60 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Do store return terms apply to Ralph Lauren orders?",
@@ -465,7 +465,7 @@ export const BRAND_FAQS = {
   "versace": [
     [
       "What Versace fragrances and collections are available on PerfumeRegistry?",
-      "The Versace catalog contains 150 listings, with 0 explicitly confirmed in stock and 129 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Versace Eros Eau De Parfum Spray (Tester) 3.4 oz | Versace Eros Eau De Parfum Spray 1.7 oz."
+      "The Versace catalog contains 150 listings, with 0 explicitly confirmed in stock and 133 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Versace Eros Eau De Parfum Spray (Tester) 3.4 oz | Versace Eros Eau De Parfum Spray 1.7 oz."
     ],
     [
       "Does Versace list fragrances for men, women, or unisex wear?",
@@ -497,7 +497,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Versace fragrance?",
-      "No Versace listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 129 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
+      "No Versace listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 133 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Versace fragrances on PerfumeRegistry authentic?",
@@ -507,7 +507,7 @@ export const BRAND_FAQS = {
   "chanel": [
     [
       "What Chanel fragrances and collections are available on PerfumeRegistry?",
-      "The Chanel catalog contains 12 listings, with 0 explicitly confirmed in stock and 9 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Chanel 19 Poudre Eau De Parfum Spray 3.4 oz | Chanel Allure Eau De Toilette Spray 3.4 oz."
+      "The Chanel catalog contains 12 listings, with 0 explicitly confirmed in stock and 8 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Chanel 19 Poudre Eau De Parfum Spray 3.4 oz | Chanel Allure Eau De Toilette Spray 3.4 oz."
     ],
     [
       "Does Chanel list fragrances for men, women, or unisex wear?",
@@ -539,7 +539,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Chanel fragrance?",
-      "No Chanel listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 9 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $229.49 USD; its linked product page must be checked for availability."
+      "No Chanel listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 8 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $229.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Chanel fragrances on PerfumeRegistry authentic?",
@@ -633,7 +633,7 @@ export const BRAND_FAQS = {
   "yves-saint-laurent": [
     [
       "What Yves Saint Laurent fragrances and collections are available on PerfumeRegistry?",
-      "The Yves Saint Laurent catalog contains 87 listings, with 0 explicitly confirmed in stock and 75 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Yves Saint Laurent Black Opium Le Parfum | Yves Saint Laurent Libre Le Parfum."
+      "The Yves Saint Laurent catalog contains 87 listings, with 0 explicitly confirmed in stock and 74 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Yves Saint Laurent Black Opium Le Parfum | Yves Saint Laurent Libre Le Parfum."
     ],
     [
       "Does Yves Saint Laurent list fragrances for men, women, or unisex wear?",
@@ -665,7 +665,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Yves Saint Laurent fragrance?",
-      "No Yves Saint Laurent listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 75 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $41.84 USD; its linked product page must be checked for availability."
+      "No Yves Saint Laurent listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 74 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $41.84 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Yves Saint Laurent fragrances on PerfumeRegistry authentic?",
@@ -675,7 +675,7 @@ export const BRAND_FAQS = {
   "armaf": [
     [
       "What Armaf fragrances and collections are available on PerfumeRegistry?",
-      "The Armaf catalog contains 333 listings, with 0 explicitly confirmed in stock and 321 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Armaf Club De Nuit Intense Body Spray 6.8 oz | Armaf Club De Nuit Lionheart Eau De Parfum Spray 3.4 oz."
+      "The Armaf catalog contains 333 listings, with 0 explicitly confirmed in stock and 320 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Armaf Club De Nuit Intense Body Spray 6.8 oz | Armaf Club De Nuit Lionheart Eau De Parfum Spray 3.4 oz."
     ],
     [
       "Does Armaf list fragrances for men, women, or unisex wear?",
@@ -707,7 +707,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Armaf fragrance?",
-      "No Armaf listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 321 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $7.49 USD; its linked product page must be checked for availability."
+      "No Armaf listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 320 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $7.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Armaf fragrances on PerfumeRegistry authentic?",
@@ -717,19 +717,19 @@ export const BRAND_FAQS = {
   "calvin-klein": [
     [
       "Where can I compare Calvin Klein bottles in this catalog?",
-      "For Calvin Klein, Use this brand collection to compare complete product names, concentrations and sizes; CK One EDT and Beauty EDP are separate fragrances; check the exact listing rather than comparing names alone, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 160 listings; 0 explicitly confirmed in stock; 143 availability unverified; Examples of supplied titles: Calvin Klein Ck Be Eau De Toilette Spray (Unisex) 1.7 oz | Calvin Klein Ck Be Eau De Toilette Spray (Unisex) 3.4 oz."
+      "For Calvin Klein, Use this brand collection to compare complete product names, concentrations and sizes; CK One EDT and Beauty EDP are separate fragrances; check the exact listing rather than comparing names alone, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 162 listings; 0 explicitly confirmed in stock; 145 availability unverified; Examples of supplied titles: Calvin Klein Ck Be Eau De Toilette Spray (Unisex) 1.7 oz | Calvin Klein Ck Be Eau De Toilette Spray (Unisex) 3.4 oz."
     ],
     [
       "Does Calvin Klein list fragrances for men, women, or unisex wear?",
-      "Calvin Klein listings carry 2 supplied gender labels across 160 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 90; Women: 70."
+      "Calvin Klein listings carry 2 supplied gender labels across 162 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 91; Women: 71."
     ],
     [
       "Which Calvin Klein concentrations and formats can I compare?",
-      "Calvin Klein records contain 7 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Body Spray: 5; Eau de Toilette: 87; After Shave: 4; Deodorant: 9; Eau de Parfum: 34; Not supplied: 10; Parfum: 11."
+      "Calvin Klein records contain 7 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Body Spray: 5; Eau de Toilette: 88; After Shave: 4; Deodorant: 9; Eau de Parfum: 35; Not supplied: 10; Parfum: 11."
     ],
     [
       "What should I check when choosing a Calvin Klein Beauty size?",
-      "For Calvin Klein, Compare the full Beauty Eau de Parfum title, bottle size, price per ounce and packaging condition; Beauty and Sheer Beauty are not interchangeable names; Read the product page for current details, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Supplied size ranges: 0.34–10 oz; most frequent size labels: 3.4 oz (57); 1.7 oz (21); 6.7 oz (16)."
+      "For Calvin Klein, Compare the full Beauty Eau de Parfum title, bottle size, price per ounce and packaging condition; Beauty and Sheer Beauty are not interchangeable names; Read the product page for current details, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Supplied size ranges: 0.34–10 oz; most frequent size labels: 3.4 oz (58); 1.7 oz (21); 6.7 oz (16)."
     ],
     [
       "Does Calvin Klein have travel, roll-on or mini listings?",
@@ -741,7 +741,7 @@ export const BRAND_FAQS = {
     ],
     [
       "How do I identify a Calvin Klein tester or unboxed listing?",
-      "For Calvin Klein, Read the full item title for Tester or Unboxed; Packaging can differ from a standard boxed bottle; review the particular listing rather than assuming every item is factory sealed or includes a cap, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Recorded condition labels: explicitly boxed: 0; tester: 15; unboxed: 14; condition not labeled: 131."
+      "For Calvin Klein, Read the full item title for Tester or Unboxed; Packaging can differ from a standard boxed bottle; review the particular listing rather than assuming every item is factory sealed or includes a cap, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Recorded condition labels: explicitly boxed: 0; tester: 15; unboxed: 16; condition not labeled: 131."
     ],
     [
       "Where are Calvin Klein prices and shipping terms confirmed?",
@@ -749,7 +749,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Calvin Klein fragrance?",
-      "No Calvin Klein listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 143 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
+      "No Calvin Klein listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 145 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Calvin Klein fragrances on PerfumeRegistry authentic?",
@@ -759,19 +759,19 @@ export const BRAND_FAQS = {
   "hugo-boss": [
     [
       "What Hugo Boss fragrances and collections are available on PerfumeRegistry?",
-      "The Hugo Boss catalog contains 124 listings, with 0 explicitly confirmed in stock and 111 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Hugo Boss Hugo Extreme Eau De Parfum Spray 2.5 oz | Hugo Boss Baldessarini After Shave Balm 2.5 oz."
+      "The Hugo Boss catalog contains 125 listings, with 0 explicitly confirmed in stock and 113 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Hugo Boss Hugo Extreme Eau De Parfum Spray 2.5 oz | Hugo Boss Baldessarini After Shave Balm 2.5 oz."
     ],
     [
       "Does Hugo Boss list fragrances for men, women, or unisex wear?",
-      "Hugo Boss listings carry 2 supplied gender labels across 124 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 92; Women: 32."
+      "Hugo Boss listings carry 2 supplied gender labels across 125 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 93; Women: 32."
     ],
     [
       "Which Hugo Boss concentrations and formats can I compare?",
-      "Hugo Boss records contain 7 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Cologne: 3; After Shave: 5; Cologne: 1; Eau de Toilette: 66; Deodorant: 6; Eau de Parfum: 37; Parfum: 6."
+      "Hugo Boss records contain 7 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Cologne: 3; After Shave: 5; Cologne: 1; Eau de Toilette: 67; Deodorant: 6; Eau de Parfum: 37; Parfum: 6."
     ],
     [
       "What bottle sizes are listed for Hugo Boss fragrances?",
-      "Hugo Boss has 123 listings with comparable simple bottle volumes and 1 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 1–6.7 oz; most frequent size labels: 2.5 oz (25); 3.3 oz (25); 3.4 oz (12)."
+      "Hugo Boss has 124 listings with comparable simple bottle volumes and 1 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 1–6.7 oz; most frequent size labels: 2.5 oz (25); 3.3 oz (25); 3.4 oz (12)."
     ],
     [
       "Does Hugo Boss have travel, roll-on or mini listings?",
@@ -783,15 +783,15 @@ export const BRAND_FAQS = {
     ],
     [
       "What packaging conditions are disclosed for Hugo Boss listings?",
-      "Hugo Boss catalog records include 0 explicitly boxed labels and 104 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 17; unboxed: 3; condition not labeled: 104."
+      "Hugo Boss catalog records include 0 explicitly boxed labels and 105 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 17; unboxed: 3; condition not labeled: 105."
     ],
     [
       "How much do Hugo Boss perfumes and colognes cost?",
-      "Current Hugo Boss catalog retail prices span $14.98–$252.44 USD across 124 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
+      "Current Hugo Boss catalog retail prices span $14.98–$252.44 USD across 125 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
     ],
     [
       "Can I verify a lowest-priced in-stock Hugo Boss fragrance?",
-      "No Hugo Boss listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 111 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $14.98 USD; its linked product page must be checked for availability."
+      "No Hugo Boss listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 113 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $14.98 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Hugo Boss fragrances on PerfumeRegistry authentic?",
@@ -801,7 +801,7 @@ export const BRAND_FAQS = {
   "burberry": [
     [
       "Does the Burberry catalog index combine every Her and Goddess edition?",
-      "For Burberry, Compare the brand flankers by their complete names; Her and Goddess are different collections; an EDT, EDP or gift set is not automatically the same purchase, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 99 listings; 0 explicitly confirmed in stock; 87 availability unverified; Examples of supplied titles: Burberry Brit Eau De Toilette Spray 1.7 oz | Burberry Brit Eau De Toilette Spray 3.4 oz."
+      "For Burberry, Compare the brand flankers by their complete names; Her and Goddess are different collections; an EDT, EDP or gift set is not automatically the same purchase, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 99 listings; 0 explicitly confirmed in stock; 88 availability unverified; Examples of supplied titles: Burberry Brit Eau De Toilette Spray 1.7 oz | Burberry Brit Eau De Toilette Spray 3.4 oz."
     ],
     [
       "Does Burberry list fragrances for men, women, or unisex wear?",
@@ -833,7 +833,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Burberry fragrance?",
-      "No Burberry listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 87 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
+      "No Burberry listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 88 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Burberry fragrances on PerfumeRegistry authentic?",
@@ -843,7 +843,7 @@ export const BRAND_FAQS = {
   "gucci": [
     [
       "What Gucci fragrances and collections are available on PerfumeRegistry?",
-      "The Gucci catalog contains 85 listings, with 0 explicitly confirmed in stock and 74 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Gucci Guilty Absolute Eau De Parfum Spray 3 oz | Gucci A Song for the Rose Eau De Parfum Spray 3.3 oz."
+      "The Gucci catalog contains 85 listings, with 0 explicitly confirmed in stock and 72 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Gucci Guilty Absolute Eau De Parfum Spray 3 oz | Gucci A Song for the Rose Eau De Parfum Spray 3.3 oz."
     ],
     [
       "Does Gucci list fragrances for men, women, or unisex wear?",
@@ -875,7 +875,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Gucci fragrance?",
-      "No Gucci listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 74 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $7.49 USD; its linked product page must be checked for availability."
+      "No Gucci listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 72 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $7.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Gucci fragrances on PerfumeRegistry authentic?",
@@ -927,7 +927,7 @@ export const BRAND_FAQS = {
   "paco-rabanne": [
     [
       "What Paco Rabanne fragrances and collections are available on PerfumeRegistry?",
-      "The Paco Rabanne catalog contains 153 listings, with 0 explicitly confirmed in stock and 137 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Paco Rabanne 1 Million Parfum | Paco Rabanne 1 Million After Shave (unboxed) 3.4 oz."
+      "The Paco Rabanne catalog contains 153 listings, with 0 explicitly confirmed in stock and 138 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Paco Rabanne 1 Million Parfum | Paco Rabanne 1 Million After Shave (unboxed) 3.4 oz."
     ],
     [
       "Does Paco Rabanne list fragrances for men, women, or unisex wear?",
@@ -959,7 +959,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Paco Rabanne fragrance?",
-      "No Paco Rabanne listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 137 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
+      "No Paco Rabanne listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 138 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Paco Rabanne fragrances on PerfumeRegistry authentic?",
@@ -969,7 +969,7 @@ export const BRAND_FAQS = {
   "dolce-gabbana": [
     [
       "What Dolce & Gabbana fragrances and collections are available on PerfumeRegistry?",
-      "The Dolce & Gabbana catalog contains 142 listings, with 0 explicitly confirmed in stock and 122 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Dolce & Gabbana Devotion Eau De Parfum Spray 1.7 oz | Dolce & Gabbana Light Blue Capri in Love Eau De Parfum Spray 1.7 oz."
+      "The Dolce & Gabbana catalog contains 142 listings, with 0 explicitly confirmed in stock and 124 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Dolce & Gabbana Devotion Eau De Parfum Spray 1.7 oz | Dolce & Gabbana Light Blue Capri in Love Eau De Parfum Spray 1.7 oz."
     ],
     [
       "Does Dolce & Gabbana list fragrances for men, women, or unisex wear?",
@@ -1001,7 +1001,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Dolce & Gabbana fragrance?",
-      "No Dolce & Gabbana listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 122 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
+      "No Dolce & Gabbana listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 124 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Dolce & Gabbana fragrances on PerfumeRegistry authentic?",
@@ -1011,19 +1011,19 @@ export const BRAND_FAQS = {
   "prada": [
     [
       "What Prada fragrances and collections are available on PerfumeRegistry?",
-      "The Prada catalog contains 59 listings, with 0 explicitly confirmed in stock and 45 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Prada Paradigme Le Parfum | Prada Amber Eau De Parfum Spray 2.7 oz."
+      "The Prada catalog contains 60 listings, with 0 explicitly confirmed in stock and 45 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Prada Paradigme Le Parfum | Prada Amber Eau De Parfum Spray 2.7 oz."
     ],
     [
       "Does Prada list fragrances for men, women, or unisex wear?",
-      "Prada listings carry 2 supplied gender labels across 59 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 33; Women: 26."
+      "Prada listings carry 2 supplied gender labels across 60 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 34; Women: 26."
     ],
     [
       "Which Prada concentrations and formats can I compare?",
-      "Prada records contain 3 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 34; Eau de Toilette: 19; Parfum: 6."
+      "Prada records contain 3 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 35; Eau de Toilette: 19; Parfum: 6."
     ],
     [
       "What bottle sizes are listed for Prada fragrances?",
-      "Prada has 55 listings with comparable simple bottle volumes and 4 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.23–5.1 oz; most frequent size labels: 3.4 oz (23); 1.7 oz (11); 3.3 oz (6)."
+      "Prada has 56 listings with comparable simple bottle volumes and 4 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.23–5.1 oz; most frequent size labels: 3.4 oz (23); 1.7 oz (12); 3.3 oz (6)."
     ],
     [
       "Does Prada have travel, roll-on or mini listings?",
@@ -1035,11 +1035,11 @@ export const BRAND_FAQS = {
     ],
     [
       "What packaging conditions are disclosed for Prada listings?",
-      "Prada catalog records include 0 explicitly boxed labels and 54 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 3; unboxed: 2; condition not labeled: 54."
+      "Prada catalog records include 0 explicitly boxed labels and 55 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 3; unboxed: 2; condition not labeled: 55."
     ],
     [
       "How much do Prada perfumes and colognes cost?",
-      "Current Prada catalog retail prices span $35.98–$406.34 USD across 59 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
+      "Current Prada catalog retail prices span $35.98–$406.34 USD across 60 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
     ],
     [
       "Can I verify a lowest-priced in-stock Prada fragrance?",
@@ -1179,19 +1179,19 @@ export const BRAND_FAQS = {
   "lattafa": [
     [
       "What Lattafa fragrances and collections are available on PerfumeRegistry?",
-      "The Lattafa catalog contains 374 listings, with 0 explicitly confirmed in stock and 350 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Lattafa Asateer Eau De Parfum Spray 3.4 oz | Lattafa Fakhar Eau De Parfum Spray 3.4 oz."
+      "The Lattafa catalog contains 375 listings, with 0 explicitly confirmed in stock and 351 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Lattafa Asateer Eau De Parfum Spray 3.4 oz | Lattafa Fakhar Eau De Parfum Spray 3.4 oz."
     ],
     [
       "Does Lattafa list fragrances for men, women, or unisex wear?",
-      "Lattafa listings carry 2 supplied gender labels across 374 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 157; Women: 217."
+      "Lattafa listings carry 2 supplied gender labels across 375 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 157; Women: 218."
     ],
     [
       "Which Lattafa concentrations and formats can I compare?",
-      "Lattafa records contain 5 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 352; Body Spray: 4; Not supplied: 11; Deodorant: 2; Perfume Oil: 5."
+      "Lattafa records contain 5 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 353; Body Spray: 4; Not supplied: 11; Deodorant: 2; Perfume Oil: 5."
     ],
     [
       "What bottle sizes are listed for Lattafa fragrances?",
-      "Lattafa has 361 listings with comparable simple bottle volumes and 13 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.08–6.7 oz; most frequent size labels: 3.4 oz (294); .67 oz (10); 5.07 oz (9)."
+      "Lattafa has 362 listings with comparable simple bottle volumes and 13 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.08–6.7 oz; most frequent size labels: 3.4 oz (295); .67 oz (10); 5.07 oz (9)."
     ],
     [
       "Does Lattafa have travel, roll-on or mini listings?",
@@ -1203,15 +1203,15 @@ export const BRAND_FAQS = {
     ],
     [
       "What packaging conditions are disclosed for Lattafa listings?",
-      "Lattafa catalog records include 0 explicitly boxed labels and 335 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 2; unboxed: 37; condition not labeled: 335."
+      "Lattafa catalog records include 0 explicitly boxed labels and 335 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 2; unboxed: 38; condition not labeled: 335."
     ],
     [
       "How much do Lattafa perfumes and colognes cost?",
-      "Current Lattafa catalog retail prices span $7.49–$94.49 USD across 374 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
+      "Current Lattafa catalog retail prices span $7.49–$94.49 USD across 375 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
     ],
     [
       "Can I verify a lowest-priced in-stock Lattafa fragrance?",
-      "No Lattafa listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 350 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $7.49 USD; its linked product page must be checked for availability."
+      "No Lattafa listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 351 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $7.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Lattafa fragrances on PerfumeRegistry authentic?",
@@ -1389,19 +1389,19 @@ export const BRAND_FAQS = {
   "carolina-herrera": [
     [
       "What Carolina Herrera fragrances and collections are available on PerfumeRegistry?",
-      "The Carolina Herrera catalog contains 149 listings, with 0 explicitly confirmed in stock and 131 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Carolina Herrera Bad Boy Le Parfum | Carolina Herrera 212 Eau De Toilette Spray (New Packaging) 3.4 oz."
+      "The Carolina Herrera catalog contains 151 listings, with 0 explicitly confirmed in stock and 132 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Carolina Herrera Bad Boy Le Parfum | Carolina Herrera 212 Eau De Toilette Spray (New Packaging) 3.4 oz."
     ],
     [
       "Does Carolina Herrera list fragrances for men, women, or unisex wear?",
-      "Carolina Herrera listings carry 2 supplied gender labels across 149 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 64; Women: 85."
+      "Carolina Herrera listings carry 2 supplied gender labels across 151 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 66; Women: 85."
     ],
     [
       "Which Carolina Herrera concentrations and formats can I compare?",
-      "Carolina Herrera records contain 6 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Toilette: 44; Eau de Parfum: 92; Deodorant: 5; Not supplied: 5; Parfum: 2; After Shave: 1."
+      "Carolina Herrera records contain 6 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Toilette: 45; Eau de Parfum: 92; Deodorant: 5; Not supplied: 5; Parfum: 2; After Shave: 2."
     ],
     [
       "What bottle sizes are listed for Carolina Herrera fragrances?",
-      "Carolina Herrera has 142 listings with comparable simple bottle volumes and 7 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.24–6.8 oz; most frequent size labels: 3.4 oz (48); 1.7 oz (28); 2.7 oz (27)."
+      "Carolina Herrera has 144 listings with comparable simple bottle volumes and 7 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.24–6.8 oz; most frequent size labels: 3.4 oz (48); 1.7 oz (29); 2.7 oz (27)."
     ],
     [
       "Does Carolina Herrera have travel, roll-on or mini listings?",
@@ -1413,15 +1413,15 @@ export const BRAND_FAQS = {
     ],
     [
       "What packaging conditions are disclosed for Carolina Herrera listings?",
-      "Carolina Herrera catalog records include 0 explicitly boxed labels and 122 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 19; unboxed: 8; condition not labeled: 122."
+      "Carolina Herrera catalog records include 0 explicitly boxed labels and 123 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 19; unboxed: 9; condition not labeled: 123."
     ],
     [
       "How much do Carolina Herrera perfumes and colognes cost?",
-      "Current Carolina Herrera catalog retail prices span $34.48–$652.04 USD across 149 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
+      "Current Carolina Herrera catalog retail prices span $34.48–$652.04 USD across 151 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
     ],
     [
       "Can I verify a lowest-priced in-stock Carolina Herrera fragrance?",
-      "No Carolina Herrera listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 131 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $34.48 USD; its linked product page must be checked for availability."
+      "No Carolina Herrera listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 132 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $34.48 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Carolina Herrera fragrances on PerfumeRegistry authentic?",
@@ -1431,19 +1431,19 @@ export const BRAND_FAQS = {
   "demeter": [
     [
       "What Demeter fragrances and collections are available on PerfumeRegistry?",
-      "The Demeter catalog contains 303 listings, with 0 explicitly confirmed in stock and 280 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Demeter Almond Cologne Spray (Unisex) 4 oz | Demeter Aloe Vera Cologne Spray 4 oz."
+      "The Demeter catalog contains 304 listings, with 0 explicitly confirmed in stock and 280 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Demeter Almond Cologne Spray (Unisex) 4 oz | Demeter Aloe Vera Cologne Spray 4 oz."
     ],
     [
       "Does Demeter list fragrances for men, women, or unisex wear?",
-      "Demeter listings carry 2 supplied gender labels across 303 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 46; Women: 257."
+      "Demeter listings carry 2 supplied gender labels across 304 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 46; Women: 258."
     ],
     [
       "What format are the Demeter listings on this page?",
-      "For Demeter, Examples include Cologne Spray listings; Read the title of your selected item rather than treating every the brand product as an Eau de Parfum, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Recorded labels and counts: Cologne: 299; Eau de Toilette: 4."
+      "For Demeter, Examples include Cologne Spray listings; Read the title of your selected item rather than treating every the brand product as an Eau de Parfum, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Recorded labels and counts: Cologne: 300; Eau de Toilette: 4."
     ],
     [
       "Should I choose Demeter just by bottle size?",
-      "For Demeter, Choose the named scent and format first, then compare volume and condition; A larger bottle is not automatically a better purchase if you have not tried that scent, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Supplied size ranges: 1–4 oz; most frequent size labels: 4 oz (288); 1 oz (10); 1.7 oz (4)."
+      "For Demeter, Choose the named scent and format first, then compare volume and condition; A larger bottle is not automatically a better purchase if you have not tried that scent, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Supplied size ranges: 1–4 oz; most frequent size labels: 4 oz (289); 1 oz (10); 1.7 oz (4)."
     ],
     [
       "Does Demeter have travel, roll-on or mini listings?",
@@ -1455,11 +1455,11 @@ export const BRAND_FAQS = {
     ],
     [
       "How is the Demeter Pomegranate tester identified?",
-      "For Demeter, The current records do not identify a Pomegranate tester, so its size or packaging cannot be verified here; a historical mention must not be treated as current stock evidence, and the absence of this listing does not establish that the product is discontinued or unavailable elsewhere. Recorded condition labels: explicitly boxed: 0; tester: 0; unboxed: 19; condition not labeled: 284."
+      "For Demeter, The current records do not identify a Pomegranate tester, so its size or packaging cannot be verified here; a historical mention must not be treated as current stock evidence, and the absence of this listing does not establish that the product is discontinued or unavailable elsewhere. Recorded condition labels: explicitly boxed: 0; tester: 0; unboxed: 20; condition not labeled: 284."
     ],
     [
       "How much do Demeter perfumes and colognes cost?",
-      "Current Demeter catalog retail prices span $14.98–$44.98 USD across 303 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
+      "Current Demeter catalog retail prices span $14.98–$44.98 USD across 304 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
     ],
     [
       "Can I verify a lowest-priced in-stock Demeter fragrance?",
@@ -1473,19 +1473,19 @@ export const BRAND_FAQS = {
   "al-haramain": [
     [
       "Are all Al Haramain Amber Oud listings the same edition?",
-      "For Al Haramain, No; Our catalog distinguishes Amber Oud, Gold Edition and Tobacco Edition; Treat the edition name as part of the product identity, not as an interchangeable packaging label, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 261 listings; 0 explicitly confirmed in stock; 250 availability unverified; Examples of supplied titles: Al Haramain 50 Years Platinum Oud Eau De Parfum Spray (Unisex) 3.3 oz | Al Haramain Almas Silver Concentrated Perfume Oil 10 oz."
+      "For Al Haramain, No; Our catalog distinguishes Amber Oud, Gold Edition and Tobacco Edition; Treat the edition name as part of the product identity, not as an interchangeable packaging label, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 262 listings; 0 explicitly confirmed in stock; 251 availability unverified; Examples of supplied titles: Al Haramain 50 Years Platinum Oud Eau De Parfum Spray (Unisex) 3.3 oz | Al Haramain Almas Silver Concentrated Perfume Oil 10 oz."
     ],
     [
       "Does Al Haramain list fragrances for men, women, or unisex wear?",
-      "Al Haramain listings carry 2 supplied gender labels across 261 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 119; Women: 142."
+      "Al Haramain listings carry 2 supplied gender labels across 262 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 119; Women: 143."
     ],
     [
       "What should I compare when replacing Al Haramain L'aventure?",
-      "For Al Haramain, Match L'aventure versus L'aventure Blanche first, then the concentration, size and condition; A shared collection name does not prove two editions have the same scent, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Recorded labels and counts: Eau de Parfum: 134; Perfume: 2; Parfum: 2; Perfume Oil: 53; Extrait de Parfum: 50; Not supplied: 19; Eau de Toilette: 1."
+      "For Al Haramain, Match L'aventure versus L'aventure Blanche first, then the concentration, size and condition; A shared collection name does not prove two editions have the same scent, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Recorded labels and counts: Eau de Parfum: 135; Perfume: 2; Parfum: 2; Perfume Oil: 53; Extrait de Parfum: 50; Not supplied: 19; Eau de Toilette: 1."
     ],
     [
       "What bottle sizes are listed for Al Haramain fragrances?",
-      "Al Haramain has 251 listings with comparable simple bottle volumes and 10 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.34–10 oz; most frequent size labels: 3.33 oz (53); 0.41 oz (30); 3.4 oz (29)."
+      "Al Haramain has 252 listings with comparable simple bottle volumes and 10 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.34–10 oz; most frequent size labels: 3.33 oz (53); 0.41 oz (30); 3.4 oz (29)."
     ],
     [
       "Does Al Haramain have travel, roll-on or mini listings?",
@@ -1497,7 +1497,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Is the Al Haramain Gold Edition tester a standard boxed item?",
-      "For Al Haramain, The catalog has a Gold Edition EDP marked Unisex Tester in 2 oz; Use its individual description for included packaging; do not infer a box or cap from the collection name, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Recorded condition labels: explicitly boxed: 0; tester: 8; unboxed: 19; condition not labeled: 234."
+      "For Al Haramain, The catalog has a Gold Edition EDP marked Unisex Tester in 2 oz; Use its individual description for included packaging; do not infer a box or cap from the collection name, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. Recorded condition labels: explicitly boxed: 0; tester: 8; unboxed: 20; condition not labeled: 234."
     ],
     [
       "How do I compare Al Haramain bottle prices fairly?",
@@ -1505,7 +1505,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Al Haramain fragrance?",
-      "No Al Haramain listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 250 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
+      "No Al Haramain listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 251 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Al Haramain fragrances on PerfumeRegistry authentic?",
@@ -1515,7 +1515,7 @@ export const BRAND_FAQS = {
   "fragluxe": [
     [
       "Are Fragluxe CUBA Brown and CUBA Black interchangeable?",
-      "For Fragluxe, They have different product names in the catalog; Choose the exact named fragrance; we do not claim identical formulas or that one is a tested substitute for the other, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 204 listings; 0 explicitly confirmed in stock; 201 availability unverified; Examples of supplied titles: Fragluxe Gold Eau De Toilette Spray 3.3 oz | Fragluxe 1 Or 2 Eau De Toilette Spray 3.3 oz; The catalog includes Lovely One Eau de Toilette Spray 3.3 oz; Use its own product page for the current price and availability rather than the price of a CUBA listing."
+      "For Fragluxe, They have different product names in the catalog; Choose the exact named fragrance; we do not claim identical formulas or that one is a tested substitute for the other, and always consult the specific product page before ordering to check the selected edition and its supplied listing details. 204 listings; 0 explicitly confirmed in stock; 200 availability unverified; Examples of supplied titles: Fragluxe Gold Eau De Toilette Spray 3.3 oz | Fragluxe 1 Or 2 Eau De Toilette Spray 3.3 oz; The catalog includes Lovely One Eau de Toilette Spray 3.3 oz; Use its own product page for the current price and availability rather than the price of a CUBA listing."
     ],
     [
       "Does Fragluxe list fragrances for men, women, or unisex wear?",
@@ -1547,7 +1547,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Fragluxe fragrance?",
-      "No Fragluxe listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 201 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
+      "No Fragluxe listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 200 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Are Fragluxe fragrances on PerfumeRegistry authentic?",
@@ -1641,7 +1641,7 @@ export const BRAND_FAQS = {
   "hermes": [
     [
       "What Hermes fragrances and collections are available on PerfumeRegistry?",
-      "The Hermes catalog contains 140 listings, with 0 explicitly confirmed in stock and 127 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Hermes Eau D'Orange Verte Eau De Toilette Spray Concentre (Unisex) 3.4 oz | Hermes 24 Faubourg Eau De Parfum Spray (Tester) 3.3 oz."
+      "The Hermes catalog contains 140 listings, with 0 explicitly confirmed in stock and 126 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Hermes Eau D'Orange Verte Eau De Toilette Spray Concentre (Unisex) 3.4 oz | Hermes 24 Faubourg Eau De Parfum Spray (Tester) 3.3 oz."
     ],
     [
       "Does Hermes list fragrances for men, women, or unisex wear?",
@@ -1673,7 +1673,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Can I verify a lowest-priced in-stock Hermes fragrance?",
-      "No Hermes listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 127 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $7.49 USD; its linked product page must be checked for availability."
+      "No Hermes listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 126 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $7.49 USD; its linked product page must be checked for availability."
     ],
     [
       "Is this Hermes shop the manufacturer’s official boutique?",
@@ -1935,7 +1935,7 @@ export const BRAND_FAQS = {
   "jimmy-choo": [
     [
       "What Jimmy Choo fragrances and collections are available on PerfumeRegistry?",
-      "The Jimmy Choo catalog contains 96 listings, with 0 explicitly confirmed in stock and 88 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Jimmy Choo I Want Choo Le Parfum | Jimmy Choo Blossom Eau De Parfum Spray (Tester) 3.3 oz."
+      "The Jimmy Choo catalog contains 96 listings, with 0 explicitly confirmed in stock and 87 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Jimmy Choo I Want Choo Le Parfum | Jimmy Choo Blossom Eau De Parfum Spray (Tester) 3.3 oz."
     ],
     [
       "Does Jimmy Choo list fragrances for men, women, or unisex wear?",
@@ -1967,7 +1967,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Jimmy Choo price and availability?",
-      "No Jimmy Choo listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 88 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
+      "No Jimmy Choo listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 87 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $4.49 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Jimmy Choo orders?",
@@ -2061,7 +2061,7 @@ export const BRAND_FAQS = {
   "dumont-paris": [
     [
       "What Dumont Paris fragrances and collections are available on PerfumeRegistry?",
-      "The Dumont Paris catalog contains 82 listings, with 0 explicitly confirmed in stock and 80 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Dumont Paris Dumont Admira Chic Eau De Parfum Spray 3.4 oz | Dumont Paris Dumont Admira Elsatys Eau De Parfum Spray 3.4 oz."
+      "The Dumont Paris catalog contains 82 listings, with 0 explicitly confirmed in stock and 79 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Dumont Paris Dumont Admira Chic Eau De Parfum Spray 3.4 oz | Dumont Paris Dumont Admira Elsatys Eau De Parfum Spray 3.4 oz."
     ],
     [
       "Does Dumont Paris list fragrances for men, women, or unisex wear?",
@@ -2093,7 +2093,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Dumont Paris price and availability?",
-      "No Dumont Paris listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 80 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $31.48 USD; its linked product page must be checked for availability."
+      "No Dumont Paris listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 79 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $31.48 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Dumont Paris orders?",
@@ -2271,7 +2271,7 @@ export const BRAND_FAQS = {
   "guerlain": [
     [
       "What Guerlain fragrances and collections are available on PerfumeRegistry?",
-      "The Guerlain catalog contains 83 listings, with 0 explicitly confirmed in stock and 72 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Guerlain Aqua Allegoria Bosca Vanilla Forte Eau De Parfum Spray 2.5 oz | Guerlain Aqua Allegoria Flora Cherrysia Eau De Toilette Refill 6.7 oz."
+      "The Guerlain catalog contains 83 listings, with 0 explicitly confirmed in stock and 71 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Guerlain Aqua Allegoria Bosca Vanilla Forte Eau De Parfum Spray 2.5 oz | Guerlain Aqua Allegoria Flora Cherrysia Eau De Toilette Refill 6.7 oz."
     ],
     [
       "Does Guerlain list fragrances for men, women, or unisex wear?",
@@ -2303,7 +2303,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Guerlain price and availability?",
-      "No Guerlain listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 72 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $53.99 USD; its linked product page must be checked for availability."
+      "No Guerlain listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 71 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $53.99 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Guerlain orders?",
@@ -2313,19 +2313,19 @@ export const BRAND_FAQS = {
   "elizabeth-arden": [
     [
       "What Elizabeth Arden fragrances and collections are available on PerfumeRegistry?",
-      "The Elizabeth Arden catalog contains 86 listings, with 0 explicitly confirmed in stock and 74 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Elizabeth Arden 5Th Avenue Body Lotion 6.8 oz | Elizabeth Arden 5Th Avenue Eau De Parfum Spray (Tester) 4.2 oz."
+      "The Elizabeth Arden catalog contains 87 listings, with 0 explicitly confirmed in stock and 73 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Elizabeth Arden 5Th Avenue Body Lotion 6.8 oz | Elizabeth Arden 5Th Avenue Eau De Parfum Spray (Tester) 4.2 oz."
     ],
     [
       "Does Elizabeth Arden list fragrances for men, women, or unisex wear?",
-      "Elizabeth Arden listings carry 1 supplied gender labels across 86 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Women: 86."
+      "Elizabeth Arden listings carry 1 supplied gender labels across 87 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Women: 87."
     ],
     [
       "Which Elizabeth Arden formats can I compare here?",
-      "Elizabeth Arden records contain 5 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Deodorant: 4; Not supplied: 16; Eau de Toilette: 33; Eau de Parfum: 32; Body Mist: 1."
+      "Elizabeth Arden records contain 5 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Not supplied: 16; Eau de Toilette: 34; Eau de Parfum: 32; Body Mist: 1; Deodorant: 4."
     ],
     [
       "Which Elizabeth Arden sizes appear in this catalog?",
-      "Elizabeth Arden has 83 listings with comparable simple bottle volumes and 3 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.25–16.8 oz; most frequent size labels: 3.3 oz (30); 3.4 oz (15); 4.2 oz (11)."
+      "Elizabeth Arden has 84 listings with comparable simple bottle volumes and 3 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.25–16.8 oz; most frequent size labels: 3.3 oz (31); 3.4 oz (15); 4.2 oz (11)."
     ],
     [
       "Does Elizabeth Arden have travel, roll-on or mini listings?",
@@ -2337,15 +2337,15 @@ export const BRAND_FAQS = {
     ],
     [
       "What packaging conditions are disclosed for Elizabeth Arden listings?",
-      "Elizabeth Arden catalog records include 0 explicitly boxed labels and 64 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 8; unboxed: 14; condition not labeled: 64."
+      "Elizabeth Arden catalog records include 0 explicitly boxed labels and 64 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 8; unboxed: 15; condition not labeled: 64."
     ],
     [
       "How much do Elizabeth Arden perfumes and colognes cost?",
-      "Current Elizabeth Arden catalog retail prices span $1.48–$53.99 USD across 86 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
+      "Current Elizabeth Arden catalog retail prices span $1.48–$53.99 USD across 87 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
     ],
     [
       "Where do I check Elizabeth Arden price and availability?",
-      "No Elizabeth Arden listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 74 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $1.48 USD; its linked product page must be checked for availability."
+      "No Elizabeth Arden listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 73 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $1.48 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Elizabeth Arden orders?",
@@ -2733,19 +2733,19 @@ export const BRAND_FAQS = {
   "coach": [
     [
       "What Coach fragrances and collections are available on PerfumeRegistry?",
-      "The Coach catalog contains 66 listings, with 0 explicitly confirmed in stock and 60 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Coach Blue Eau De Toilette Spray (Tester) 3.3 oz | Coach Blue Eau De Toilette Spray (unboxed) 2 oz."
+      "The Coach catalog contains 67 listings, with 0 explicitly confirmed in stock and 59 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Coach Blue Eau De Toilette Spray (Tester) 3.3 oz | Coach Blue Eau De Toilette Spray (unboxed) 2 oz."
     ],
     [
       "Does Coach list fragrances for men, women, or unisex wear?",
-      "Coach listings carry 2 supplied gender labels across 66 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 19; Women: 47."
+      "Coach listings carry 2 supplied gender labels across 67 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 19; Women: 48."
     ],
     [
       "Which Coach formats can I compare here?",
-      "Coach records contain 3 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 45; Eau de Toilette: 17; Parfum: 4."
+      "Coach records contain 3 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 46; Eau de Toilette: 17; Parfum: 4."
     ],
     [
       "Which Coach sizes appear in this catalog?",
-      "Coach has 59 listings with comparable simple bottle volumes and 7 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.15–6.7 oz; most frequent size labels: 3 oz (18); 2 oz (7); 3.3 oz (7)."
+      "Coach has 60 listings with comparable simple bottle volumes and 7 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.15–6.7 oz; most frequent size labels: 3 oz (18); 1.7 oz (7); 2 oz (7)."
     ],
     [
       "Does Coach have travel, roll-on or mini listings?",
@@ -2757,15 +2757,15 @@ export const BRAND_FAQS = {
     ],
     [
       "What packaging conditions are disclosed for Coach listings?",
-      "Coach catalog records include 0 explicitly boxed labels and 56 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 8; unboxed: 2; condition not labeled: 56."
+      "Coach catalog records include 0 explicitly boxed labels and 56 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 8; unboxed: 3; condition not labeled: 56."
     ],
     [
       "How much do Coach perfumes and colognes cost?",
-      "Current Coach catalog retail prices span $17.98–$151.19 USD across 66 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
+      "Current Coach catalog retail prices span $17.98–$151.19 USD across 67 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
     ],
     [
       "Where do I check Coach price and availability?",
-      "No Coach listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 60 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $17.98 USD; its linked product page must be checked for availability."
+      "No Coach listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 59 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $17.98 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Coach orders?",
@@ -2775,23 +2775,23 @@ export const BRAND_FAQS = {
   "salvatore-ferragamo": [
     [
       "What Salvatore Ferragamo fragrances and collections are available on PerfumeRegistry?",
-      "The Salvatore Ferragamo catalog contains 66 listings, with 0 explicitly confirmed in stock and 61 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Salvatore Ferragamo Acqua Essenziale Blu Eau De Toilette Spray 3.4 oz | Salvatore Ferragamo Acqua Essenziale Colonia Shower Gel 3.4 oz."
+      "The Salvatore Ferragamo catalog contains 67 listings, with 0 explicitly confirmed in stock and 62 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Salvatore Ferragamo Acqua Essenziale Blu Eau De Toilette Spray 3.4 oz | Salvatore Ferragamo Acqua Essenziale Colonia Shower Gel 3.4 oz."
     ],
     [
       "Does Salvatore Ferragamo list fragrances for men, women, or unisex wear?",
-      "Salvatore Ferragamo listings carry 2 supplied gender labels across 66 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 30; Women: 36."
+      "Salvatore Ferragamo listings carry 2 supplied gender labels across 67 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 30; Women: 37."
     ],
     [
       "Which Salvatore Ferragamo formats can I compare here?",
-      "Salvatore Ferragamo records contain 3 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Toilette: 28; Eau de Parfum: 37; Not supplied: 1."
+      "Salvatore Ferragamo records contain 3 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Toilette: 28; Eau de Parfum: 38; Not supplied: 1."
     ],
     [
       "Which Salvatore Ferragamo sizes appear in this catalog?",
-      "Salvatore Ferragamo has 64 listings with comparable simple bottle volumes and 2 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 1–3.4 oz; most frequent size labels: 3.4 oz (44); 1.7 oz (11); 1 oz (5)."
+      "Salvatore Ferragamo has 65 listings with comparable simple bottle volumes and 2 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 1–3.4 oz; most frequent size labels: 3.4 oz (44); 1.7 oz (11); 1 oz (6)."
     ],
     [
       "Does Salvatore Ferragamo have travel, roll-on or mini listings?",
-      "Salvatore Ferragamo has 6 listings identified by a small supplied volume or an explicit travel, mini or roll-on label; this grouping includes simple volumes at or below one listed ounce or thirty milliliters, without assuming the number of bottles or adding quantities within mixed-component sets. Their supplied size labels are: .27 oz; 1 oz."
+      "Salvatore Ferragamo has 7 listings identified by a small supplied volume or an explicit travel, mini or roll-on label; this grouping includes simple volumes at or below one listed ounce or thirty milliliters, without assuming the number of bottles or adding quantities within mixed-component sets. Their supplied size labels are: .27 oz; 1 oz."
     ],
     [
       "Does Salvatore Ferragamo have fragrance gift sets or multi-piece sets?",
@@ -2799,15 +2799,15 @@ export const BRAND_FAQS = {
     ],
     [
       "What packaging conditions are disclosed for Salvatore Ferragamo listings?",
-      "Salvatore Ferragamo catalog records include 0 explicitly boxed labels and 62 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 2; unboxed: 2; condition not labeled: 62."
+      "Salvatore Ferragamo catalog records include 0 explicitly boxed labels and 62 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 2; unboxed: 3; condition not labeled: 62."
     ],
     [
       "How much do Salvatore Ferragamo perfumes and colognes cost?",
-      "Current Salvatore Ferragamo catalog retail prices span $10.48–$236.24 USD across 66 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
+      "Current Salvatore Ferragamo catalog retail prices span $10.48–$236.24 USD across 67 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
     ],
     [
       "Where do I check Salvatore Ferragamo price and availability?",
-      "No Salvatore Ferragamo listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 61 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $10.48 USD; its linked product page must be checked for availability."
+      "No Salvatore Ferragamo listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 62 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $10.48 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Salvatore Ferragamo orders?",
@@ -3153,7 +3153,7 @@ export const BRAND_FAQS = {
   "ds-and-durga": [
     [
       "What is the heritage of DS & Durga?",
-      "For DS & Durga, D.S; & Durga is a Brooklyn fragrance house founded by David and Kavi, and always consult the specific product page before ordering to check the selected edition and its supplied listing details, without inferring missing details from a generic image. 7 listings; 0 explicitly confirmed in stock; 5 availability unverified; & Durga Coriander Eau De Parfum Spray 3.4 oz."
+      "For DS & Durga, D.S; & Durga is a Brooklyn fragrance house founded by David and Kavi, and always consult the specific product page before ordering to check the selected edition and its supplied listing details, without inferring missing details from a generic image. 7 listings; 0 explicitly confirmed in stock; 4 availability unverified; & Durga Coriander Eau De Parfum Spray 3.4 oz."
     ],
     [
       "Does DS & Durga list fragrances for men, women, or unisex wear?",
@@ -3185,7 +3185,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check DS & Durga price and availability?",
-      "No DS & Durga listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 5 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $205.19 USD; its linked product page must be checked for availability."
+      "No DS & Durga listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 4 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $205.19 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to DS & Durga orders?",
@@ -3489,7 +3489,7 @@ export const BRAND_FAQS = {
   "azzaro": [
     [
       "What Azzaro fragrances and collections are available on PerfumeRegistry?",
-      "The Azzaro catalog contains 57 listings, with 0 explicitly confirmed in stock and 48 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Azzaro Wanted Eau De Parfum Spray (unboxed) 3.4 oz | Azzaro Wanted Eau De Parfum Spray 3.4 oz."
+      "The Azzaro catalog contains 57 listings, with 0 explicitly confirmed in stock and 49 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Azzaro Wanted Eau De Parfum Spray (unboxed) 3.4 oz | Azzaro Wanted Eau De Parfum Spray 3.4 oz."
     ],
     [
       "Does Azzaro list fragrances for men, women, or unisex wear?",
@@ -3521,7 +3521,7 @@ export const BRAND_FAQS = {
     ],
     [
       "Where do I check Azzaro price and availability?",
-      "No Azzaro listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 48 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
+      "No Azzaro listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 49 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $2.98 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Azzaro orders?",
@@ -3531,19 +3531,19 @@ export const BRAND_FAQS = {
   "ariana-grande": [
     [
       "What Ariana Grande fragrances and collections are available on PerfumeRegistry?",
-      "The Ariana Grande catalog contains 43 listings, with 0 explicitly confirmed in stock and 38 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Ariana Grande Ari Body Mist Spray 8 oz | Ariana Grande Ari Eau De Parfum Spray (Tester) 3.4 oz."
+      "The Ariana Grande catalog contains 45 listings, with 0 explicitly confirmed in stock and 40 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Ariana Grande Ari Body Mist Spray 8 oz | Ariana Grande Ari Eau De Parfum Spray (Tester) 3.4 oz."
     ],
     [
       "Does Ariana Grande list fragrances for men, women, or unisex wear?",
-      "Ariana Grande listings carry 1 supplied gender labels across 43 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Women: 43."
+      "Ariana Grande listings carry 1 supplied gender labels across 45 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Women: 45."
     ],
     [
       "Which Ariana Grande formats can I compare here?",
-      "Ariana Grande records contain 2 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 34; Body Mist: 9."
+      "Ariana Grande records contain 2 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 36; Body Mist: 9."
     ],
     [
       "Which Ariana Grande sizes appear in this catalog?",
-      "Ariana Grande has 43 listings with comparable simple bottle volumes and 0 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 1–8 oz; most frequent size labels: 3.4 oz (20); 8 oz (9); 1.7 oz (7)."
+      "Ariana Grande has 45 listings with comparable simple bottle volumes and 0 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 1–8 oz; most frequent size labels: 3.4 oz (21); 8 oz (9); 1.7 oz (8)."
     ],
     [
       "Does Ariana Grande have travel, roll-on or mini listings?",
@@ -3555,15 +3555,15 @@ export const BRAND_FAQS = {
     ],
     [
       "What packaging conditions are disclosed for Ariana Grande listings?",
-      "Ariana Grande catalog records include 0 explicitly boxed labels and 35 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 4; unboxed: 4; condition not labeled: 35."
+      "Ariana Grande catalog records include 0 explicitly boxed labels and 36 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 4; unboxed: 5; condition not labeled: 36."
     ],
     [
       "How much do Ariana Grande perfumes and colognes cost?",
-      "Current Ariana Grande catalog retail prices span $14.98–$128.24 USD across 43 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
+      "Current Ariana Grande catalog retail prices span $14.98–$128.24 USD across 45 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
     ],
     [
       "Where do I check Ariana Grande price and availability?",
-      "No Ariana Grande listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 38 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $14.98 USD; its linked product page must be checked for availability."
+      "No Ariana Grande listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 40 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $14.98 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Ariana Grande orders?",
@@ -3741,19 +3741,19 @@ export const BRAND_FAQS = {
   "disney": [
     [
       "What Disney fragrances and collections are available on PerfumeRegistry?",
-      "The Disney catalog contains 39 listings, with 0 explicitly confirmed in stock and 37 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Disney Cinderella Blue Eau De Parfum Spray 2.0 oz | Disney Cinderella Eau De Toilette Spray (New Packaging) 3.4 oz."
+      "The Disney catalog contains 40 listings, with 0 explicitly confirmed in stock and 38 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Disney Cinderella Blue Eau De Parfum Spray 2.0 oz | Disney Cinderella Eau De Toilette Spray (New Packaging) 3.4 oz."
     ],
     [
       "Does Disney list fragrances for men, women, or unisex wear?",
-      "Disney listings carry 2 supplied gender labels across 39 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 10; Women: 29."
+      "Disney listings carry 2 supplied gender labels across 40 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 10; Women: 30."
     ],
     [
       "Which Disney formats can I compare here?",
-      "Disney records contain 4 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Toilette: 36; Eau de Parfum: 1; Body Spray: 1; Not supplied: 1."
+      "Disney records contain 4 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Toilette: 37; Eau de Parfum: 1; Body Spray: 1; Not supplied: 1."
     ],
     [
       "Which Disney sizes appear in this catalog?",
-      "Disney has 37 listings with comparable simple bottle volumes and 2 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 1.7–6.8 oz; most frequent size labels: 3.4 oz (31); 1.7 oz (4); -- (1)."
+      "Disney has 38 listings with comparable simple bottle volumes and 2 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 1.7–6.8 oz; most frequent size labels: 3.4 oz (32); 1.7 oz (4); -- (1)."
     ],
     [
       "What is the smallest listed bottle volume for Disney?",
@@ -3765,15 +3765,15 @@ export const BRAND_FAQS = {
     ],
     [
       "What packaging conditions are disclosed for Disney listings?",
-      "Disney catalog records include 0 explicitly boxed labels and 32 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 2; unboxed: 5; condition not labeled: 32."
+      "Disney catalog records include 0 explicitly boxed labels and 32 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 2; unboxed: 6; condition not labeled: 32."
     ],
     [
       "How much do Disney perfumes and colognes cost?",
-      "Current Disney catalog retail prices span $8.98–$31.48 USD across 39 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
+      "Current Disney catalog retail prices span $8.98–$31.48 USD across 40 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
     ],
     [
       "Where do I check Disney price and availability?",
-      "No Disney listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 37 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $8.98 USD; its linked product page must be checked for availability."
+      "No Disney listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 38 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $8.98 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Disney orders?",
@@ -3993,19 +3993,19 @@ export const BRAND_FAQS = {
   "estee-lauder": [
     [
       "What Estee Lauder fragrances and collections are available on PerfumeRegistry?",
-      "The Estee Lauder catalog contains 31 listings, with 0 explicitly confirmed in stock and 28 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Estee Lauder Beautiful Eau De Parfum Spray (unboxed) 2.5 oz | Estee Lauder Beautiful Eau De Parfum Spray 1 oz."
+      "The Estee Lauder catalog contains 32 listings, with 0 explicitly confirmed in stock and 29 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Estee Lauder Beautiful Eau De Parfum Spray (unboxed) 2.5 oz | Estee Lauder Beautiful Eau De Parfum Spray 1 oz."
     ],
     [
       "Does Estee Lauder list fragrances for men, women, or unisex wear?",
-      "Estee Lauder listings carry 2 supplied gender labels across 31 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 9; Women: 22."
+      "Estee Lauder listings carry 2 supplied gender labels across 32 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 10; Women: 22."
     ],
     [
       "Which Estee Lauder formats can I compare here?",
-      "Estee Lauder records contain 5 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 19; Cologne: 1; Not supplied: 3; Eau de Toilette: 7; Eau de Cologne: 1."
+      "Estee Lauder records contain 5 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 19; Cologne: 2; Not supplied: 3; Eau de Toilette: 7; Eau de Cologne: 1."
     ],
     [
       "Which Estee Lauder sizes appear in this catalog?",
-      "Estee Lauder has 31 listings with comparable simple bottle volumes and 0 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 1–7 oz; most frequent size labels: 3.4 oz (12); 1.7 oz (11); 2.5 oz (3)."
+      "Estee Lauder has 32 listings with comparable simple bottle volumes and 0 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 1–7 oz; most frequent size labels: 3.4 oz (13); 1.7 oz (11); 2.5 oz (3)."
     ],
     [
       "Does Estee Lauder have travel, roll-on or mini listings?",
@@ -4017,15 +4017,15 @@ export const BRAND_FAQS = {
     ],
     [
       "What packaging conditions are disclosed for Estee Lauder listings?",
-      "Estee Lauder catalog records include 0 explicitly boxed labels and 25 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 2; unboxed: 4; condition not labeled: 25."
+      "Estee Lauder catalog records include 0 explicitly boxed labels and 25 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 2; unboxed: 5; condition not labeled: 25."
     ],
     [
       "How much do Estee Lauder perfumes and colognes cost?",
-      "Current Estee Lauder catalog retail prices span $11.98–$159.29 USD across 31 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
+      "Current Estee Lauder catalog retail prices span $11.98–$159.29 USD across 32 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
     ],
     [
       "Where do I check Estee Lauder price and availability?",
-      "No Estee Lauder listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 28 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $11.98 USD; its linked product page must be checked for availability."
+      "No Estee Lauder listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 29 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $11.98 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Estee Lauder orders?",
@@ -4371,19 +4371,19 @@ export const BRAND_FAQS = {
   "john-varvatos": [
     [
       "What John Varvatos fragrances and collections are available on PerfumeRegistry?",
-      "The John Varvatos catalog contains 20 listings, with 0 explicitly confirmed in stock and 18 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: John Varvatos Artisan Blu Eau De Toilette Spray (Tester) 4.2 oz | John Varvatos Artisan Blu Eau De Toilette Spray 4.2 oz."
+      "The John Varvatos catalog contains 21 listings, with 0 explicitly confirmed in stock and 19 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: John Varvatos Artisan Blu Eau De Toilette Spray (Tester) 4.2 oz | John Varvatos Artisan Blu Eau De Toilette Spray 4.2 oz."
     ],
     [
       "Does John Varvatos list fragrances for men, women, or unisex wear?",
-      "John Varvatos listings carry 1 supplied gender labels across 20 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 20."
+      "John Varvatos listings carry 1 supplied gender labels across 21 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 21."
     ],
     [
       "Which John Varvatos formats can I compare here?",
-      "John Varvatos records contain 3 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Toilette: 17; Not supplied: 1; Eau de Parfum: 2."
+      "John Varvatos records contain 3 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Toilette: 18; Not supplied: 1; Eau de Parfum: 2."
     ],
     [
       "Which John Varvatos sizes appear in this catalog?",
-      "John Varvatos has 17 listings with comparable simple bottle volumes and 3 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.5–4.2 oz; most frequent size labels: 4.2 oz (15); .57 oz (3); 0.5 oz (1)."
+      "John Varvatos has 18 listings with comparable simple bottle volumes and 3 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.5–4.2 oz; most frequent size labels: 4.2 oz (16); .57 oz (3); 0.5 oz (1)."
     ],
     [
       "Does John Varvatos have travel, roll-on or mini listings?",
@@ -4395,15 +4395,15 @@ export const BRAND_FAQS = {
     ],
     [
       "What packaging conditions are disclosed for John Varvatos listings?",
-      "John Varvatos catalog records include 0 explicitly boxed labels and 10 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 6; unboxed: 4; condition not labeled: 10."
+      "John Varvatos catalog records include 0 explicitly boxed labels and 10 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 6; unboxed: 5; condition not labeled: 10."
     ],
     [
       "How much do John Varvatos perfumes and colognes cost?",
-      "Current John Varvatos catalog retail prices span $8.98–$83.69 USD across 20 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
+      "Current John Varvatos catalog retail prices span $8.98–$83.69 USD across 21 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
     ],
     [
       "Where do I check John Varvatos price and availability?",
-      "No John Varvatos listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 18 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $8.98 USD; its linked product page must be checked for availability."
+      "No John Varvatos listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 19 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $8.98 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to John Varvatos orders?",
@@ -5211,19 +5211,19 @@ export const BRAND_FAQS = {
   "valentino": [
     [
       "What Valentino fragrances and collections are available on PerfumeRegistry?",
-      "The Valentino catalog contains 44 listings, with 0 explicitly confirmed in stock and 42 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Valentino Donna Born in Roma Coral Fantasy Eau De Parfum Spray 1.7 oz | Valentino Donna Born in Roma Coral Fantasy Eau De Parfum Spray 3.4 oz."
+      "The Valentino catalog contains 45 listings, with 0 explicitly confirmed in stock and 43 lacking explicit availability evidence; these totals describe catalog records rather than unique fragrances or warehouse quantities, and the supplied title examples identify listed products rather than a popularity ranking or a complete historical collection archive. Examples of supplied titles: Valentino Donna Born in Roma Coral Fantasy Eau De Parfum Spray 1.7 oz | Valentino Donna Born in Roma Coral Fantasy Eau De Parfum Spray 3.4 oz."
     ],
     [
       "Does Valentino list fragrances for men, women, or unisex wear?",
-      "Valentino listings carry 2 supplied gender labels across 44 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 19; Women: 25."
+      "Valentino listings carry 2 supplied gender labels across 45 catalog records, reflecting the supplier’s classification rather than a rule about who may choose an item; use those recorded labels when narrowing the catalog, and check any title or category disagreement on the individual product page. Supplied gender counts: Men: 20; Women: 25."
     ],
     [
       "Which Valentino formats can I compare here?",
-      "Valentino records contain 3 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 24; Eau de Toilette: 15; Parfum: 5."
+      "Valentino records contain 3 distinct concentration or format labels, counting an unspecified label where necessary; compare the exact wording for the selected edition rather than treating different labels as interchangeable, because these records do not verify oil percentages or establish the composition of a particular bottle. Recorded labels and counts: Eau de Parfum: 24; Eau de Toilette: 16; Parfum: 5."
     ],
     [
       "Which Valentino sizes appear in this catalog?",
-      "Valentino has 43 listings with comparable simple bottle volumes and 1 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.33–3.4 oz; most frequent size labels: 1.7 oz (17); 3.4 oz (17); 1 oz (6)."
+      "Valentino has 44 listings with comparable simple bottle volumes and 1 without a comparable single volume; the recorded ranges below keep ounces and milliliters separate, exclude mixed-component totals, and describe the supplied size fields rather than converting quantities or assuming that every set represents one bottle. Supplied size ranges: 0.33–3.4 oz; most frequent size labels: 1.7 oz (18); 3.4 oz (17); 1 oz (6)."
     ],
     [
       "Does Valentino have travel, roll-on or mini listings?",
@@ -5235,15 +5235,15 @@ export const BRAND_FAQS = {
     ],
     [
       "What packaging conditions are disclosed for Valentino listings?",
-      "Valentino catalog records include 0 explicitly boxed labels and 42 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 1; unboxed: 1; condition not labeled: 42."
+      "Valentino catalog records include 0 explicitly boxed labels and 42 listings without an explicit packaging-condition label, alongside any other disclosed formats counted below; these are supplier descriptions, not proof of a seal, cap, identical contents, or the physical condition of a particular item before it is checked. Recorded condition labels: explicitly boxed: 0; tester: 1; unboxed: 2; condition not labeled: 42."
     ],
     [
       "How much do Valentino perfumes and colognes cost?",
-      "Current Valentino catalog retail prices span $31.48–$319.94 USD across 44 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
+      "Current Valentino catalog retail prices span $31.48–$319.94 USD across 45 listings, with each edition, size and presentation treated as a distinct purchase; this is an item-price range rather than a stock guarantee or a total including delivery and tax, and eligible unit comparisons use the exact supplied ounce quantity. Compare labeled quantities before treating a lower item price as better per-ounce value."
     ],
     [
       "Where do I check Valentino price and availability?",
-      "No Valentino listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 42 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $31.48 USD; its linked product page must be checked for availability."
+      "No Valentino listing has explicit in-stock confirmation in the catalog evidence used for this page, so a cheapest in-stock product cannot be verified; 43 availability records are unknown, which does not mean sold out, and neither a product price nor its presence in the catalog proves warehouse stock. The lowest catalog item price is $31.48 USD; its linked product page must be checked for availability."
     ],
     [
       "What authenticity, shipping and return policies apply to Valentino orders?",
