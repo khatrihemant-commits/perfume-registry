@@ -1,0 +1,7 @@
+{
+  "paused": true,
+  "pausedAt": "2027-01-01",
+  "reason": "Phase 0 quality freeze after the December 2026 core update. Do not publish new guides until the owner approves the quality fixes.",
+  "scope": "New guide publication. Existing guide URLs stay live.",
+  "resumeWhen": "The owner approves the quality fixes and the queued guides pass editorial review."
+}

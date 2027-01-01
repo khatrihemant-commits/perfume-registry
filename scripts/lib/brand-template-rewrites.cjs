@@ -38,7 +38,6 @@ function wordCount(value){return String(value).trim().split(/\s+/).filter(Boolea
 function validate(){
  const routes=({...require('../spanish-route-map.json'),...require('../data/guide-spanish-routes-extra.json')}),catalog=require('../../products.json');
  assert.equal(batchSlugs.length,120,'Brand rewrite batches must contain exactly 120 pages');
- for(const language of ['en','es']){assert.ok(data.transparency?.[language],'Missing transparency notice '+language);assert.ok(!banned.test(data.transparency[language]),'Unsupported claim in transparency '+language);assert.ok(!/[–—]/.test(data.transparency[language]),'Dash in transparency '+language);}
  const headings=new Map(),questions=new Map(),hashes=new Set();
  for(const slug of batchSlugs){
   const p=data.pages[slug];assert.equal(p.slug,slug);

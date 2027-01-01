@@ -3,7 +3,7 @@
 // predecessor bytes before historical retention verification runs.
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const raw=fs.readFileSync(path.join(__dirname,'../data/brand-template-rewrite-predecessors.json.gz'));
-assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'647b141d589f10fb8c3ef821a87d26baf200893c56610f45ed7d150be77c987a','Brand rewrite predecessor archive changed');
+assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'ea673baa1cff98c3384fd21c5f4ecfc53867e7e1ba12e6a5ad17a793a1074b1d','Brand rewrite predecessor archive changed');
 const evidence=JSON.parse(zlib.gunzipSync(raw)),sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 function restoreGuide(file,source){
  const row=evidence.guides[file];if(!row)return source;

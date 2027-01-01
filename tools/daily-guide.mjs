@@ -41,6 +41,7 @@ function writeRunlog(mode,extra={}){
 }
 const engine=require(path.join(root,'scripts/generate-daily-guides.cjs'));
 const editorial=require(path.join(root,'scripts/lib/daily-guide-editorial.cjs'));
+const publishing=require(path.join(root,'scripts/lib/guide-publishing-state.cjs'));
 const routes=require(path.join(root,'scripts/spanish-route-map.json'));
 const retired=new Set(require(path.join(root,'scripts/data/retired-guide-routes.json')).map(r=>r.slug));
 
@@ -285,6 +286,8 @@ function normalize(raw){
   return g;
 }
 async function main(){
+  const pause=publishing.load();
+  if(pause.paused){console.log(publishing.pauseMessage(pause));return;}
   const guides=loadRaw(dataFile);
   const queued=loadRaw(queueFile);
   const reviews=loadReviews();

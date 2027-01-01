@@ -37,7 +37,28 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  publishing-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      paused: ${{ steps.state.outputs.paused }}
+      reason: ${{ steps.state.outputs.reason }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read guide publishing state
+        id: state
+        run: |
+          node - <<'NODE' >> "$GITHUB_OUTPUT"
+          const state = require('./scripts/lib/guide-publishing-state.cjs').load();
+          console.log('paused=' + state.paused);
+          console.log('reason=' + String(state.reason || '').replace(/[\r\n]+/g, ' '));
+          NODE
+      - name: Report paused publishing
+        if: steps.state.outputs.paused == 'true'
+        run: echo "::notice::Guide publishing is paused. ${{ steps.state.outputs.reason }}"
   daily-guide:
+    needs: publishing-gate
+    if: needs.publishing-gate.outputs.paused != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:

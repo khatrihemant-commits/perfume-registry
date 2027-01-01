@@ -11,6 +11,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 const engine=require('./generate-daily-guides.cjs');
+const publishing=require('./lib/guide-publishing-state.cjs');
 
 const args=process.argv.slice(2);
 const opt={count:1,dryRun:false,force:false,date:null};
@@ -29,6 +30,12 @@ const stamp=opt.date||nyToday();
 
 const queue=fs.existsSync(queueFile)?JSON.parse(fs.readFileSync(queueFile,'utf8')):[];
 assert.ok(Array.isArray(queue),'queue file must be a JSON array');
+const pause=publishing.load();
+if(pause.paused){
+  console.log(publishing.pauseMessage(pause));
+  console.log('PUBLISH_SUMMARY '+JSON.stringify({date:stamp,paused:true,count:0,remaining:queue.length,reason:pause.reason}));
+  process.exit(0);
+}
 const daily=engine.loadData(dailyFile);
 
 if(!opt.force&&daily.some(g=>g.date===stamp)){

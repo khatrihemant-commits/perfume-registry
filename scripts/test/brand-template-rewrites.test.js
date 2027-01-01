@@ -24,6 +24,14 @@ test('brand template batches have 120 unique bilingual rewrites, official source
   assert.equal(g.faq.length,p.faq.en.length);assert.deepEqual(g.sources.map(s=>s.url),p.sources.map(s=>s.url));
  }
 });
+test('no live rewritten guide keeps a draft or pending-approval notice',()=>{
+ const notice=/AI[- ]assisted editorial draft|pending owner approval|borrador editorial asistido|pendiente de aprobaci/i;
+ for(const slug of lib.liveSlugs)for(const [language,dir]of [['en','guide-content'],['es','guide-content-es']]){
+  const html=fs.readFileSync(path.join(root,'public',dir,slug+'.html'),'utf8');
+  assert.ok(!html.includes('data-editorial-transparency'),slug+' '+language+' notice attribute');
+  assert.doesNotMatch(html,notice,slug+' '+language+' draft notice');
+ }
+});
 test('built batch pages carry authored bilingual content, official sources and matching schema',()=>{
  for(const slug of liveExpected){
   const p=lib.data.pages[slug];
@@ -36,10 +44,8 @@ test('built batch pages carry authored bilingual content, official sources and m
    assert.ok(description.length>60&&description.length<=155,slug+' '+language);
    assert.ok(description.includes(p.metaDescription[language].slice(0,30)),slug+' '+language);
    assert.doesNotMatch(d.body.textContent,/Editorial review status: This|Revisión pendiente: Esta|data-answer-first-pilot|data-pilot-direct-answer/);
-   const notice=article.querySelector('[data-editorial-transparency]');
-   assert.ok(notice,slug+' '+language+' transparency notice');
-   assert.equal(notice.textContent,lib.data.transparency[language],slug+' '+language+' notice text');
-   assert.match(notice.textContent,language==='en'?/AI-assisted editorial draft/:/borrador editorial asistido por IA/,slug+' '+language);
+   assert.equal(article.querySelector('[data-editorial-transparency]'),null,slug+' '+language+' transparency notice');
+   assert.doesNotMatch(article.textContent,/AI[- ]assisted editorial draft|pending owner approval|borrador editorial asistido|pendiente de aprobaci/i,slug+' '+language+' draft notice');
    assert.equal(d.querySelectorAll('#siteBrandDirectory').length,1,slug+' '+language);
    assert.equal(d.querySelectorAll('[data-curated-bridge]').length,1,slug+' '+language);
    for(const item of p.items[language]){assert.ok(article.textContent.includes(item.heading),slug+' '+language+' heading');assert.ok(article.textContent.includes(item.paragraph),slug+' '+language+' paragraph');}

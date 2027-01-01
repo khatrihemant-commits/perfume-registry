@@ -2,7 +2,7 @@
 // Final source-owned projection for all Brand Topic Pages. Runs after every
 // historical article writer through the answer-first-pilot final stage.
 const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process'),{JSDOM}=require('jsdom');
-const {batchSlugs,liveSlugs:allSlugs,allPages,validate,validateLegacy,makeRenderer,data}=require('./lib/brand-template-rewrites.cjs');
+const {liveSlugs:allSlugs,allPages,validate,validateLegacy,makeRenderer}=require('./lib/brand-template-rewrites.cjs');
 const routes=({...require('./spanish-route-map.json'),...require('./data/guide-spanish-routes-extra.json')});
 const {inject}=require('./lib/brand-directory.cjs');
 const canonicalize=require('./canonicalize-internal-links.cjs');
@@ -10,7 +10,7 @@ const headings=require('./normalize-page-headings.cjs');
 const identity=require('./normalize-business-identity.cjs');
 const BASE='https://www.perfumeregistry.com';
 const metaSelectors=[['meta[name="robots"]','content'],['meta[name="description"]','content'],['meta[property="og:title"]','content'],['meta[property="og:description"]','content'],['meta[name="twitter:title"]','content'],['meta[name="twitter:description"]','content']];
-function rewritePage(existing,fresh,fallbackBridge='',lang='en',transparency=data.transparency){
+function rewritePage(existing,fresh,fallbackBridge=''){
  const dom=new JSDOM(existing),fdoc=new JSDOM(fresh);try{
   const d=dom.window.document,f=fdoc.window.document,main=d.querySelector('main'),fmain=f.querySelector('main');
   if(!main||!fmain)throw Error('Missing main content');
@@ -22,9 +22,6 @@ function rewritePage(existing,fresh,fallbackBridge='',lang='en',transparency=dat
   }
   if(!bridges.length&&fallbackBridge){const tpl=d.createElement('template');tpl.innerHTML=fallbackBridge;for(const node of [...tpl.content.children])bridges.push(node);}
   for(const bridge of bridges)main.append(d.importNode(bridge,true));
-  const article=main.querySelector('article')||main,notice=d.createElement('p');
-  notice.setAttribute('data-editorial-transparency','');notice.textContent=transparency[lang];
-  const firstHeading=article.querySelector('h2');if(firstHeading)firstHeading.before(notice);else article.append(notice);
   d.title=f.title;
   for(const [selector,attr] of metaSelectors){
    const from=f.querySelector(selector),to=d.querySelector(selector);
@@ -119,9 +116,8 @@ function rewritePages(root,slugs){
    const rendered=renderer.renderSlug(slug);
    const existingEn=fs.readFileSync(path.join(root,'public','guide-content',slug+'.html'),'utf8');
    const existingEs=fs.readFileSync(path.join(esDir,slug+'.html'),'utf8');
-   const transparency=batchSlugs.includes(slug)?data.transparency:data.legacyTransparency;
-   const en=applySitePipeline(rewritePage(existingEn,rendered.en,bridgeAsset.en||'','en',transparency),slug);
-   const es=applySitePipeline(rewritePage(existingEs,rendered.es,bridgeAsset.es||'','es',transparency),slug);
+   const en=applySitePipeline(rewritePage(existingEn,rendered.en,bridgeAsset.en||''),slug);
+   const es=applySitePipeline(rewritePage(existingEs,rendered.es,bridgeAsset.es||''),slug);
    fs.writeFileSync(path.join(root,'public','guide-content',slug+'.html'),en);
    fs.writeFileSync(path.join(esDir,slug+'.html'),es);
   }
