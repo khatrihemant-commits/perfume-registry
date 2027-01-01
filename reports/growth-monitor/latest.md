@@ -7,18 +7,18 @@
 
 ## Priority query targets for the guide generator
 
-- lancome tresor midnight rose
-- midnight rose lancome
-- haramain amber oud
 - fake hugo boss vs real perfume
-- byredo oud immortel
-- tom ford santal blush sample
 - victoria secret perfume sizes
-- maison alhambra jubilant rose
-- clean fresh
-- creed sizes
-- everyday office
 - best new unisex niche releases worth trying
+- are there popular nightlife colognes for men worth trying
+- lattafa blend of khalta clone of
+- long lasting summer fragrances for him
+- what is khamrah a dupe of
+- jo malone bottle sizes
+- best entry level perfume
+- which creed aventus is the best
+- would you recommend a burberry fragrance for the money
+- how do i find introductory colognes with luxury appeal
 
 ## Top queries by impressions
 
