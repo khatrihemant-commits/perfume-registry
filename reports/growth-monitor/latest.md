@@ -7,18 +7,18 @@
 
 ## Priority query targets for the guide generator
 
-- dolce and gabbana dg vibe mens sale
-- scentscript com cologne buying guide scent profile decoder
-- woody fragrance
-- best easiest cologne
-- best safest cologne 2026
 - lancome tresor midnight rose
-- fresh citrus unisex cologne spray
-- best cologne for professionals
-- summer cologne
 - midnight rose lancome
-- best beginner cologne 2024
 - haramain amber oud
+- fake hugo boss vs real perfume
+- byredo oud immortel
+- tom ford santal blush sample
+- victoria secret perfume sizes
+- maison alhambra jubilant rose
+- clean fresh
+- creed sizes
+- everyday office
+- best new unisex niche releases worth trying
 
 ## Top queries by impressions
 
