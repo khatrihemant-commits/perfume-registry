@@ -62,6 +62,33 @@
     if (!items.length) return null;
     return { type: 'contents', contents: items };
   }
+  function initialProductView() {
+    const path = (w.location && w.location.pathname) || '';
+    if (!/^\/(?:products|es\/productos)\/[^/]+\/?$/.test(path)) return null;
+    const scripts = d.querySelectorAll ? d.querySelectorAll('script[type="application/ld+json"]') : [];
+    for (const script of scripts) {
+      let data;
+      try { data = JSON.parse(script.textContent || ''); } catch (_) { continue; }
+      const nodes = Array.isArray(data) ? data : (data && Array.isArray(data['@graph']) ? data['@graph'] : [data]);
+      for (const node of nodes) {
+        if (!node || typeof node !== 'object') continue;
+        const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+        if (types.indexOf('Product') === -1) continue;
+        const id = text(String(node.sku || node.productID || ''));
+        if (!id) continue;
+        const offer = Array.isArray(node.offers) ? node.offers[0] : node.offers;
+        const price = Number(offer ? (offer.price != null ? offer.price : offer.lowPrice) : NaN);
+        let name = text(node.name);
+        const nameEl = d.getElementById('pdName');
+        if (nameEl) {
+          const identity = text(nameEl.getAttribute('data-rich-identity'));
+          if (identity) name = identity;
+        }
+        return { id: id, name: name || id, price: Number.isFinite(price) && price >= 0 ? price : null, path: path };
+      }
+    }
+    return null;
+  }
   function commerceData(data) {
     const source = data || {};
     const items = normalizeItems(Array.isArray(source.items) ? source.items : (source.item_id ? [source] : []));
@@ -187,6 +214,16 @@
   let lastPage = (w.location && (w.location.pathname + w.location.search)) || '/';
   queueOrSend({ name: 'page_viewed', data: pageData(), options: { event_id: 'page_' + uid() } });
 
+  // Server-rendered product pages defer hydration until the first interaction.
+  // Send the product view from the Product JSON-LD on load, then skip the
+  // matching hydration view_item so the product is counted only once.
+  const initialProduct = initialProductView();
+  let initialViewPendingId = initialProduct ? initialProduct.id : '';
+  if (initialProduct) {
+    const content = contentsData({ item_id: initialProduct.id, item_name: initialProduct.name, price: initialProduct.price });
+    if (content) queueOrSend({ name: 'contents_viewed', data: content, options: { event_id: 'view_' + uid() } });
+  }
+
   const priorTrackEvent = w.trackEvent;
   w.trackEvent = function (event, data) {
     let result;
@@ -211,7 +248,15 @@
     }
     if (event === 'view_item') {
       const content = contentsData(payload);
-      if (content) queueOrSend({ name: 'contents_viewed', data: content, options: { event_id: 'view_' + uid() } });
+      if (!content) return;
+      const path = (w.location && w.location.pathname) || '';
+      const viewId = content.contents && content.contents[0] ? String(content.contents[0].id) : '';
+      if (initialViewPendingId) {
+        const pendingId = initialViewPendingId;
+        initialViewPendingId = '';
+        if (path === initialProduct.path && viewId === pendingId) return;
+      }
+      queueOrSend({ name: 'contents_viewed', data: content, options: { event_id: 'view_' + uid() } });
       return;
     }
     if (event === 'add_to_cart') {

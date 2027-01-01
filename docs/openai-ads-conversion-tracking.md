@@ -13,6 +13,10 @@ PerfumeRegistry tracks the full purchase funnel for OpenAI Ads pixel
 | Checkout page opens | `begin_checkout` | `checkout_started` | product lines, integer cents, USD |
 | Confirmed order | `purchase` / `fireMultiPixelPurchase` | `order_created` | product lines, total in integer cents, USD, `event_id: order_<orderId>` |
 
+Server-rendered product pages read the Product JSON-LD and send
+`contents_viewed` on page load, before any click. The later hydration
+`view_item` call for the same product is skipped so the view is counted once.
+
 The adapter is `assets/openai-ads.js`. The build step
 `scripts/inject-openai-ads.cjs` adds it to every public HTML shell after
 `core.js` and before `ecommerce.js`. It is not added to the isolated admin page.

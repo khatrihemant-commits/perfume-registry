@@ -88,6 +88,52 @@ test('OpenAI events wait for consent and map the complete funnel with integer ce
   }
 });
 
+test('server-rendered product page sends one contents_viewed on load and skips the hydration duplicate', () => {
+  const productSchema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: 'Creed Aventus Vial (sample) .05 oz',
+    sku: '567948',
+    offers: { '@type': 'Offer', price: '16.48', priceCurrency: 'USD' }
+  });
+  const html = '<!doctype html><html><head><title>Creed Aventus</title>'
+    + '<script type="application/ld+json">' + productSchema + '</script></head><body>'
+    + '<h1 id="pdName" data-rich-identity="Creed Aventus Vial (sample) .05 oz">Creed Aventus Vial (sample) .05 oz</h1></body></html>';
+  const dom = new JSDOM(html, {
+    url: 'https://www.perfumeregistry.com/products/creed-aventus-vial-sample-05-oz-2',
+    runScripts: 'outside-only'
+  });
+  const w = dom.window;
+  try {
+    w.GoogleConsent = { snapshot: () => ({ choice: 'granted', granted: true }), subscribe: () => {} };
+    const coreCalls = [];
+    w.trackEvent = (event, data) => coreCalls.push([event, data]);
+    w.eval(read('assets/openai-ads.js'));
+
+    const measures = () => oaiqCalls(w).filter((c) => c[0] === 'measure');
+    assert.equal(measures().map((c) => c[1]).join(','), 'page_viewed,contents_viewed');
+    const initialView = measures()[1];
+    assert.equal(initialView[2].type, 'contents');
+    assert.equal(initialView[2].contents[0].id, '567948');
+    assert.equal(initialView[2].contents[0].name, 'Creed Aventus Vial (sample) .05 oz');
+    assert.equal(initialView[2].contents[0].content_type, 'product');
+    assert.equal(initialView[2].contents[0].amount, 1648);
+    assert.equal(initialView[2].contents[0].currency, 'USD');
+    assert.match(initialView[3].event_id, /^view_/);
+
+    w.trackEvent('view_item', { item_id: '567948', item_name: 'Creed Aventus Vial (sample) .05 oz', price: 16.48 });
+    assert.equal(measures().filter((c) => c[1] === 'contents_viewed').length, 1, 'hydration view_item is not duplicated');
+    assert.equal(coreCalls.length, 1, 'existing analytics still receives the hydration event');
+
+    w.trackEvent('view_item', { item_id: '999001', item_name: 'Another fragrance', price: 25 });
+    const views = measures().filter((c) => c[1] === 'contents_viewed');
+    assert.equal(views.length, 2, 'a different product view is still sent');
+    assert.equal(views[1][2].contents[0].id, '999001');
+  } finally {
+    dom.window.close();
+  }
+});
+
 test('Stripe fireMultiPixelPurchase is wrapped after assignment and duplicate retries stay single', () => {
   const dom = new JSDOM('<!doctype html><html><head></head><body></body></html>', {
     url: 'https://www.perfumeregistry.com/checkout',
