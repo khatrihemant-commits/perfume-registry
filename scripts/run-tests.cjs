@@ -17,7 +17,7 @@ const profiles={
   'product-identifiers','product-title','product-startup','product-render-work',
   'performance-guards','shipping-return-policy','merchant-schema','openai-feed',
   'sitemap-purity','sitemap-namespace','spanish-build','spanish-route-map','spanish-storefront',
-  'indexnow-delta','submission-workflow','post-merge-audit'
+  'indexnow-delta','submission-workflow','growth-monitor','post-merge-audit'
  ],
  catalog:[
   'spanish-ranking-protection','spanish-ranking-retained-peers','spanish-ranking-retained-peer-output','spanish-ranking-retained-guide-output','spanish-ranking-retained-discovery','spanish-shard-retention','spanish-shard-published-retention','spanish-shard-input-mutation','catalog-integration-retention','historical-source-retention','buyer-qa','delivered-budget','buyer-intent','comparison-release','roadmap-five','roadmap-ten','roadmap-fifteen','roadmap-twenty','roadmap-twentyfive','roadmap-thirty','roadmap-thirtyfive','roadmap-forty','roadmap-fortyfive','roadmap-fifty','roadmap-fiftyfive','roadmap-sixty','roadmap-sixtyfive','wave9-authority','wave8-hub-links','wave7-hub-links','wave6-hub-links','build-engine','pdp-buyer-guides','wave-buyer-guide-links','build-performance','retired-language-product','hub-growth','pdp-order-clarity',

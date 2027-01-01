@@ -29,24 +29,22 @@ SPANISH_STOPWORDS = {
     "mejores", "mejor", "perfumes", "colonias", "hombres", "mujer",
 }
 
-INTENT_WORDS = {
-    "best", "vs", "review", "reviews", "guide", "how", "compare",
-    "comparison", "difference", "under", "size", "sizes", "oz", "ml",
-    "dupe", "dupes", "clone", "clones", "authentic", "authenticity",
-    "fake", "real", "tester", "testers", "mini", "travel", "gift",
-    "gifts", "office", "winter", "summer", "spring", "fall", "night",
-    "day", "lasting", "longevity", "sillage", "projection", "cheap",
-    "affordable", "budget", "price", "for", "men", "mens", "women",
-    "womens", "unisex", "beginner", "beginners", "signature", "layering",
-    "body", "hair", "skin", "dry", "oily", "sensitive", "strong", "light",
-    "fresh", "woody", "floral", "gourmand", "citrus", "amber", "oud",
-    "vanilla", "rose", "sweet", "clean", "date", "wedding", "interview",
-    "school", "work", "gym", "sample", "samples", "decant", "refill",
+# Strong words that mark a buying-guide question, not just a scent note or
+# product name. Guide generation needs an explicit question to answer.
+GUIDE_INTENT = {
+    "best", "top", "vs", "versus", "compare", "comparison", "difference",
+    "dupe", "dupes", "clone", "clones", "guide", "how", "buying", "choose",
+    "choice", "worth", "authentic", "authenticity", "fake", "real", "original",
+    "tester", "testers", "under", "budget", "affordable", "cheap", "lasting",
+    "longevity", "sillage", "projection", "layering", "beginner", "beginners",
+    "signature", "alternative", "alternatives", "recommend", "recommended",
+    "size", "durability", "stronger", "weaker",
 }
 
 GENERIC_STOPWORDS = {
     "a", "an", "and", "the", "of", "to", "in", "on", "at", "with", "from",
     "by", "or", "is", "are", "it", "this", "that", "your", "you", "my",
+    "for", "about", "best", "top",
 }
 
 
@@ -127,6 +125,12 @@ def query_is_covered(query: str, coverage: list[set[str]], exact: set[str]) -> b
     return False
 
 
+def content_signature(query: str) -> set[str]:
+    """Tokens that describe the product or topic, without filler/intent words."""
+    stop = {stem(w) for w in GENERIC_STOPWORDS}
+    return tokens(query) - GUIDE_INTENT - stop
+
+
 def select_targets(rows: list[dict], coverage: list[set[str]], exact: set[str], limit: int = 12) -> list[str]:
     scored: dict[str, tuple[float, dict]] = {}
     for row in rows:
@@ -146,10 +150,14 @@ def select_targets(rows: list[dict], coverage: list[set[str]], exact: set[str], 
             continue
         if set(words) & {"com", "net", "org", "www", "coupon", "coupons", "promo", "sale", "sales", "clearance", "deal", "deals"}:
             continue
-        text_tokens = set(words)
+        text_tokens = tokens(q)
         if text_tokens & SPANISH_STOPWORDS:
             continue
-        if not (text_tokens & INTENT_WORDS):
+        if not (text_tokens & GUIDE_INTENT):
+            continue
+        # Reject vague fragments and product names. A useful guide target
+        # needs a question word plus at least two product/topic words.
+        if len(content_signature(q)) < 2:
             continue
         if query_is_covered(q, coverage, exact):
             continue
@@ -173,15 +181,21 @@ def select_targets(rows: list[dict], coverage: list[set[str]], exact: set[str], 
             scored[key] = (score, row)
     ordered = sorted(scored.values(), key=lambda item: (-item[0], str((item[1].get("keys") or [""])[0])))
     result: list[str] = []
-    seen_tokens: list[set[str]] = []
+    seen_signatures: list[set[str]] = []
     for _, row in ordered:
         q = normalized((row.get("keys") or [""])[0])
-        qt = tokens(q)
-        # Avoid near-duplicate targets that differ by one filler word.
-        if any(len(qt & prev) / max(1, len(qt | prev)) >= 0.8 for prev in seen_tokens):
+        sig = content_signature(q)
+        # Drop reordered or near-identical product queries, such as
+        # "lancome tresor midnight rose" and "midnight rose lancome".
+        duplicate = any(
+            len(sig & prev) / max(1, len(sig | prev)) >= 0.65
+            or len(sig & prev) / min(len(sig), len(prev)) >= 0.85
+            for prev in seen_signatures
+        )
+        if duplicate:
             continue
         result.append(q)
-        seen_tokens.append(qt)
+        seen_signatures.append(sig)
         if len(result) >= limit:
             break
     return result
@@ -355,18 +369,40 @@ def selftest() -> None:
         )
         if not query_is_covered(q, coverage, exact)
     )
+    accepted = next(
+        q for q in (
+            "best rare dragonfruit cologne for accountants",
+            "best rare moonflower cologne for librarians",
+        )
+        if not query_is_covered(q, coverage, exact)
+    )
     rows = [
         {"keys": [candidate], "clicks": 0, "impressions": 12, "position": 18},
+        {"keys": [accepted], "clicks": 0, "impressions": 13, "position": 21},
+        {"keys": ["clean fresh"], "clicks": 0, "impressions": 40, "position": 12},
+        {"keys": ["everyday office"], "clicks": 0, "impressions": 30, "position": 14},
+        {"keys": ["creed sizes"], "clicks": 0, "impressions": 25, "position": 16},
+        {"keys": ["tom ford santal blush sample"], "clicks": 0, "impressions": 25, "position": 16},
+        {"keys": ["lancome tresor midnight rose"], "clicks": 0, "impressions": 24, "position": 15},
+        {"keys": ["best lancome tresor midnight rose guide"], "clicks": 0, "impressions": 18, "position": 20},
+        {"keys": ["midnight rose lancome best guide"], "clicks": 0, "impressions": 16, "position": 19},
+        {"keys": ["victoria secret perfume sizes"], "clicks": 0, "impressions": 14, "position": 22},
         {"keys": ["armaf autenticidad"], "clicks": 2, "impressions": 22, "position": 8},
         {"keys": ["how to verify armaf"], "clicks": 0, "impressions": 20, "position": 12},
-        {"keys": ["tom ford perfume"], "clicks": 0, "impressions": 30, "position": 22},
         {"keys": ["bleu de chanel vs dior sauvage"], "clicks": 0, "impressions": 30, "position": 10},
     ]
     targets = select_targets(rows, coverage, exact)
     assert candidate in targets, targets
-    assert "armaf autenticidad" not in targets, targets
-    assert "how to verify armaf" not in targets, targets
-    assert "bleu de chanel vs dior sauvage" not in targets, targets
+    for rejected in (
+        "clean fresh", "everyday office", "creed sizes", "tom ford santal blush sample",
+        "lancome tresor midnight rose", "midnight rose lancome best guide",
+        "armaf autenticidad", "how to verify armaf", "bleu de chanel vs dior sauvage",
+    ):
+        assert rejected not in targets, (rejected, targets)
+    assert "best lancome tresor midnight rose guide" in targets, targets
+    assert "victoria secret perfume sizes" in targets, targets
+    assert accepted in targets, targets
+    assert len(targets) == len(set(targets)), targets
     print(json.dumps({"selftest": "pass", "targets": targets}))
 
 
