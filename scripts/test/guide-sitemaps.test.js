@@ -17,11 +17,13 @@ for(const [lang,file]of [['en','sitemap.xml'],['es','sitemap-es.xml']])test(file
  const robots=fs.readFileSync(path.join(root,'robots.txt'),'utf8');assert.ok(robots.includes('Sitemap: '+base+'/'+file));
 });
 test('both sitemaps cover every indexable canonical route and all catalog products in their respective languages',()=>{
- const canonical=pairs();
+ const canonical=pairs(),policy=require('../lib/product-indexing-policy.cjs'),products=require('../../products.json'),bySlug=new Map(products.map(p=>[p.slug,p]));
  const locations=file=>new Set([...fs.readFileSync(path.join(root,file),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
  const en=locations('sitemap.xml'),es=locations('sitemap-es.xml');assert.ok(canonical.length>11000);
- for(const [english,spanish]of canonical){assert.ok(en.has(base+english),'English canonical missing: '+english);assert.ok(es.has(base+spanish),'Spanish canonical missing: '+spanish);}
- const products=require('../../products.json');assert.ok(products.length>11000);assert.equal(new Set(products.map(p=>p.slug)).size,products.length);
- for(const p of products){assert.ok(en.has(base+'/products/'+p.slug));assert.ok(es.has(base+'/es/productos/'+p.slug));}
+ for(const [english,spanish]of canonical){const match=/^\/products\/([a-z0-9-]+)$/.exec(english),product=match?bySlug.get(match[1]):null;
+  if(product&&!policy.inSitemap(product)){assert.ok(!en.has(base+english),'Pruned product must leave English sitemap: '+english);assert.ok(!es.has(base+spanish),'Pruned product must leave Spanish sitemap: '+spanish);continue;}
+  assert.ok(en.has(base+english),'English canonical missing: '+english);assert.ok(es.has(base+spanish),'Spanish canonical missing: '+spanish);}
+ assert.ok(products.length>11000);assert.equal(new Set(products.map(p=>p.slug)).size,products.length);
+ for(const p of products){const listed=policy.inSitemap(p);assert.equal(en.has(base+'/products/'+p.slug),listed,'English product sitemap policy mismatch: '+p.slug);assert.equal(es.has(base+'/es/productos/'+p.slug),listed,'Spanish product sitemap policy mismatch: '+p.slug);}
  for(const route of ['/guides','/privacy','/terms','/brand/dolce-and-gabbana','/brand/mont-blanc'])assert.ok(en.has(base+route));
 });

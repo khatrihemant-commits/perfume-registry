@@ -364,21 +364,21 @@
     "es": "/es/guias/bleu-de-chanel-edp-frente-a-parfum",
     "sources": [
       {
-        "en": "/discover/scale-new-products-n5326",
-        "es": "/es/descubrir/scale-new-products-n5326",
-        "key": "scale-new-products-n5326",
+        "en": "/discover/price-under-25",
+        "es": "/es/descubrir/price-under-25",
+        "key": "price-under-25",
         "kind": "hub"
       },
       {
-        "en": "/discover/concentration-edt",
-        "es": "/es/descubrir/concentration-edt",
-        "key": "concentration-edt",
+        "en": "/discover/price-25-50",
+        "es": "/es/descubrir/price-25-50",
+        "key": "price-25-50",
         "kind": "hub"
       },
       {
-        "en": "/discover/price-100-plus",
-        "es": "/es/descubrir/price-100-plus",
-        "key": "price-100-plus",
+        "en": "/discover/scale-index",
+        "es": "/es/descubrir/scale-index",
+        "key": "scale-index",
         "kind": "hub"
       },
       {

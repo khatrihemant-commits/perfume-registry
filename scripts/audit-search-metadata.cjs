@@ -9,8 +9,8 @@ function inventory(){
  for(const [slug,b]of Object.entries(c.window.BRAND_HUBS)){if(slug==='mfk')continue;rows.push({kind:'brand',path:'/brand/'+(aliases[slug]||slug),title:b.metaTitle,description:b.metaDescription,heading:b.heading||b.name});}
  const cats={'mens-cologne':'mens','womens-perfume':'womens','unisex-fragrances':'unisex','gift-sets':'gift-sets'};
  for(const [slug,key]of Object.entries(cats)){const s=c.window.CATEGORY_SEO[key];rows.push({kind:'category',path:'/shop/'+slug,title:s.title,description:s.desc,heading:s.heading});}
- const guides=require('./generate-citation-guides.cjs').load(),withdrawn=require('./withdrawn-guide-manifest.json');
- for(const route of Object.keys(require('./spanish-route-map.json')).filter(p=>p.startsWith('/guides/'))){const slug=route.slice(8),g=guides[slug];if(withdrawn.includes(slug))continue;rows.push({kind:'guide',path:route,title:g?.title,description:g?.metaDescription,heading:g?.title});}
+ const guides=require('./generate-citation-guides.cjs').load(),withdrawn=require('./withdrawn-guide-manifest.json'),retired=new Set(require('./data/retired-guide-routes.json').map(r=>r.slug));
+ for(const route of Object.keys(require('./spanish-route-map.json')).filter(p=>p.startsWith('/guides/'))){const slug=route.slice(8),g=guides[slug];if(withdrawn.includes(slug)||retired.has(slug))continue;rows.push({kind:'guide',path:route,title:g?.title,description:g?.metaDescription,heading:g?.title});}
  return rows;
 }
 function inspect(rows){

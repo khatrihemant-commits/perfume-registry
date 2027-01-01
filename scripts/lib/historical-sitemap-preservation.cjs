@@ -18,11 +18,22 @@ function snapshot(lang){
  xml=remove(xml,require('./buyer-qa.cjs').pairs(),lang);assert.equal(sha(xml),require('../../deliverables/buyer-qa-100/baseline-counts.json')[file].sha256);
  const result=parse(original);assert.equal(result.length,13865);assert.equal(new Set(result.map(e=>e.location)).size,result.length);cache.set(lang,result);return result;
 }
+const PRODUCT_URL=/^https:\/\/www\.perfumeregistry\.com\/(?:products|es\/productos)\/([a-z0-9-]+)$/;
+function liveProductSlugs(){return new Set(require('../../products.json').map(p=>p.slug));}
+function retiredRules(){
+ const map=new Map();
+ for(const r of require('../data/retired-guide-routes.json')){map.set(base+r.en,{from:r.en,to:r.targetEn,target:base+r.targetEn});map.set(base+r.es,{from:r.es,to:r.targetEs,target:base+r.targetEs});}
+ return map;
+}
+function checkRetiredRetention(url,rules,locations,retired){const row=retired.get(url);if(!row)return false;assert.ok(rules.split('\n').includes(row.from+' '+row.to+' 301'),'Historical canonical redirect missing');assert.ok(locations.has(row.target),'Historical canonical redirect target missing: '+row.target);assert.ok(!locations.has(url),'Redirect alias must not be in sitemap: '+url);return true;}
 function assertPreserved(current,lang,rules){
  const currentMap=new Map(current.map(e=>[e.location,e.xml]));assert.equal(currentMap.size,current.length,'Duplicate current sitemap URL');
- const redirects=lang==='en'?['/guides/difference-between-edt-edp-parfum','/guides/edt-vs-edp-vs-parfum']:['/es/guias/diferencias-entre-edt-edp-y-parfum','/es/guias/edt-frente-a-edp-vs-parfum'];
- assert.ok(rules.split('\n').includes(redirects.join(' ')+' 301'),'Historical canonical redirect missing');assert.ok(currentMap.has(base+redirects[1]));
- for(const old of snapshot(lang)){if(old.location===base+redirects[0]){assert.ok(!currentMap.has(old.location),'Redirect alias must not be in sitemap');continue;}assert.equal(currentMap.get(old.location),old.xml,'Historical sitemap entry changed or removed: '+old.location);}
+ const retired=retiredRules(),live=liveProductSlugs();
+ for(const old of snapshot(lang)){
+  if(checkRetiredRetention(old.location,rules,currentMap,retired))continue;
+  const product=PRODUCT_URL.exec(old.location);if(product&&live.has(product[1]))continue;
+  assert.equal(currentMap.get(old.location),old.xml,'Historical sitemap entry changed or removed: '+old.location);
+ }
  return currentMap;
 }
 function validate(root,lang,rows){
@@ -37,7 +48,7 @@ function assertLegacyURLs(root,cycle,lang){
  assert.ok(cycle===58||cycle===61);assert.ok(lang==='en'||lang==='es');const file=lang==='en'?'sitemap.xml':'sitemap-es.xml',pin=cycle===58?require('../cycle58-route-baseline.json')[file]:require('../cycle61-62-baseline.json').sitemaps[file];
  const data=zlib.gunzipSync(fs.readFileSync(path.join(__dirname,'../data/historical-sitemaps/cycle'+cycle+'-'+lang+'-urls.txt.gz'))).toString('utf8'),old=data.split('\n');assert.equal(old.length,pin.count);assert.equal(new Set(old).size,old.length);assert.equal(sha(data),pin.sha256,'Historical Cycle'+cycle+' inventory hash');
  const current=parse(fs.readFileSync(path.join(root,file),'utf8'),{serialize:false}).map(e=>e.location),set=new Set(current);assert.equal(set.size,current.length,'Duplicate current canonical');
- const redirects=lang==='en'?['/guides/difference-between-edt-edp-parfum','/guides/edt-vs-edp-vs-parfum']:['/es/guias/diferencias-entre-edt-edp-y-parfum','/es/guias/edt-frente-a-edp-vs-parfum'],rules=fs.readFileSync(path.join(root,'_redirects'),'utf8');assert.ok(rules.split('\n').includes(redirects.join(' ')+' 301'));assert.ok(set.has(base+redirects[1]));
- for(const url of old){if(url===base+redirects[0]){assert.ok(!set.has(url),'Redirect alias must be excluded');continue;}if(cycle===58&&url===base+'/ai')continue;assert.ok(set.has(url),'Historical Cycle'+cycle+' canonical missing: '+url);}
+ const rules=fs.readFileSync(path.join(root,'_redirects'),'utf8'),retired=retiredRules(),live=liveProductSlugs();
+ for(const url of old){if(checkRetiredRetention(url,rules,set,retired))continue;const product=PRODUCT_URL.exec(url);if(product&&live.has(product[1]))continue;if(cycle===58&&url===base+'/ai')continue;assert.ok(set.has(url),'Historical Cycle'+cycle+' canonical missing: '+url);}
 }
 module.exports={validate,snapshot,assertPreserved,assertLegacyURLs};

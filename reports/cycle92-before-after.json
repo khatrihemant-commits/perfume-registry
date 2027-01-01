@@ -770,13 +770,6 @@
       "missingEn": []
     },
     {
-      "slug": "sauvage-vs-bleu-de-chanel",
-      "enCount": 24,
-      "esCount": 121,
-      "missingEs": [],
-      "missingEn": []
-    },
-    {
       "slug": "best-oud-fragrances-under-100",
       "enCount": 27,
       "esCount": 117,
@@ -900,20 +893,6 @@
       "missingEn": []
     },
     {
-      "slug": "how-to-make-cologne-project-longer",
-      "enCount": 26,
-      "esCount": 116,
-      "missingEs": [
-        "/es/guias/mejores-fragancias-para-principiantes-hombre",
-        "/es/guias/mejores-perfumes-arabes-invierno-2026",
-        "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026",
-        "/es/guias/comparar-perfumes-extrait-2026",
-        "/es/guias/guia-perfumes-menos-50-envio-2026",
-        "/es/guias/como-comprobar-fragancias-maison-alhambra"
-      ],
-      "missingEn": []
-    },
-    {
       "slug": "sauvage-edp-vs-sauvage-elixir",
       "enCount": 24,
       "esCount": 121,
@@ -943,8 +922,8 @@
     },
     {
       "slug": "bleu-de-chanel-edp-vs-parfum",
-      "enCount": 25,
-      "esCount": 122,
+      "enCount": 24,
+      "esCount": 121,
       "missingEs": [],
       "missingEn": []
     },
@@ -1057,13 +1036,6 @@
       "missingEn": []
     },
     {
-      "slug": "chanel-vs-dior",
-      "enCount": 24,
-      "esCount": 122,
-      "missingEs": [],
-      "missingEn": []
-    },
-    {
       "slug": "best-chanel-fragrances-under-50",
       "enCount": 32,
       "esCount": 130,
@@ -1106,15 +1078,8 @@
     {
       "slug": "dior-vs-chanel",
       "enCount": 24,
-      "esCount": 116,
-      "missingEs": [
-        "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
-        "/es/guias/valentino-born-in-roma-vs-intense",
-        "/es/guias/perfumes-chanel-preguntas-y-como-elegir",
-        "/es/guias/comparar-opiniones-contradictorias-perfumes",
-        "/es/guias/comparar-presentaciones-precios-politicas",
-        "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos"
-      ],
+      "esCount": 122,
+      "missingEs": [],
       "missingEn": []
     },
     {
@@ -1153,20 +1118,6 @@
       "missingEn": []
     },
     {
-      "slug": "creed-vs-tom-ford",
-      "enCount": 24,
-      "esCount": 116,
-      "missingEs": [
-        "/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir",
-        "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
-        "/es/guias/perfumes-tom-ford-aromas-precio-y-como-elegir",
-        "/es/guias/valentino-born-in-roma-vs-intense",
-        "/es/guias/comparar-opiniones-contradictorias-perfumes",
-        "/es/guias/comparar-presentaciones-precios-politicas"
-      ],
-      "missingEn": []
-    },
-    {
       "slug": "best-creed-fragrances-under-50",
       "enCount": 26,
       "esCount": 124,
@@ -1198,20 +1149,6 @@
         "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos",
         "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
         "/es/guias/como-comprobar-fragancias-valentino"
-      ],
-      "missingEn": []
-    },
-    {
-      "slug": "yves-saint-laurent-vs-dior",
-      "enCount": 24,
-      "esCount": 116,
-      "missingEs": [
-        "/es/guias/dior-frente-a-yves-saint-laurent",
-        "/es/guias/perfumes-yves-saint-laurent-preguntas-y-como-elegir",
-        "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
-        "/es/guias/valentino-born-in-roma-vs-intense",
-        "/es/guias/comparar-opiniones-contradictorias-perfumes",
-        "/es/guias/comparar-presentaciones-precios-politicas"
       ],
       "missingEn": []
     },
@@ -1307,13 +1244,6 @@
       "missingEn": []
     },
     {
-      "slug": "calvin-klein-vs-hugo-boss",
-      "enCount": 25,
-      "esCount": 123,
-      "missingEs": [],
-      "missingEn": []
-    },
-    {
       "slug": "best-calvin-klein-fragrances-under-50",
       "enCount": 25,
       "esCount": 117,
@@ -1368,16 +1298,9 @@
     },
     {
       "slug": "hugo-boss-vs-calvin-klein",
-      "enCount": 36,
-      "esCount": 128,
-      "missingEs": [
-        "/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir",
-        "/es/guias/perfumes-calvin-klein-como-elegir-y-beauty",
-        "/es/guias/comparar-presentaciones-precios-politicas",
-        "/es/guias/guia-perfumes-menos-50-envio-2026",
-        "/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
-        "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo"
-      ],
+      "enCount": 37,
+      "esCount": 135,
+      "missingEs": [],
       "missingEn": []
     },
     {
@@ -1425,20 +1348,6 @@
         "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos",
         "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
         "/es/guias/como-comprobar-fragancias-valentino"
-      ],
-      "missingEn": []
-    },
-    {
-      "slug": "burberry-vs-giorgio-armani",
-      "enCount": 24,
-      "esCount": 116,
-      "missingEs": [
-        "/es/guias/perfumes-giorgio-armani-preguntas-y-como-elegir",
-        "/es/guias/giorgio-armani-frente-a-paco-rabanne",
-        "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
-        "/es/guias/valentino-born-in-roma-vs-intense",
-        "/es/guias/perfumes-burberry-preguntas-y-como-elegir",
-        "/es/guias/burberry-frente-a-montblanc"
       ],
       "missingEn": []
     },
@@ -3697,13 +3606,6 @@
       "missingEn": []
     },
     {
-      "slug": "sauvage-vs-bleu-de-chanel",
-      "enCount": 24,
-      "esCount": 121,
-      "missingEs": [],
-      "missingEn": []
-    },
-    {
       "slug": "best-oud-fragrances-under-100",
       "enCount": 27,
       "esCount": 117,
@@ -3827,20 +3729,6 @@
       "missingEn": []
     },
     {
-      "slug": "how-to-make-cologne-project-longer",
-      "enCount": 26,
-      "esCount": 116,
-      "missingEs": [
-        "/es/guias/mejores-fragancias-para-principiantes-hombre",
-        "/es/guias/mejores-perfumes-arabes-invierno-2026",
-        "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026",
-        "/es/guias/comparar-perfumes-extrait-2026",
-        "/es/guias/guia-perfumes-menos-50-envio-2026",
-        "/es/guias/como-comprobar-fragancias-maison-alhambra"
-      ],
-      "missingEn": []
-    },
-    {
       "slug": "sauvage-edp-vs-sauvage-elixir",
       "enCount": 24,
       "esCount": 121,
@@ -3870,8 +3758,8 @@
     },
     {
       "slug": "bleu-de-chanel-edp-vs-parfum",
-      "enCount": 25,
-      "esCount": 122,
+      "enCount": 24,
+      "esCount": 121,
       "missingEs": [],
       "missingEn": []
     },
@@ -3984,13 +3872,6 @@
       "missingEn": []
     },
     {
-      "slug": "chanel-vs-dior",
-      "enCount": 24,
-      "esCount": 122,
-      "missingEs": [],
-      "missingEn": []
-    },
-    {
       "slug": "best-chanel-fragrances-under-50",
       "enCount": 32,
       "esCount": 130,
@@ -4033,15 +3914,8 @@
     {
       "slug": "dior-vs-chanel",
       "enCount": 24,
-      "esCount": 116,
-      "missingEs": [
-        "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
-        "/es/guias/valentino-born-in-roma-vs-intense",
-        "/es/guias/perfumes-chanel-preguntas-y-como-elegir",
-        "/es/guias/comparar-opiniones-contradictorias-perfumes",
-        "/es/guias/comparar-presentaciones-precios-politicas",
-        "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos"
-      ],
+      "esCount": 122,
+      "missingEs": [],
       "missingEn": []
     },
     {
@@ -4080,20 +3954,6 @@
       "missingEn": []
     },
     {
-      "slug": "creed-vs-tom-ford",
-      "enCount": 24,
-      "esCount": 116,
-      "missingEs": [
-        "/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir",
-        "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
-        "/es/guias/perfumes-tom-ford-aromas-precio-y-como-elegir",
-        "/es/guias/valentino-born-in-roma-vs-intense",
-        "/es/guias/comparar-opiniones-contradictorias-perfumes",
-        "/es/guias/comparar-presentaciones-precios-politicas"
-      ],
-      "missingEn": []
-    },
-    {
       "slug": "best-creed-fragrances-under-50",
       "enCount": 26,
       "esCount": 124,
@@ -4125,20 +3985,6 @@
         "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos",
         "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
         "/es/guias/como-comprobar-fragancias-valentino"
-      ],
-      "missingEn": []
-    },
-    {
-      "slug": "yves-saint-laurent-vs-dior",
-      "enCount": 24,
-      "esCount": 116,
-      "missingEs": [
-        "/es/guias/dior-frente-a-yves-saint-laurent",
-        "/es/guias/perfumes-yves-saint-laurent-preguntas-y-como-elegir",
-        "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
-        "/es/guias/valentino-born-in-roma-vs-intense",
-        "/es/guias/comparar-opiniones-contradictorias-perfumes",
-        "/es/guias/comparar-presentaciones-precios-politicas"
       ],
       "missingEn": []
     },
@@ -4234,13 +4080,6 @@
       "missingEn": []
     },
     {
-      "slug": "calvin-klein-vs-hugo-boss",
-      "enCount": 25,
-      "esCount": 123,
-      "missingEs": [],
-      "missingEn": []
-    },
-    {
       "slug": "best-calvin-klein-fragrances-under-50",
       "enCount": 25,
       "esCount": 117,
@@ -4295,16 +4134,9 @@
     },
     {
       "slug": "hugo-boss-vs-calvin-klein",
-      "enCount": 36,
-      "esCount": 128,
-      "missingEs": [
-        "/es/guias/perfumes-creed-aventus-aroma-precio-y-como-elegir",
-        "/es/guias/perfumes-calvin-klein-como-elegir-y-beauty",
-        "/es/guias/comparar-presentaciones-precios-politicas",
-        "/es/guias/guia-perfumes-menos-50-envio-2026",
-        "/es/guias/perfumes-hugo-boss-preguntas-y-como-elegir",
-        "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo"
-      ],
+      "enCount": 37,
+      "esCount": 135,
+      "missingEs": [],
       "missingEn": []
     },
     {
@@ -4352,20 +4184,6 @@
         "/es/guias/comparar-descripciones-perfumes-lacteos-cremosos",
         "/es/guias/perfumes-hermes-terre-h24-barenia-como-elegir",
         "/es/guias/como-comprobar-fragancias-valentino"
-      ],
-      "missingEn": []
-    },
-    {
-      "slug": "burberry-vs-giorgio-armani",
-      "enCount": 24,
-      "esCount": 116,
-      "missingEs": [
-        "/es/guias/perfumes-giorgio-armani-preguntas-y-como-elegir",
-        "/es/guias/giorgio-armani-frente-a-paco-rabanne",
-        "/es/guias/maison-alhambra-frente-a-afnan-comparacion-catalogo",
-        "/es/guias/valentino-born-in-roma-vs-intense",
-        "/es/guias/perfumes-burberry-preguntas-y-como-elegir",
-        "/es/guias/burberry-frente-a-montblanc"
       ],
       "missingEn": []
     },

@@ -2,7 +2,7 @@
 // Final source-owned projection for all Brand Topic Pages. Runs after every
 // historical article writer through the answer-first-pilot final stage.
 const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process'),{JSDOM}=require('jsdom');
-const {batchSlugs,allSlugs,allPages,validate,validateLegacy,makeRenderer,data}=require('./lib/brand-template-rewrites.cjs');
+const {batchSlugs,liveSlugs:allSlugs,allPages,validate,validateLegacy,makeRenderer,data}=require('./lib/brand-template-rewrites.cjs');
 const routes=({...require('./spanish-route-map.json'),...require('./data/guide-spanish-routes-extra.json')});
 const {inject}=require('./lib/brand-directory.cjs');
 const canonicalize=require('./canonicalize-internal-links.cjs');

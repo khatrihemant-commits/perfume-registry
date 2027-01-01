@@ -6,10 +6,11 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const routes = require(path.join(ROOT, 'scripts/spanish-route-map.json'));
+const retired = new Set(require('./data/retired-guide-routes.json').map(r => r.slug));
 const slugs = Object.keys(routes)
   .filter(k => k.startsWith('/guides/'))
   .map(k => k.replace('/guides/', ''))
-  .filter(s=>s&&!require('./withdrawn-guide-manifest.json').includes(s))
+  .filter(s=>s&&!require('./withdrawn-guide-manifest.json').includes(s)&&!retired.has(s))
   .sort();
 
 const TITLES = {

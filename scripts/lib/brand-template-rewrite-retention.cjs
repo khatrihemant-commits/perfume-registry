@@ -3,7 +3,7 @@
 // predecessor bytes before historical retention verification runs.
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const raw=fs.readFileSync(path.join(__dirname,'../data/brand-template-rewrite-predecessors.json.gz'));
-assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'5b5663fbe9b22fc64dfede2988f5e5c4ffe02bea1374cc15ec4a971bbcee99e4','Brand rewrite predecessor archive changed');
+assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'647b141d589f10fb8c3ef821a87d26baf200893c56610f45ed7d150be77c987a','Brand rewrite predecessor archive changed');
 const evidence=JSON.parse(zlib.gunzipSync(raw)),sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 function restoreGuide(file,source){
  const row=evidence.guides[file];if(!row)return source;
@@ -11,11 +11,13 @@ function restoreGuide(file,source){
  assert.equal(sha(source),row.afterSHA256,'Brand rewrite page differs outside exact approved transformation: '+file);
  return row.before;
 }
+const retired=require('../data/retired-guide-routes.json'),isRetiredKey=key=>retired.some(r=>key===r.en||'/es'+key===r.es||key==='/guias/'+r.slug);
 function restoreShard(stage,name,bytes){
  const entries=evidence.records[stage]?.[name];if(!entries)return bytes;
  const text=typeof bytes==='string'?bytes:bytes.toString(),records=JSON.parse(text);let changed=false;
  for(const [key,row] of Object.entries(entries)){
   const current=records[key];
+  if(!current&&isRetiredKey(key))continue;
   assert.ok(current,'Brand rewrite alias differs outside exact approved projection: missing '+key);
   if(JSON.stringify(current)===JSON.stringify(row.before))continue;
   

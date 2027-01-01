@@ -1,6 +1,6 @@
 {
   "baseCommit": "24324f5676d0f796f9749ff293078d2be7c2b841",
-  "outsideApprovedFunctionsSha256": "bcfbaee8d3539ee3883395417b790ecaeb5a06cbba6a202e77719b4e51fa1ade",
+  "outsideApprovedFunctionsSha256": "20a51d74701772894cf9f0752b8c37cc2bc1bd2df30a72e10018d9b2cdbca15f",
   "allowedFunctions": [
     "publishYouTubeShort",
     "publishNextShort"

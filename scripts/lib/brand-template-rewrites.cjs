@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const data=require('../data/brand-template-rewrites.json'),legacyData=require('../data/legacy-guide-rewrites.json');
 const legacySlugs=Object.keys(legacyData.pages).sort(),allPages={...data.pages,...legacyData.pages},allSlugs=[...Object.keys(data.pages),...legacySlugs].sort();
 const root=path.resolve(__dirname,'../..'),proseDateSlugs=new Set(require('../integrate-comparison-release.cjs').rows.map(r=>r.en.slice('/guides/'.length)));
-const batchSlugs=Object.keys(data.pages).sort();
+const batchSlugs=Object.keys(data.pages).sort(),retiredGuideSlugs=new Set(require('../data/retired-guide-routes.json').map(r=>r.slug)),liveSlugs=allSlugs.filter(slug=>!retiredGuideSlugs.has(slug));
 const officialHosts=new Set(["afnanperfumes.com","armaf.com","armafperfume.com","carolinaherrera.com","chanel.com","creedboutique.com","dior.com","lattafa.com","manceraparfums.us","us.afnan.com","us.burberry.com","world.dolcegabbana.com","www.afnanperfumes.com","www.armaf.com","www.armafperfume.com","www.armani.com","www.burberry.com","www.bvlgari.com","www.calvinklein.co.uk","www.calvinklein.com","www.calvinklein.us","www.carolinaherrera.com","www.chanel.com","www.creedfragrance.com","www.dior.com","www.dolcegabbana.com","www.franciskurkdjian.com","www.giorgioarmanibeauty-usa.com","www.givenchy.com","www.givenchybeauty.com","www.gucci.com","www.hugoboss.com","www.lattafa.com","www.manceraparfums.com","www.montaleparfums.com","www.montblanc.com","www.prada-beauty.com","www.prada.com","www.pradabeauty.com","www.rabanne.com","www.tomfordbeauty.com","www.versace.com","www.yslbeautyus.com"]);
 const banned=/universally liked|foolproof|6[–-]8 hours|3[–-]5 hours|30[–-]60%|100% genuine|confirm authenticity|mismo familia|cuartos cercanos|jugo más rico|código.*confirma la autenticidad/i;
 const legacyMarkers=['cycle78Guide','cycle76Guide','cycle75Guide','cycle74Guide','cycle71Guide','cycle71Upgrade','cycle71Spec','cycle71Legacy','cycle70Guide','cycle68Guide','catalogBuyingGuide'];
@@ -151,4 +151,4 @@ function renderAll(){
  try{const output={};for(const slug of allSlugs)output[slug]=renderer.renderSlug(slug);return output;}
  finally{renderer.close();}
 }
-module.exports={data,legacyData,batchSlugs,legacySlugs,allSlugs,allPages,translations,guide,validate,validateLegacy,renderAll,makeRenderer};
+module.exports={data,legacyData,batchSlugs,legacySlugs,allSlugs,liveSlugs,allPages,translations,guide,validate,validateLegacy,renderAll,makeRenderer};

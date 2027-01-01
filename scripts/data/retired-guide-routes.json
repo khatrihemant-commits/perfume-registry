@@ -5,5 +5,54 @@
     "es": "/es/guias/diferencias-entre-edt-edp-y-parfum",
     "targetEn": "/guides/edt-vs-edp-vs-parfum",
     "targetEs": "/es/guias/edt-frente-a-edp-vs-parfum"
+  },
+  {
+    "slug": "calvin-klein-vs-hugo-boss",
+    "en": "/guides/calvin-klein-vs-hugo-boss",
+    "es": "/es/guias/calvin-klein-frente-a-hugo-boss",
+    "targetEn": "/guides/hugo-boss-vs-calvin-klein",
+    "targetEs": "/es/guias/hugo-boss-frente-a-calvin-klein"
+  },
+  {
+    "slug": "yves-saint-laurent-vs-dior",
+    "en": "/guides/yves-saint-laurent-vs-dior",
+    "es": "/es/guias/yves-saint-laurent-frente-a-dior",
+    "targetEn": "/guides/dior-vs-yves-saint-laurent",
+    "targetEs": "/es/guias/dior-frente-a-yves-saint-laurent"
+  },
+  {
+    "slug": "creed-vs-tom-ford",
+    "en": "/guides/creed-vs-tom-ford",
+    "es": "/es/guias/creed-frente-a-tom-ford",
+    "targetEn": "/guides/tom-ford-vs-creed",
+    "targetEs": "/es/guias/tom-ford-frente-a-creed"
+  },
+  {
+    "slug": "burberry-vs-giorgio-armani",
+    "en": "/guides/burberry-vs-giorgio-armani",
+    "es": "/es/guias/burberry-frente-a-giorgio-armani",
+    "targetEn": "/guides/giorgio-armani-vs-burberry",
+    "targetEs": "/es/guias/giorgio-armani-frente-a-burberry"
+  },
+  {
+    "slug": "chanel-vs-dior",
+    "en": "/guides/chanel-vs-dior",
+    "es": "/es/guias/chanel-frente-a-dior",
+    "targetEn": "/guides/dior-vs-chanel",
+    "targetEs": "/es/guias/dior-frente-a-chanel"
+  },
+  {
+    "slug": "sauvage-vs-bleu-de-chanel",
+    "en": "/guides/sauvage-vs-bleu-de-chanel",
+    "es": "/es/guias/sauvage-frente-a-bleu-de-chanel",
+    "targetEn": "/guides/bleu-de-chanel-vs-dior-sauvage",
+    "targetEs": "/es/guias/bleu-de-chanel-frente-a-dior-sauvage"
+  },
+  {
+    "slug": "how-to-make-cologne-project-longer",
+    "en": "/guides/how-to-make-cologne-project-longer",
+    "es": "/es/guias/como-hacer-que-la-colonia-dure-mas",
+    "targetEn": "/guides/how-to-make-perfume-last-longer",
+    "targetEs": "/es/guias/como-hacer-que-el-perfume-dure-mas"
   }
 ]

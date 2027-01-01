@@ -2,9 +2,9 @@
   "scope": "Local source/build editorial audit. Owner-supplied priorities, no GSC query/CTR/position export or measured gain.",
   "requestedExtraitPath": "/guides/extrait-de-parfum-vs-elixir-vs-eau-de-parfum",
   "canonicalExtraitUsed": "/guides/extrait-vs-elixir-vs-eau-de-parfum",
-  "guideOwners": 285,
-  "hubReachable": 285,
-  "brandMatchedOwners": 235,
+  "guideOwners": 278,
+  "hubReachable": 278,
+  "brandMatchedOwners": 229,
   "brandNeutralOwners": [
     "longest-lasting-summer-perfumes",
     "top-winter-fragrances-for-women",
@@ -15,7 +15,6 @@
     "best-perfume-for-gym-and-workout",
     "what-is-sillage-and-projection",
     "best-perfume-for-first-date",
-    "how-to-make-cologne-project-longer",
     "choose-tea-perfume-without-dessert-sweetness",
     "perfume-sample-smells-different-from-full-bottle-checklist",
     "choose-skin-scent-without-expecting-unscented",
@@ -2246,36 +2245,6 @@
       }
     },
     {
-      "slug": "sauvage-vs-bleu-de-chanel",
-      "en": "/guides/sauvage-vs-bleu-de-chanel",
-      "es": "/es/guias/sauvage-frente-a-bleu-de-chanel",
-      "sources": [
-        {
-          "slug": "chanel",
-          "en": "/brand/chanel",
-          "es": "/es/marca/chanel",
-          "name": "Chanel",
-          "reason": "explicit brand in guide slug",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        },
-        {
-          "slug": "dior",
-          "en": "/brand/dior",
-          "es": "/es/marca/dior",
-          "name": "Dior",
-          "reason": "existing editorial relatedBrandUrl; explicit aliases canonicalized",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        }
-      ],
-      "brandNeutral": false,
-      "hubReachableBefore": {
-        "en": true,
-        "es": true
-      }
-    },
-    {
       "slug": "best-oud-fragrances-under-100",
       "en": "/guides/best-oud-fragrances-under-100",
       "es": "/es/guias/mejores-fragancias-de-oud-por-menos-de-100",
@@ -2520,17 +2489,6 @@
       }
     },
     {
-      "slug": "how-to-make-cologne-project-longer",
-      "en": "/guides/how-to-make-cologne-project-longer",
-      "es": "/es/guias/como-hacer-que-la-colonia-dure-mas",
-      "sources": [],
-      "brandNeutral": true,
-      "hubReachableBefore": {
-        "en": true,
-        "es": true
-      }
-    },
-    {
       "slug": "sauvage-edp-vs-sauvage-elixir",
       "en": "/guides/sauvage-edp-vs-sauvage-elixir",
       "es": "/es/guias/sauvage-edp-vs-elixir",
@@ -2633,7 +2591,7 @@
           "en": "/brand/chanel",
           "es": "/es/marca/chanel",
           "name": "Chanel",
-          "reason": "exact catalog product already linked in article",
+          "reason": "existing editorial relatedBrandUrl; explicit aliases canonicalized",
           "enLinkedBefore": true,
           "esLinkedBefore": true
         },
@@ -2903,36 +2861,6 @@
       }
     },
     {
-      "slug": "chanel-vs-dior",
-      "en": "/guides/chanel-vs-dior",
-      "es": "/es/guias/chanel-frente-a-dior",
-      "sources": [
-        {
-          "slug": "chanel",
-          "en": "/brand/chanel",
-          "es": "/es/marca/chanel",
-          "name": "Chanel",
-          "reason": "existing editorial relatedBrandUrl; explicit aliases canonicalized",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        },
-        {
-          "slug": "dior",
-          "en": "/brand/dior",
-          "es": "/es/marca/dior",
-          "name": "Dior",
-          "reason": "explicit brand in guide slug",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        }
-      ],
-      "brandNeutral": false,
-      "hubReachableBefore": {
-        "en": true,
-        "es": true
-      }
-    },
-    {
       "slug": "best-chanel-fragrances-under-50",
       "en": "/guides/best-chanel-fragrances-under-50",
       "es": "/es/guias/fragancias-de-chanel-por-menos-de-50-dolares",
@@ -3140,36 +3068,6 @@
       }
     },
     {
-      "slug": "creed-vs-tom-ford",
-      "en": "/guides/creed-vs-tom-ford",
-      "es": "/es/guias/creed-frente-a-tom-ford",
-      "sources": [
-        {
-          "slug": "creed",
-          "en": "/brand/creed",
-          "es": "/es/marca/creed",
-          "name": "Creed",
-          "reason": "existing editorial relatedBrandUrl; explicit aliases canonicalized",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        },
-        {
-          "slug": "tom-ford",
-          "en": "/brand/tom-ford",
-          "es": "/es/marca/tom-ford",
-          "name": "Tom Ford",
-          "reason": "explicit brand in guide slug",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        }
-      ],
-      "brandNeutral": false,
-      "hubReachableBefore": {
-        "en": true,
-        "es": true
-      }
-    },
-    {
       "slug": "best-creed-fragrances-under-50",
       "en": "/guides/best-creed-fragrances-under-50",
       "es": "/es/guias/fragancias-de-creed-por-menos-de-50-dolares",
@@ -3237,36 +3135,6 @@
       "en": "/guides/best-yves-saint-laurent-for-the-office",
       "es": "/es/guias/mejores-fragancias-de-yves-saint-laurent-para-la-oficina",
       "sources": [
-        {
-          "slug": "yves-saint-laurent",
-          "en": "/brand/yves-saint-laurent",
-          "es": "/es/marca/yves-saint-laurent",
-          "name": "Yves Saint Laurent",
-          "reason": "existing editorial relatedBrandUrl; explicit aliases canonicalized",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        }
-      ],
-      "brandNeutral": false,
-      "hubReachableBefore": {
-        "en": true,
-        "es": true
-      }
-    },
-    {
-      "slug": "yves-saint-laurent-vs-dior",
-      "en": "/guides/yves-saint-laurent-vs-dior",
-      "es": "/es/guias/yves-saint-laurent-frente-a-dior",
-      "sources": [
-        {
-          "slug": "dior",
-          "en": "/brand/dior",
-          "es": "/es/marca/dior",
-          "name": "Dior",
-          "reason": "explicit brand in guide slug",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        },
         {
           "slug": "yves-saint-laurent",
           "en": "/brand/yves-saint-laurent",
@@ -3482,36 +3350,6 @@
       }
     },
     {
-      "slug": "calvin-klein-vs-hugo-boss",
-      "en": "/guides/calvin-klein-vs-hugo-boss",
-      "es": "/es/guias/calvin-klein-frente-a-hugo-boss",
-      "sources": [
-        {
-          "slug": "calvin-klein",
-          "en": "/brand/calvin-klein",
-          "es": "/es/marca/calvin-klein",
-          "name": "Calvin Klein",
-          "reason": "existing editorial relatedBrandUrl; explicit aliases canonicalized",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        },
-        {
-          "slug": "hugo-boss",
-          "en": "/brand/hugo-boss",
-          "es": "/es/marca/hugo-boss",
-          "name": "Hugo Boss",
-          "reason": "explicit brand in guide slug",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        }
-      ],
-      "brandNeutral": false,
-      "hubReachableBefore": {
-        "en": true,
-        "es": true
-      }
-    },
-    {
       "slug": "best-calvin-klein-fragrances-under-50",
       "en": "/guides/best-calvin-klein-fragrances-under-50",
       "es": "/es/guias/fragancias-de-calvin-klein-por-menos-de-50-dolares",
@@ -3699,36 +3537,6 @@
           "es": "/es/marca/burberry",
           "name": "Burberry",
           "reason": "existing editorial relatedBrandUrl; explicit aliases canonicalized",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        }
-      ],
-      "brandNeutral": false,
-      "hubReachableBefore": {
-        "en": true,
-        "es": true
-      }
-    },
-    {
-      "slug": "burberry-vs-giorgio-armani",
-      "en": "/guides/burberry-vs-giorgio-armani",
-      "es": "/es/guias/burberry-frente-a-giorgio-armani",
-      "sources": [
-        {
-          "slug": "burberry",
-          "en": "/brand/burberry",
-          "es": "/es/marca/burberry",
-          "name": "Burberry",
-          "reason": "existing editorial relatedBrandUrl; explicit aliases canonicalized",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        },
-        {
-          "slug": "giorgio-armani",
-          "en": "/brand/giorgio-armani",
-          "es": "/es/marca/giorgio-armani",
-          "name": "Giorgio Armani",
-          "reason": "explicit brand in guide slug",
           "enLinkedBefore": false,
           "esLinkedBefore": false
         }
@@ -6366,6 +6174,15 @@
       "es": "/es/guias/mejores-perfumes-invierno-alta-concentracion-2026",
       "sources": [
         {
+          "slug": "french-avenue",
+          "en": "/brand/french-avenue",
+          "es": "/es/brand/french-avenue",
+          "name": "French Avenue",
+          "reason": "exact catalog product already linked in article",
+          "enLinkedBefore": false,
+          "esLinkedBefore": false
+        },
+        {
           "slug": "riiffs",
           "en": "/brand/riiffs",
           "es": "/es/brand/riiffs",
@@ -6384,19 +6201,10 @@
           "esLinkedBefore": false
         },
         {
-          "slug": "french-avenue",
-          "en": "/brand/french-avenue",
-          "es": "/es/brand/french-avenue",
-          "name": "French Avenue",
-          "reason": "exact catalog product already linked in article",
-          "enLinkedBefore": false,
-          "esLinkedBefore": false
-        },
-        {
-          "slug": "khadlaj",
-          "en": "/brand/khadlaj",
-          "es": "/es/brand/khadlaj",
-          "name": "Khadlaj",
+          "slug": "elie-saab",
+          "en": "/brand/elie-saab",
+          "es": "/es/brand/elie-saab",
+          "name": "Elie Saab",
           "reason": "exact catalog product already linked in article",
           "enLinkedBefore": false,
           "esLinkedBefore": false
@@ -7010,7 +6818,7 @@
       },
       "after": {
         "title": "Fragrance Guides: Compare Editions & Verify Listings",
-        "description": "Browse 285 guides by brand and edition. Check listings and evidence limits. Free US shipping at $50.00+; $7.95 under $50.00."
+        "description": "Browse 278 guides by brand and edition. Check listings and evidence limits. Free US shipping at $50.00+; $7.95 under $50.00."
       }
     },
     {
@@ -7022,7 +6830,7 @@
       },
       "after": {
         "title": "Guías de perfumes: comparar versiones y comprobar fichas",
-        "description": "Explora 285 guías por marca y edición. Comprueba fichas y límites. Envío EE. UU.: gratis $50.00+; $7.95 por debajo."
+        "description": "Explora 278 guías por marca y edición. Comprueba fichas y límites. Envío EE. UU.: gratis $50.00+; $7.95 por debajo."
       }
     }
   ]

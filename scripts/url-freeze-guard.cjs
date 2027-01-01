@@ -26,10 +26,23 @@ function liveProductPaths(root){
   if(product&&product.slug){live.add('https://www.perfumeregistry.com/products/'+product.slug);live.add('https://www.perfumeregistry.com/es/productos/'+product.slug);}
  return live;
 }
+const BASE='https://www.perfumeregistry.com';
+// Retired guide routes may leave both sitemaps only when the exact 301 redirect
+// to a live keeper route is present in _redirects. Unreviewed removals fail.
+function retiredGuideTargets(root){
+ const file=path.join(root,'scripts/data/retired-guide-routes.json'),targets=new Map();
+ if(!fs.existsSync(file))return targets;
+ for(const route of JSON.parse(fs.readFileSync(file,'utf8'))){
+  targets.set(BASE+route.en,route.targetEn);
+  targets.set(BASE+route.es,route.targetEs);
+ }
+ return targets;
+}
 function check(root,base){
  const git=args=>execFileSync('git',['-C',root,...args],{encoding:'utf8',maxBuffer:256*1024*1024,stdio:['ignore','pipe','pipe']});
  git(['rev-parse','--verify',base+'^{commit}']); // A bad base must fail, never pass silently.
- const failures=[],counts={},liveProducts=liveProductPaths(root);
+ const failures=[],counts={},liveProducts=liveProductPaths(root),retired=retiredGuideTargets(root);
+ const redirectFile=path.join(root,'_redirects'),redirects=fs.existsSync(redirectFile)?new Set(lines(fs.readFileSync(redirectFile,'utf8'))):new Set();
  for(const [label,file,parse]of SOURCES){
   if(!git(['ls-tree','--name-only',base,'--',file]).trim())continue; // Not present at base: nothing frozen yet.
   const before=parse(git(['show',base+':'+file]));
@@ -40,6 +53,8 @@ function check(root,base){
   for(const value of before)if(!after.has(value)){
    const drift=folded.get(loose(value));
    if(/sitemap URL$/.test(label)&&!drift&&PRODUCT_URL.test(value)&&liveProducts.has(value)){counts[file].prunedLiveProductUrls=(counts[file].prunedLiveProductUrls||0)+1;continue;}
+   const target=retired.get(value);
+   if(/sitemap URL$/.test(label)&&!drift&&target&&after.has(BASE+target)&&redirects.has(value.slice(BASE.length)+' '+target+' 301')){counts[file].retiredGuideUrls=(counts[file].retiredGuideUrls||0)+1;continue;}
    failures.push(label+' missing from '+file+': '+value+(drift?' (casing or trailing-slash drift: '+drift+')':''));
   }
  }

@@ -39,6 +39,24 @@ test('a live product page may leave the sitemaps, but a removed product or non-p
 test('casing and trailing-slash drift are named',()=>{
  for(const value of [url+'/',url.replace('a-one','A-One')])assert.match(run({'sitemap.xml':base['sitemap.xml'].replace(url,value)})[0],/drift/);
 });
+test('a reviewed retired guide route may leave the sitemaps only with its exact 301 keeper redirect',()=>{
+ const retired='https://www.perfumeregistry.com/guides/old-guide',keeper='https://www.perfumeregistry.com/guides/new-guide';
+ const make=()=>{const root=repo();try{
+  fs.mkdirSync(path.join(root,'scripts/data'),{recursive:true});
+  fs.writeFileSync(path.join(root,'scripts/data/retired-guide-routes.json'),JSON.stringify([{slug:'old-guide',en:'/guides/old-guide',es:'/es/guias/vieja-guia',targetEn:'/guides/new-guide',targetEs:'/es/guias/guia-nueva'}]));
+  fs.writeFileSync(path.join(root,'sitemap.xml'),'<urlset><url><loc>'+url+'</loc></url><url><loc>'+retired+'</loc></url><url><loc>'+keeper+'</loc></url></urlset>');
+  fs.writeFileSync(path.join(root,'_redirects'),base['_redirects']+'/guides/old-guide /guides/new-guide 301\n');
+  execFileSync('git',['-C',root,'add','.'],{stdio:'pipe'});execFileSync('git',['-C',root,'-c','user.name=t','-c','user.email=t@example.com','commit','-qm','retired'],{stdio:'pipe'});
+  return root;
+ }catch(error){fs.rmSync(root,{recursive:true,force:true});throw error;}};
+ let root=make();try{
+  fs.writeFileSync(path.join(root,'sitemap.xml'),'<urlset><url><loc>'+url+'</loc></url><url><loc>'+keeper+'</loc></url></urlset>');
+  assert.deepEqual(check(root,'HEAD').failures,[]);
+  fs.writeFileSync(path.join(root,'_redirects'),base['_redirects']);
+  assert.equal(check(root,'HEAD').failures.some(f=>/EN sitemap URL missing.*old-guide/.test(f)),true);
+  assert.equal(check(root,'HEAD').failures.some(f=>/redirect rule missing/.test(f)),true);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
 test('an unknown base revision throws instead of passing',()=>{
  const root=repo();try{assert.throws(()=>check(root,'does-not-exist'));}finally{fs.rmSync(root,{recursive:true,force:true});}
 });

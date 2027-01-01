@@ -1,7 +1,7 @@
 {
   "base": "cf5ae7326d38b013eb748ae1de75fdcd0c0906d7",
-  "beforeSHA256": "5b2c01d94b4d53094eb8b4f9912ee55ecb5dda18b64dc708a899c7c498e4c9dd",
-  "afterSHA256": "385d16551e7a86072c3c5bce19fe6769b7c909067aebd0a2078ec3947c2da7a9",
+  "beforeSHA256": "35f1828c4bbeda342db51349d4dfcba8835e06e1c81afcd1f92f8cedda5c8119",
+  "afterSHA256": "aa0b57f6d5d2ceb90056aa9bfb0c77b5633d6d83a8b7da1c88f670b2295a8b27",
   "operations": [
     {
       "before": "  if(!['GET','HEAD'].includes(request.method))return null;\n  const url=new URL(request.url),legacy=path.match(/^\\/(es\\/)?products?\\.html\\/?$/i),match=path.match(/^\\/(products|es\\/productos|es\\/products)\\/([^/]+)\\/?$/i);\n",

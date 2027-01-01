@@ -1,7 +1,7 @@
 {
   "scope": "Exact English/Spanish slug and space-separated slug labels on Spanish hub guide anchors; all catalog PDP source-rendered choices checked separately. Not a semantic language classifier or all-PDP factual audit.",
   "changes": [],
-  "pdpProductsChecked": 12952,
-  "pdpGuideAnchorsChecked": 20,
+  "pdpProductsChecked": 12996,
+  "pdpGuideAnchorsChecked": 21,
   "remainingPdpSlugDerived": 0
 }
