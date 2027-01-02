@@ -263,13 +263,34 @@ def compare_metrics(current: dict, previous: dict) -> dict:
     }
 
 
+def language_split(pages: list[dict]) -> dict:
+    """Group page rows into Spanish (/es/) and English for the competitor-plan KPI."""
+    buckets = {
+        "en": {"clicks": 0, "impressions": 0},
+        "es": {"clicks": 0, "impressions": 0},
+    }
+    for row in pages:
+        page = str((row.get("keys") or [""])[0])
+        clicks, impressions, _ = row_metrics(row)
+        lang = "es" if re.search(r"perfumeregistry\.com/es(?:[/?#]|$)", page) else "en"
+        buckets[lang]["clicks"] += clicks
+        buckets[lang]["impressions"] += impressions
+    total_clicks = sum(v["clicks"] for v in buckets.values())
+    total_impressions = sum(v["impressions"] for v in buckets.values())
+    for v in buckets.values():
+        v["clickSharePercent"] = round(v["clicks"] / total_clicks * 100, 2) if total_clicks else 0.0
+        v["impressionSharePercent"] = round(v["impressions"] / total_impressions * 100, 2) if total_impressions else 0.0
+    return {"totalClicks": total_clicks, "totalImpressions": total_impressions, "en": buckets["en"], "es": buckets["es"]}
+
+
 def write_report(site_url: str, start: date, end: date, total: dict, queries: list[dict],
                  pages: list[dict], countries: list[dict], devices: list[dict],
                  sitemaps: list[dict], targets: list[str], status: str = "OK",
-                 comparison: dict | None = None) -> None:
+                 comparison: dict | None = None, appearances: list[dict] | None = None) -> None:
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     clicks, impressions, position = row_metrics(total)
     ctr = round((clicks / impressions * 100), 2) if impressions else 0.0
+    language = language_split(pages)
 
     def top(rows: list[dict], limit: int, key_name: str) -> list[str]:
         ordered = sorted(rows, key=lambda r: (-int(r.get("impressions", 0) or 0), -int(r.get("clicks", 0) or 0)))[:limit]
@@ -355,6 +376,19 @@ def write_report(site_url: str, start: date, end: date, total: dict, queries: li
         "|---|---:|---:|---:|",
         *top(devices, 5, "device"),
         "",
+        "## Language split",
+        "",
+        "| Language | Clicks | Click share | Impressions | Impression share |",
+        "|---|---:|---:|---:|---:|",
+        f"| English (/en/) | {language.get('en', {}).get('clicks', 0)} | {language.get('en', {}).get('clickSharePercent', 0.0)}% | {language.get('en', {}).get('impressions', 0)} | {language.get('en', {}).get('impressionSharePercent', 0.0)}% |",
+        f"| Spanish (/es/) | {language.get('es', {}).get('clicks', 0)} | {language.get('es', {}).get('clickSharePercent', 0.0)}% | {language.get('es', {}).get('impressions', 0)} | {language.get('es', {}).get('impressionSharePercent', 0.0)}% |",
+        "",
+        "## Search appearance",
+        "",
+        "| Appearance | Clicks | Impressions | Position |",
+        "|---|---:|---:|---:|",
+        *(top(appearances or [], 8, "searchAppearance")),
+        "",
         "## Search Console sitemaps",
         "",
         "| Sitemap | Submitted | Indexed | Errors | Warnings |",
@@ -375,6 +409,7 @@ def write_report(site_url: str, start: date, end: date, total: dict, queries: li
         "",
         "- Search Console data can lag 2 to 3 days.",
         "- Period comparisons use adjacent Search Console windows, not forecasts.",
+        "- Language split groups page rows by `/es/` paths; pages missing from the page rows are excluded.",
         "- Query targets exclude existing guide coverage and non-English queries.",
         "- Competitor traffic figures are not available from the Semrush API in this workflow. Use the competitor analysis baseline in `deliverables/competitor-analysis-2027-01-01/`.",
         "",
@@ -388,6 +423,11 @@ def write_report(site_url: str, start: date, end: date, total: dict, queries: li
         "endDate": end.isoformat(),
         "totals": {"clicks": clicks, "impressions": impressions, "ctrPercent": ctr, "position": position},
         "comparison": comparison or {},
+        "languageSplit": language,
+        "searchAppearance": [
+            {"appearance": (r.get("keys") or [""])[0], "clicks": row_metrics(r)[0], "impressions": row_metrics(r)[1], "position": row_metrics(r)[2]}
+            for r in sorted(appearances or [], key=lambda r: (-int(r.get("impressions", 0) or 0), -int(r.get("clicks", 0) or 0)))[:20]
+        ],
         "targets": targets,
         "topQueries": [
             {"query": (r.get("keys") or [""])[0], "clicks": row_metrics(r)[0], "impressions": row_metrics(r)[1], "position": row_metrics(r)[2]}
@@ -465,7 +505,18 @@ def selftest() -> None:
     assert cmp["delta"] == {"clicks": -25, "impressions": -4850, "ctrPercent": 0.0, "position": -1.5}, cmp
     empty = compare_metrics({}, {})
     assert empty["delta"] == {"clicks": 0, "impressions": 0, "ctrPercent": 0.0, "position": 0}, empty
-    print(json.dumps({"selftest": "pass", "targets": targets, "comparison": cmp}))
+    split = language_split([
+        {"keys": ["https://www.perfumeregistry.com/es/guias/como-comprobar-fragancias-de-armaf"], "clicks": 12, "impressions": 289, "position": 7.6},
+        {"keys": ["https://www.perfumeregistry.com/guides/hugo-boss-vs-calvin-klein"], "clicks": 2, "impressions": 125, "position": 6.3},
+        {"keys": ["https://www.perfumeregistry.com/brand/dior"], "clicks": 1, "impressions": 49, "position": 46.7},
+    ])
+    assert split["totalClicks"] == 15 and split["totalImpressions"] == 463, split
+    assert split["es"]["clicks"] == 12 and split["es"]["impressions"] == 289, split
+    assert split["es"]["clickSharePercent"] == 80.0 and split["es"]["impressionSharePercent"] == 62.42, split
+    assert split["en"]["clickSharePercent"] == 20.0 and split["en"]["impressionSharePercent"] == 37.58, split
+    zeros = language_split([])
+    assert zeros["es"]["clickSharePercent"] == 0.0 and zeros["totalClicks"] == 0, zeros
+    print(json.dumps({"selftest": "pass", "targets": targets, "comparison": cmp, "languageSplit": split}))
 
 
 def main() -> int:
@@ -490,6 +541,7 @@ def main() -> int:
         pages = gsc_query(service, site_url, start, end, ["page"], 10000)
         countries = gsc_query(service, site_url, start, end, ["country"], 250)
         devices = gsc_query(service, site_url, start, end, ["device"], 20)
+        appearances = gsc_query(service, site_url, start, end, ["searchAppearance"], 50)
         sitemaps = service.sitemaps().list(siteUrl=site_url).execute().get("sitemap", [])
         total = total_rows[0] if total_rows else {}
         previous_rows = gsc_query(service, site_url, start - timedelta(days=28), start - timedelta(days=1), [], 1)
@@ -504,7 +556,7 @@ def main() -> int:
             targets = new_targets
             TARGETS_FILE.parent.mkdir(parents=True, exist_ok=True)
             TARGETS_FILE.write_text("\n".join(targets) + "\n", encoding="utf-8")
-        write_report(site_url, start, end, total, queries, pages, countries, devices, sitemaps, targets, comparison=comparison)
+        write_report(site_url, start, end, total, queries, pages, countries, devices, sitemaps, targets, comparison=comparison, appearances=appearances)
         print(json.dumps({
             "status": "OK",
             "period": [start.isoformat(), end.isoformat()],
