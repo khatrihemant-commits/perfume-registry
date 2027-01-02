@@ -46,6 +46,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp tools/keyword-targets.txt /tmp/keyword-targets.txt
+          cp tools/keyword-targets-es.txt /tmp/keyword-targets-es.txt
           cp reports/growth-monitor/latest.md /tmp/growth-latest.md
           cp reports/growth-monitor/latest.json /tmp/growth-latest.json
           for attempt in 1 2 3; do
@@ -53,9 +54,10 @@ jobs:
             git reset --hard origin/${{ github.ref_name }}
             mkdir -p tools reports/growth-monitor
             cp /tmp/keyword-targets.txt tools/keyword-targets.txt
+            cp /tmp/keyword-targets-es.txt tools/keyword-targets-es.txt
             cp /tmp/growth-latest.md reports/growth-monitor/latest.md
             cp /tmp/growth-latest.json reports/growth-monitor/latest.json
-            git add tools/keyword-targets.txt reports/growth-monitor/latest.md reports/growth-monitor/latest.json
+            git add tools/keyword-targets.txt tools/keyword-targets-es.txt reports/growth-monitor/latest.md reports/growth-monitor/latest.json
             if git diff --cached --quiet; then
               echo "Nothing new to commit."
               break

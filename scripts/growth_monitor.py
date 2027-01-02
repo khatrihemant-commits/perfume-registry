@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REPORT_DIR = ROOT / "reports" / "growth-monitor"
 TARGETS_FILE = ROOT / "tools" / "keyword-targets.txt"
+TARGETS_ES_FILE = ROOT / "tools" / "keyword-targets-es.txt"
 DEFAULT_SITE = "sc-domain:perfumeregistry.com"
 SITE_HOST = "perfumeregistry.com"
 
@@ -39,6 +40,30 @@ GUIDE_INTENT = {
     "longevity", "sillage", "projection", "layering", "beginner", "beginners",
     "signature", "alternative", "alternatives", "recommend", "recommended",
     "size", "durability", "stronger", "weaker",
+}
+
+# Spanish buying-guide words. Words shared with English (original, dupe, vale)
+# only count as intent when the query also has a clear Spanish marker.
+SPANISH_GUIDE_INTENT = {
+    "autenticidad", "autentico", "autentica", "autenticos", "autenticas",
+    "verificar", "comprobar", "original", "originales", "falso", "falsa",
+    "falsos", "falsas", "copia", "copias", "imitacion", "clon", "clones",
+    "dupe", "dupes", "tamano", "tamanos", "talla", "tallas",
+    "precio", "precios", "barato", "barata", "baratos", "baratas",
+    "economico", "economica", "mejor", "mejores", "diferencia",
+    "diferencias", "comparar", "comparativa", "guia", "guias", "consejos",
+    "como", "cual", "cuales", "cuanto", "cuanta", "dura", "duracion",
+    "donde", "comprar", "vale", "merece", "regalo", "regalos",
+}
+SPANISH_MARKER_INTENT = SPANISH_GUIDE_INTENT - {"original", "dupe", "dupes", "vale"}
+SPANISH_GENERIC = {
+    "perfume", "perfumes", "colonia", "colonias", "fragancia", "fragancias",
+    "aroma", "aromas", "hombre", "hombres", "mujer", "mujeres",
+}
+ENGLISH_MARKERS = {
+    "how", "what", "which", "best", "is", "are", "does", "do", "the",
+    "of", "for", "vs", "versus", "worth", "guide", "sizes", "review",
+    "buy", "cheap", "long", "lasting",
 }
 
 GENERIC_STOPWORDS = {
@@ -201,6 +226,99 @@ def select_targets(rows: list[dict], coverage: list[set[str]], exact: set[str], 
     return result
 
 
+def plain_words(text: str) -> list[str]:
+    """Lowercase words with Spanish accents folded to plain letters."""
+    folded = text.lower().translate(str.maketrans("áéíóúüñ", "aeiouun"))
+    return re.findall(r"[a-z0-9]+", folded)
+
+
+def spanish_topic_signature(query: str) -> set[str]:
+    """Topic tokens of a Spanish query, without filler and intent words."""
+    words = {stem(w) for w in plain_words(query)}
+    filler = {stem(w) for w in SPANISH_STOPWORDS | SPANISH_GUIDE_INTENT | SPANISH_GENERIC}
+    return words - filler
+
+
+def spanish_topic_is_new(query: str, coverage: list[set[str]], exact: set[str]) -> bool:
+    """True when the query is uncovered and its topic is not in any guide."""
+    if query_is_covered(query, coverage, exact):
+        return False
+    sig = spanish_topic_signature(query)
+    if not sig:
+        return False
+    return not any(sig <= cov for cov in coverage)
+
+
+def select_spanish_targets(rows: list[dict], coverage: list[set[str]], exact: set[str], limit: int = 12) -> list[str]:
+    """Pick uncovered Spanish guide-intent queries for tools/keyword-targets-es.txt."""
+    scored: dict[str, tuple[float, dict]] = {}
+    for row in rows:
+        keys = row.get("keys") or []
+        if not keys:
+            continue
+        q = str(keys[0]).strip().lower()
+        if not q or len(q) > 80 or len(q) < 10:
+            continue
+        if any(bad in q for bad in ("site:", "http:", "https:", '"', "---", "inurl:", "intitle:")):
+            continue
+        if re.search(r"\b20\d\d\b", q):
+            continue
+        raw = plain_words(q)
+        if len(raw) < 2 or len(raw) > 9 or all(w.isdigit() for w in raw):
+            continue
+        word_set = set(raw)
+        if word_set & {"com", "net", "org", "www", "coupon", "coupons", "promo", "sale", "sales", "clearance", "deal", "deals"}:
+            continue
+        if word_set & ENGLISH_MARKERS:
+            continue
+        if not (word_set & SPANISH_GUIDE_INTENT):
+            continue
+        accented = any(ch in q for ch in "áéíóúüñ¿¡")
+        if not accented and not (word_set & (SPANISH_STOPWORDS | SPANISH_MARKER_INTENT)):
+            continue
+        sig = spanish_topic_signature(q)
+        # Reject vague queries and existing topics (for example "armaf
+        # autenticidad" when an Armaf verification guide already exists).
+        if not spanish_topic_is_new(q, coverage, exact):
+            continue
+        impressions = int(row.get("impressions", 0) or 0)
+        clicks = int(row.get("clicks", 0) or 0)
+        position = float(row.get("position", 100) or 100)
+        if impressions <= 0 or position < 3 or position > 55 or clicks > 1:
+            continue
+        if impressions < 3 and not (8 <= position <= 25):
+            continue
+        score = float(impressions)
+        if position <= 15:
+            score *= 2.0
+        elif position <= 30:
+            score *= 1.5
+        if clicks == 0:
+            score *= 1.15
+        score += max(0.0, 30.0 - position) * 0.05
+        key = normalized(q)
+        if key not in scored or score > scored[key][0]:
+            scored[key] = (score, row)
+    ordered = sorted(scored.values(), key=lambda item: (-item[0], str((item[1].get("keys") or [""])[0])))
+    result: list[str] = []
+    seen_signatures: list[set[str]] = []
+    for _, row in ordered:
+        q = normalized((row.get("keys") or [""])[0])
+        sig = spanish_topic_signature(q)
+        duplicate = any(
+            len(sig & prev) / max(1, len(sig | prev)) >= 0.65
+            or len(sig & prev) / min(len(sig), len(prev)) >= 0.85
+            for prev in seen_signatures
+        )
+        if duplicate:
+            continue
+        result.append(q)
+        seen_signatures.append(sig)
+        if len(result) >= limit:
+            break
+    return result
+
+
 def build_service():
     raw = (os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON") or os.getenv("GSC_SERVICE_ACCOUNT_JSON") or "").strip()
     if not raw:
@@ -286,7 +404,8 @@ def language_split(pages: list[dict]) -> dict:
 def write_report(site_url: str, start: date, end: date, total: dict, queries: list[dict],
                  pages: list[dict], countries: list[dict], devices: list[dict],
                  sitemaps: list[dict], targets: list[str], status: str = "OK",
-                 comparison: dict | None = None, appearances: list[dict] | None = None) -> None:
+                 comparison: dict | None = None, appearances: list[dict] | None = None,
+                 spanish_targets: list[str] | None = None) -> None:
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     clicks, impressions, position = row_metrics(total)
     ctr = round((clicks / impressions * 100), 2) if impressions else 0.0
@@ -318,6 +437,15 @@ def write_report(site_url: str, start: date, end: date, total: dict, queries: li
         lines.extend(f"- {t}" for t in targets)
     else:
         lines.append("- No uncovered guide-intent queries met the threshold this week. Existing targets are unchanged.")
+    lines.extend([
+        "",
+        "## Priority Spanish query targets for the guide generator",
+        "",
+    ])
+    if spanish_targets:
+        lines.extend(f"- {t}" for t in spanish_targets)
+    else:
+        lines.append("- No uncovered Spanish guide-intent queries met the threshold this week. Existing Spanish targets are unchanged.")
     if comparison:
         windows = (
             ("Last 28 days", f"{start.isoformat()} to {end.isoformat()}", comparison.get("period28")),
@@ -411,6 +539,7 @@ def write_report(site_url: str, start: date, end: date, total: dict, queries: li
         "- Period comparisons use adjacent Search Console windows, not forecasts.",
         "- Language split groups page rows by `/es/` paths; pages missing from the page rows are excluded.",
         "- Query targets exclude existing guide coverage and non-English queries.",
+        "- Spanish targets live in `tools/keyword-targets-es.txt`; new guides must still pass the review and duplication gates.",
         "- Competitor traffic figures are not available from the Semrush API in this workflow. Use the competitor analysis baseline in `deliverables/competitor-analysis-2027-01-01/`.",
         "",
     ])
@@ -429,6 +558,7 @@ def write_report(site_url: str, start: date, end: date, total: dict, queries: li
             for r in sorted(appearances or [], key=lambda r: (-int(r.get("impressions", 0) or 0), -int(r.get("clicks", 0) or 0)))[:20]
         ],
         "targets": targets,
+        "spanishTargets": spanish_targets or [],
         "topQueries": [
             {"query": (r.get("keys") or [""])[0], "clicks": row_metrics(r)[0], "impressions": row_metrics(r)[1], "position": row_metrics(r)[2]}
             for r in sorted(queries, key=lambda r: (-int(r.get("impressions", 0) or 0), -int(r.get("clicks", 0) or 0)))[:50]
@@ -516,7 +646,26 @@ def selftest() -> None:
     assert split["en"]["clickSharePercent"] == 20.0 and split["en"]["impressionSharePercent"] == 37.58, split
     zeros = language_split([])
     assert zeros["es"]["clickSharePercent"] == 0.0 and zeros["totalClicks"] == 0, zeros
-    print(json.dumps({"selftest": "pass", "targets": targets, "comparison": cmp, "languageSplit": split}))
+    es_accepted = next(
+        q for q in (
+            "cuanto dura lattafa asad",
+            "cuanto dura armaf club de nuit",
+            "cuanto dura hugo boss bottled",
+        )
+        if spanish_topic_is_new(q, coverage, exact)
+    )
+    es_rows = rows + [
+        {"keys": [es_accepted], "clicks": 0, "impressions": 15, "position": 14},
+        {"keys": ["mejor perfume para hombre"], "clicks": 0, "impressions": 40, "position": 10},
+        {"keys": ["how to verify armaf"], "clicks": 0, "impressions": 20, "position": 18},
+        {"keys": ["best original cologne for men"], "clicks": 0, "impressions": 25, "position": 12},
+    ]
+    es_targets = select_spanish_targets(es_rows, coverage, exact)
+    assert es_accepted in es_targets, es_targets
+    for rejected in ("mejor perfume para hombre", "how to verify armaf", "best original cologne for men", "bleu de chanel vs dior sauvage"):
+        assert rejected not in es_targets, (rejected, es_targets)
+    assert len(es_targets) == len(set(es_targets)), es_targets
+    print(json.dumps({"selftest": "pass", "targets": targets, "spanishTargets": es_targets, "comparison": cmp, "languageSplit": split}))
 
 
 def main() -> int:
@@ -528,6 +677,7 @@ def main() -> int:
     service = build_service()
     coverage, exact = existing_coverage()
     targets = [line.strip() for line in TARGETS_FILE.read_text(encoding="utf-8").splitlines() if line.strip()] if TARGETS_FILE.exists() else []
+    spanish_targets = [line.strip() for line in TARGETS_ES_FILE.read_text(encoding="utf-8").splitlines() if line.strip()] if TARGETS_ES_FILE.exists() else []
 
     if service is None:
         print("Search Console credentials missing; growth monitor skipped without changing targets.")
@@ -556,7 +706,12 @@ def main() -> int:
             targets = new_targets
             TARGETS_FILE.parent.mkdir(parents=True, exist_ok=True)
             TARGETS_FILE.write_text("\n".join(targets) + "\n", encoding="utf-8")
-        write_report(site_url, start, end, total, queries, pages, countries, devices, sitemaps, targets, comparison=comparison, appearances=appearances)
+        new_spanish_targets = select_spanish_targets(queries, coverage, exact)
+        if new_spanish_targets:
+            spanish_targets = new_spanish_targets
+            TARGETS_ES_FILE.parent.mkdir(parents=True, exist_ok=True)
+            TARGETS_ES_FILE.write_text("\n".join(spanish_targets) + "\n", encoding="utf-8")
+        write_report(site_url, start, end, total, queries, pages, countries, devices, sitemaps, targets, comparison=comparison, appearances=appearances, spanish_targets=spanish_targets)
         print(json.dumps({
             "status": "OK",
             "period": [start.isoformat(), end.isoformat()],

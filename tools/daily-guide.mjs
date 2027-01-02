@@ -90,8 +90,17 @@ function existingWords(guides){
   return{slugs:new Set([...all,...guides.map(g=>g.slug)]),topics,titles,esRoutes:new Set(Object.values(routes))};
 }
 function keywordTargets(){
-  const f=path.join(root,'tools/keyword-targets.txt');if(!fs.existsSync(f))return[];
-  return fs.readFileSync(f,'utf8').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  // English targets first, then Spanish targets from Search Console demand.
+  // Both lists are reviewed by the same editorial and duplication gates.
+  const out=[],seen=new Set();
+  for(const rel of ['tools/keyword-targets.txt','tools/keyword-targets-es.txt']){
+    const f=path.join(root,rel);if(!fs.existsSync(f))continue;
+    for(const line of fs.readFileSync(f,'utf8').split(/\r?\n/)){
+      const t=line.trim(),k=String(t).trim().toLowerCase().replace(/\s+/g,' ');
+      if(t&&!seen.has(k)){seen.add(k);out.push(t);}
+    }
+  }
+  return out;
 }
 const normalizeKeyword=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
 function pickKeywordTarget(targets,used){
