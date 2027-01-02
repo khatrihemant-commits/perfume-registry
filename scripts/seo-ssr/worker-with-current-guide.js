@@ -13,7 +13,7 @@ const LOGO_URL = "https://www.perfumeregistry.com/assets/logo.png";
 const PRODUCTS_JSON_PATH = "/products.json";
 
 const DEFAULT_TITLE = "PerfumeRegistry — Authentic Designer Perfumes & Colognes at Outlet Prices";
-const DEFAULT_DESC = "Save up to 60% on 100% authentic designer fragrances. Shop designer perfumes & colognes with free US shipping on orders of $50 or more and 30-day returns.";
+const DEFAULT_DESC = "Shop authentic designer fragrances from established US fragrance discounters. US shipping only; free standard US shipping on orders of $50+.";
 const DEFAULT_H1 = "PerfumeRegistry — Authentic Designer Perfumes & Colognes at Outlet Prices";
 
 const BOT_REGEX = /googlebot|google-inspectiontool|storebot-google|google-pagerenderer|googleother|chrome-lighthouse|lighthouse|pagespeed|ptst|headlesschrome|headless|bingbot|yandex|baiduspider|twitterbot|facebookexternalhit|rogerbot|linkedinbot|embedly|quora|outbrain|pinterest|slackbot|vkshare|w3c_validator|ahrefsbot|semrushbot|semrush|bytespider|gptbot|claudebot|perplexitybot|applebot|amazonbot|duckduckbot|chrome-google|gtmetrix|pingdom|siteaudit|spider|crawl|bot/i;
@@ -35,54 +35,54 @@ const BRAND_HUBS = {
   "fragluxe": {"name":"Fragluxe","tagline":"Fragluxe products here include CUBA Black, CUBA Brown and Lovely One listings. CUBA Black appears as an EDT, a miniature and a body spray, so check the format before comparing prices or replacing a bottle.","metaTitle":"Fragluxe Perfume & Cologne: Compare Fragrances | PerfumeRegistry","desc":"Shop Fragluxe fragrances. Compare exact editions, formats, sizes and packaging conditions, with brand-specific buying advice and FAQs."},
   "al-haramain": {"name":"Al Haramain","tagline":"Al Haramain listings include L'aventure and several Amber Oud editions. Gold Edition and Tobacco Edition are separate named products; compare the complete label, concentration and size rather than buying from the words Amber Oud alone.","metaTitle":"Al Haramain Perfume & Cologne: Compare Fragrances | PerfumeRegistry","desc":"Shop Al Haramain fragrances. Compare exact editions, formats, sizes and packaging conditions, with brand-specific buying advice and FAQs."},
   "demeter": {"name":"Demeter","tagline":"The Demeter catalog includes named scents such as Pomegranate, Vanilla Cake Batter and Cotton Candy. Start with the exact product title: a Cologne Spray listing and its tester condition tell you more about the purchase than a scent name alone.","metaTitle":"Demeter Perfume & Cologne: Compare Fragrances | PerfumeRegistry","desc":"Shop Demeter fragrances. Compare exact editions, formats, sizes and packaging conditions, with brand-specific buying advice and FAQs."},
-  "creed": { name: "Creed", tagline: "Hand-crafted Luxury Fragrances & Royal Colognes", metaTitle: "Creed Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Shop authentic Creed fragrances up to 50% off. Verified batch codes including Aventus, Silver Mountain Water, & Green Irish Tweed." },
-  "tom-ford": { name: "Tom Ford", tagline: "Private Blend Colognes & Exclusive Luxury Perfumes", metaTitle: "Tom Ford Cologne & Perfume Outlet | PerfumeRegistry", desc: "Save up to 55% on authentic Tom Ford Private Blend fragrances. Batch-coded Tobacco Vanille, Oud Wood, Black Orchid & Ombré Leather." },
-  "versace": { name: "Versace", tagline: "Bold Italian Fragrances & Iconic Designer Colognes", metaTitle: "Versace Colognes & Perfumes Outlet | PerfumeRegistry", desc: "Discounted authentic Versace fragrances. Shop Eros, Bright Crystal, Dylan Blue & Pour Homme with free US shipping on orders of $50 or more." },
-  "yves-saint-laurent": { name: "Yves Saint Laurent", tagline: "Parisian Elegance & High-Fashion Perfumes", metaTitle: "YSL Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Save up to 60% on authentic YSL scents. Shop Y Eau de Parfum, Black Opium, Libre, & La Nuit de L'Homme." },
-  "dior": { name: "Dior", tagline: "Timeless French Perfumery & Signature Colognes", metaTitle: "Dior Cologne & Perfume Outlet | PerfumeRegistry", desc: "100% authentic Dior fragrances on sale. Shop Sauvage, Miss Dior, Fahrenheit, & Homme Intense with batch verification." },
-  "chanel": { name: "Chanel", tagline: "Legendary Luxury Fragrances & Signature Scents", metaTitle: "Chanel Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Authentic Chanel luxury fragrances. Shop Bleu de Chanel, Coco Mademoiselle, Chanel No. 5, & Allure Homme Sport." },
+  "creed": { name: "Creed", tagline: "Hand-crafted Luxury Fragrances & Royal Colognes", metaTitle: "Creed Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Shop authentic Creed fragrances including Aventus, Silver Mountain Water, and Green Irish Tweed. Compare listings and packaging conditions." },
+  "tom-ford": { name: "Tom Ford", tagline: "Private Blend Colognes & Exclusive Luxury Perfumes", metaTitle: "Tom Ford Cologne & Perfume Outlet | PerfumeRegistry", desc: "Shop authentic Tom Ford Private Blend fragrances including Tobacco Vanille, Oud Wood, Black Orchid, and Ombré Leather. Compare listings and packaging conditions." },
+  "versace": { name: "Versace", tagline: "Bold Italian Fragrances & Iconic Designer Colognes", metaTitle: "Versace Colognes & Perfumes Outlet | PerfumeRegistry", desc: "Shop authentic Versace fragrances including Eros, Bright Crystal, Dylan Blue, and Pour Homme. US shipping only; free standard US shipping at $50+." },
+  "yves-saint-laurent": { name: "Yves Saint Laurent", tagline: "Parisian Elegance & High-Fashion Perfumes", metaTitle: "YSL Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Shop authentic Yves Saint Laurent fragrances including Y Eau de Parfum, Black Opium, Libre, and La Nuit de L'Homme." },
+  "dior": { name: "Dior", tagline: "Timeless French Perfumery & Signature Colognes", metaTitle: "Dior Cologne & Perfume Outlet | PerfumeRegistry", desc: "Shop authentic Dior fragrances including Sauvage, Miss Dior, Fahrenheit, and Homme Intense. Compare listings and packaging conditions." },
+  "chanel": { name: "Chanel", tagline: "Legendary Luxury Fragrances & Signature Scents", metaTitle: "Chanel Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Authentic Chanel fragrances including Bleu de Chanel, Coco Mademoiselle, Chanel No. 5, and Allure Homme Sport." },
   "maison-francis-kurkdjian": { name: "Maison Francis Kurkdjian", tagline: "Niche Parisian Perfumery & Baccarat Extraits", metaTitle: "MFK Baccarat Rouge 540 & Niche Outlet | PerfumeRegistry", desc: "Shop authentic Maison Francis Kurkdjian Paris scents including Baccarat Rouge 540 Extrait & Grand Soir." },
   "parfums-de-marly": { name: "Parfums de Marly", tagline: "Royal French Niche Fragrances & High-End Colognes", metaTitle: "Parfums de Marly Niche Outlet | PerfumeRegistry", desc: "Save on authentic Parfums de Marly niche fragrances. Layton, Delina, Herod, & Percival; check listing condition." },
-  "armaf": { name: "Armaf", tagline: "Long-Lasting Cologne Dupes & Value Perfumes", metaTitle: "Armaf Club de Nuit Fragrances Outlet | PerfumeRegistry", desc: "Shop authentic Armaf colognes including Club de Nuit Intense Man EDT/EDP at clearance outlet pricing." },
-  "dolce-and-gabbana": { name: "Dolce & Gabbana", tagline: "Mediterranean Seduction & Italian Fragrance Icons", metaTitle: "Dolce & Gabbana Fragrances Outlet | PerfumeRegistry", desc: "Authentic D&G fragrances. Light Blue, The One EDP, & K by Dolce & Gabbana at up to 60% off retail." },
-  "burberry": { name: "Burberry", tagline: "Classic British Perfumes & Sophisticated Colognes", metaTitle: "Burberry Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Discounted Burberry scents. Shop Hero, Burberry Touch, Goddess, & Brit for Him with fast US delivery." },
-  "calvin-klein": { name: "Calvin Klein", tagline: "Modern Unisex Fragrances & Daily Fresh Scents", metaTitle: "Calvin Klein Colognes & Perfumes | PerfumeRegistry", desc: "Save on Calvin Klein fragrances. CK One, Eternity, Euphoria, & Obsession batch-coded at outlet pricing." },
-  "gucci": { name: "Gucci", tagline: "Eclectic Italian Designer Perfumes & Luxury Colognes", metaTitle: "Gucci Perfumes & Colognes Outlet | PerfumeRegistry", desc: "100% authentic Gucci fragrances. Shop Gucci Guilty, Flora Gorgeous Jasmine, & Memoire d'une Odeur." },
-  "prada": { name: "Prada", tagline: "Refined Iris Fragrances & Clean Luxury Colognes", metaTitle: "Prada Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Save up to 50% on Prada scents. Prada L'Homme, Luna Rossa Black, Paradoxe, & Candy available now." },
+  "armaf": { name: "Armaf", tagline: "Long-Lasting Cologne Dupes & Value Perfumes", metaTitle: "Armaf Club de Nuit Fragrances Outlet | PerfumeRegistry", desc: "Shop authentic Armaf colognes including Club de Nuit Intense Man EDT/EDP at outlet prices." },
+  "dolce-and-gabbana": { name: "Dolce & Gabbana", tagline: "Mediterranean Seduction & Italian Fragrance Icons", metaTitle: "Dolce & Gabbana Fragrances Outlet | PerfumeRegistry", desc: "Authentic D&G fragrances including Light Blue, The One EDP, and K by Dolce & Gabbana. Compare listings and packaging conditions." },
+  "burberry": { name: "Burberry", tagline: "Classic British Perfumes & Sophisticated Colognes", metaTitle: "Burberry Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Shop authentic Burberry fragrances including Hero, Burberry Touch, Goddess, and Brit for Him. US shipping only; free standard US shipping at $50+." },
+  "calvin-klein": { name: "Calvin Klein", tagline: "Modern Unisex Fragrances & Daily Fresh Scents", metaTitle: "Calvin Klein Colognes & Perfumes | PerfumeRegistry", desc: "Shop authentic Calvin Klein fragrances including CK One, Eternity, Euphoria, and Obsession at outlet prices." },
+  "gucci": { name: "Gucci", tagline: "Eclectic Italian Designer Perfumes & Luxury Colognes", metaTitle: "Gucci Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Authentic Gucci fragrances including Gucci Guilty, Flora Gorgeous Jasmine, and Memoire d'une Odeur." },
+  "prada": { name: "Prada", tagline: "Refined Iris Fragrances & Clean Luxury Colognes", metaTitle: "Prada Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Shop authentic Prada fragrances including Prada L'Homme, Luna Rossa Black, Paradoxe, and Candy." },
   "giorgio-armani": { name: "Giorgio Armani", tagline: "Aquatic Essentials & Italian High Fragrances", metaTitle: "Armani Cologne & Perfume Outlet | PerfumeRegistry", desc: "Authentic Armani fragrances. Shop Acqua Di Gio Parfum, Armani Code, & Si Eau de Parfum at discount prices." },
   "paco-rabanne": { name: "Paco Rabanne", tagline: "Avant-Garde Scents & Party Colognes", metaTitle: "Paco Rabanne Fragrance Outlet | PerfumeRegistry", desc: "Save on Paco Rabanne scents. 1 Million, Invictus, Phantom, & Olympea; check availability by listing." },
   "viktor-and-rolf": { name: "Viktor & Rolf", tagline: "Explosive Floral & Spicy Avant-Garde Fragrances", metaTitle: "Viktor & Rolf Flowerbomb & Spicebomb | PerfumeRegistry", desc: "Authentic Viktor & Rolf perfumes. Shop Spicebomb Extreme & Flowerbomb EDP at outlet rates." },
   "hermes": {"name":"Hermes","tagline":"Explore Hermès listings by the full collection name and format. Terre D’Hermes, H24 and Caleche entries should be compared as specific products, not one brand-wide scent. Use our detailed Hermès guide for sourced collection comparisons, then check the exact bottle page before ordering.","metaTitle":"Hermès Perfume & Cologne: Compare Fragrances | PerfumeRegistry","desc":"Shop Hermès fragrances. Compare exact editions, formats, sizes and packaging conditions, with brand-specific buying advice and FAQs."},
-  "bvlgari": { name: "Bvlgari", tagline: "Jeweler-Crafted Perfumes & Roman Luxury Fragrances", metaTitle: "Bvlgari Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Save on authentic Bvlgari scents. Man in Black, Bvlgari Aqua, & Omnia Crystalline in stock." },
-  "carolina-herrera": { name: "Carolina Herrera", tagline: "Glamorous New York Perfumes & Stiletto EDPs", metaTitle: "Carolina Herrera Perfume Outlet | PerfumeRegistry", desc: "Shop Good Girl, Bad Boy, & 212 VIP by Carolina Herrera at deep outlet discounts with 30-day returns." },
+  "bvlgari": { name: "Bvlgari", tagline: "Jeweler-Crafted Perfumes & Roman Luxury Fragrances", metaTitle: "Bvlgari Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Shop authentic Bvlgari fragrances including Man in Black, Bvlgari Aqua, and Omnia Crystalline." },
+  "carolina-herrera": { name: "Carolina Herrera", tagline: "Glamorous New York Perfumes & Stiletto EDPs", metaTitle: "Carolina Herrera Perfume Outlet | PerfumeRegistry", desc: "Shop Good Girl, Bad Boy, and 212 VIP by Carolina Herrera at outlet prices. Check listing conditions before ordering." },
   "cartier": {"name":"Cartier","tagline":"Compare Cartier collections, concentrations and bottle sizes","metaTitle":"Cartier Perfume & Cologne: Compare Fragrances | PerfumeRegistry","desc":"Shop Cartier perfume and cologne. Compare La Panthere, Baiser Vole, Declaration and Pasha by concentration, bottle size and condition before choosing."},
   "givenchy": { name: "Givenchy", tagline: "Haute Couture Fragrances & Parisian Elegance", metaTitle: "Givenchy Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Discounted Givenchy scents. Gentleman Society, L'Interdit EDP, & Pi by Givenchy available today." },
   "jo-malone": { name: "Jo Malone", tagline: "British Cologne Layering & Botanical Scents", metaTitle: "Jo Malone London Colognes Outlet | PerfumeRegistry", desc: "Save on authentic Jo Malone London colognes. Wood Sage & Sea Salt, English Pear & Freesia, Velvet Rose." },
-  "juicy-couture": { name: "Juicy Couture", tagline: "Playful Sweet Perfumes & Gourmand Fragrances", metaTitle: "Juicy Couture Perfume Outlet | PerfumeRegistry", desc: "Shop Viva La Juicy, Oui, & Gold Couture by Juicy Couture at up to 60% off retail pricing." },
-  "lancome": { name: "Lancôme", tagline: "French Beauty Perfumes & Romantic Floral EDPs", metaTitle: "Lancôme Paris Perfumes Outlet | PerfumeRegistry", desc: "Authentic Lancôme fragrances. La Vie Est Belle, Idôle, & Tresor EDP with free US shipping on orders of $50 or more." },
+  "juicy-couture": { name: "Juicy Couture", tagline: "Playful Sweet Perfumes & Gourmand Fragrances", metaTitle: "Juicy Couture Perfume Outlet | PerfumeRegistry", desc: "Shop Viva La Juicy, Oui, and Gold Couture by Juicy Couture at outlet prices." },
+  "lancome": { name: "Lancôme", tagline: "French Beauty Perfumes & Romantic Floral EDPs", metaTitle: "Lancôme Paris Perfumes Outlet | PerfumeRegistry", desc: "Authentic Lancôme fragrances including La Vie Est Belle, Idôle, and Tresor EDP. US shipping only; free standard US shipping at $50+." },
   "mont-blanc": { name: "Montblanc", tagline: "Executive Colognes & Sophisticated Daily Scents", metaTitle: "Montblanc Colognes & Fragrances | PerfumeRegistry", desc: "Save on Montblanc colognes. Legend Spirit, Explorer Ultra Blue, & Individual; check listing condition." },
   "nautica": { name: "Nautica", tagline: "Fresh Aquatic Colognes & Casual Ocean Scents", metaTitle: "Nautica Colognes & Fragrances | PerfumeRegistry", desc: "Authentic Nautica colognes. Shop Nautica Voyage, Blue Sail, & Midnight Voyage at clearance prices." },
-  "ralph-lauren": { name: "Ralph Lauren", tagline: "American Heritage Colognes & Classic Polo Scents", metaTitle: "Ralph Lauren Polo Colognes Outlet | PerfumeRegistry", desc: "Discounted Ralph Lauren scents. Polo Blue, Polo Red, Polo Black, & Romance for Women in stock." },
+  "ralph-lauren": { name: "Ralph Lauren", tagline: "American Heritage Colognes & Classic Polo Scents", metaTitle: "Ralph Lauren Polo Colognes Outlet | PerfumeRegistry", desc: "Shop authentic Ralph Lauren fragrances including Polo Blue, Polo Red, Polo Black, and Romance for Women." },
   "boucheron": { name: "Boucheron", tagline: "High Jewelry House Perfumes & Classic Scents", metaTitle: "Boucheron Paris Perfumes Outlet | PerfumeRegistry", desc: "Authentic Boucheron fragrances. Boucheron Pour Homme, Jaipur Homme, & Quatre Eau de Parfum." },
   "hugo-boss": { name: "Hugo Boss", tagline: "Tailored Executive Colognes & Business Scents", metaTitle: "Hugo Boss Colognes & Perfumes Outlet | PerfumeRegistry", desc: "Save on Hugo Boss colognes. Boss Bottled Night, Boss The Scent, & Hugo Man EDT; check listing condition." },
-  "afnan": { name: "Afnan", tagline: "Middle Eastern Niche Perfumes & Long-Lasting Extraits", metaTitle: "Afnan Perfumes & Niche Colognes | PerfumeRegistry", desc: "Authentic Afnan luxury scents. Supremacy Not Only Intense, 9PM EDP, & Turathi Blue at outlet rates." },
-  "lattafa": { name: "Lattafa", tagline: "Authentic Arabian Oud & Exotic Gourmand Perfumes", metaTitle: "Lattafa Perfumes & Oud Fragrances | PerfumeRegistry", desc: "Shop viral Lattafa fragrances. Khamrah, Asad, Yara, & Bade'e Al Oud Honor & Glory in stock." },
+  "afnan": { name: "Afnan", tagline: "Middle Eastern Niche Perfumes & Long-Lasting Extraits", metaTitle: "Afnan Perfumes & Niche Colognes | PerfumeRegistry", desc: "Shop authentic Afnan fragrances including Supremacy Not Only Intense, 9PM EDP, and Turathi Blue at outlet prices." },
+  "lattafa": { name: "Lattafa", tagline: "Authentic Arabian Oud & Exotic Gourmand Perfumes", metaTitle: "Lattafa Perfumes & Oud Fragrances | PerfumeRegistry", desc: "Shop Lattafa fragrances including Khamrah, Asad, Yara, and Bade'e Al Oud Honor & Glory." },
   "mancera": { name: "Mancera", tagline: "Intense Niche EDPs & High-Projection Scents", metaTitle: "Mancera Paris Niche Fragrances | PerfumeRegistry", desc: "Discounted Mancera Paris niche perfumes. Cedrat Boise, Instant Crush, & Red Tobacco EDP." },
-  "montale": { name: "Montale", tagline: "Concentrated Oud Perfumes & French Orientals", metaTitle: "Montale Paris Niche Perfumes | PerfumeRegistry", desc: "Authentic Montale Paris fragrances. Intense Cafe, Arabians Tonka, & Honey Aoud at clearance rates." }
+  "montale": { name: "Montale", tagline: "Concentrated Oud Perfumes & French Orientals", metaTitle: "Montale Paris Niche Perfumes | PerfumeRegistry", desc: "Authentic Montale Paris fragrances including Intense Cafe, Arabians Tonka, and Honey Aoud at outlet prices." }
 };
 
 const STATIC_ROUTES = {
   "about-us": {
     title: "About PerfumeRegistry — Authentic Fragrance Retailer",
-    desc: "Learn about PerfumeRegistry's commitment to 100% authentic designer perfumes, batch code verification, and outlet pricing with free US shipping.",
+    desc: "Learn how PerfumeRegistry sources authentic designer fragrances, how listings vary, and our US-only shipping.",
     h1: "About PerfumeRegistry",
-    bodyHtml: `<p>PerfumeRegistry is your trusted destination for 100% authentic designer perfumes, colognes, and niche fragrances at outlet prices. Founded with a single mission: to eliminate fake perfumes from online retail while delivering luxury fragrances at up to 60% off MSRP.</p><h4>Our Batch-Code Authenticity Guarantee</h4><p>Every bottle shipped from our logistics network undergoes a strict 3-point authenticity audit. We inspect batch codes, atomizers, glass quality, and serial numbers directly with manufacturer master databases. We source exclusively from established US fragrance discounters and direct brand clearinghouses—never gray-market brokers.</p><h4>Why Choose PerfumeRegistry?</h4><ul><li><strong>100% Verified Authentic:</strong> Guaranteed genuine designer fragrances with clear batch codes.</li><li><strong>Outlet Prices:</strong> Up to 60% off retail prices on top brands including Creed, Tom Ford, Chanel, and Dior.</li><li><strong>Fast US Shipping:</strong> Free standard shipping on orders of $50 or more with real-time tracking.</li><li><strong>30-Day Hassle-30-Day Returns:</strong> Complete peace of mind with our transparent return policy.</li></ul>`
+    bodyHtml: `<p>PerfumeRegistry offers authentic designer perfumes, colognes, and niche fragrances at outlet prices. We ship only within the United States. We do not offer international shipping.</p><h4>Our Sourcing & Condition Policy</h4><p>Authentic designer fragrances sourced through established US fragrance discounters. Packaging and condition vary by listing. Tester and unboxed items are clearly labeled. We do not perform or claim per-bottle batch-code verification.</p><h4>Why Choose PerfumeRegistry?</h4><ul><li><strong>Authentic:</strong> Sourced through established US fragrance discounters.</li><li><strong>Outlet Prices:</strong> Compare listing prices on brands including Creed, Tom Ford, Chanel, and Dior.</li><li><strong>US Shipping Only:</strong> Free standard US shipping on orders of $50 or more; $7.95 below $50.</li><li><strong>30-Day Returns:</strong> Unopened items may be returned within 30 days; customer pays return postage.</li></ul>`
   },
   "faq": {
     title: "Frequently Asked Questions — PerfumeRegistry",
-    desc: "Find answers to top questions about perfume authenticity, shipping times, batch code tracking, returns, and ordering at PerfumeRegistry.",
+    desc: "Find answers about authenticity, US-only shipping, returns, and ordering at PerfumeRegistry.",
     h1: "Frequently Asked Questions",
-    bodyHtml: `<p>Have questions about your order or our fragrances? Explore our top answered questions below.</p><h4>Are all perfumes on PerfumeRegistry authentic?</h4><p>Yes, 100%. We guarantee that every fragrance sold on PerfumeRegistry is 100% authentic and original. We do not sell knockoffs, imitations, or expired inventory.</p><h4>How do I verify the batch code on my perfume bottle?</h4><p>Every bottle includes an etched or stamped batch code on the bottom of the glass and packaging. You can verify this code using online databases or by contacting our support team.</p><h4>What are your US shipping options?</h4><p>We offer standard ground shipping (3-5 business days) and expedited options. Orders of $50 or more qualify for free standard shipping nationwide.</p>`
+    bodyHtml: `<p>Find answers about ordering fragrances, US-only shipping, returns and item conditions.</p><h4>Are your products authentic?</h4><p>Yes. Authentic designer fragrances sourced through established US fragrance discounters. Packaging and condition vary by listing. Tester and unboxed items are clearly labeled. We do not perform or claim per-bottle batch-code verification.</p><h4>Do you ship internationally?</h4><p>We ship only within the United States. We do not offer international shipping.</p><h4>What are your shipping options?</h4><p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.</p><h4>What is your return policy?</h4><p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>`
   },
   "privacy": {
     title: "Privacy Policy — PerfumeRegistry Security Guarantee",
@@ -92,45 +92,45 @@ const STATIC_ROUTES = {
   },
   "shipping-and-returns": {
     title: "Shipping & Return Policy — PerfumeRegistry",
-    desc: "US shipping: free at $50+, otherwise $7.95. Handling 1–2 and transit 3–5 business days. 30-day unopened returns; customer pays return postage.",
+    desc: "US shipping only. Free standard US shipping at $50+, otherwise $7.95. Handling 1–2 and transit 3–5 business days. 30-day unopened returns; customer pays return postage.",
     h1: "Shipping & Return Policy",
-    bodyHtml: `<p>We strive to get your favorite fragrances delivered to your doorstep safely and quickly.</p><h4>Free US Shipping on Orders of $50 or More</h4><p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.</p><h4>30-Day Returns on Unopened Items</h4><p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>`
+    bodyHtml: `<p>We ship only within the United States. We do not offer international shipping.</p><h4>Free US Shipping on Orders of $50 or More</h4><p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.</p><h4>30-Day Returns on Unopened Items</h4><p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>`
   },
   "terms": {
     title: "Terms of Service — PerfumeRegistry",
     desc: "Review the official terms of service governing your purchase and website usage at PerfumeRegistry.",
     h1: "Terms of Service",
-    bodyHtml: `<p>Welcome to PerfumeRegistry. By accessing our site or making a purchase, you agree to be bound by the following terms and conditions.</p><h4>Product Warranties & Authenticity</h4><p>PerfumeRegistry warrants that all products delivered are genuine brand-name items sourced from verified channels.</p>`
+    bodyHtml: `<p>Welcome to PerfumeRegistry. By accessing our site or making a purchase, you agree to be bound by the following terms and conditions.</p><h4>Product Warranties & Authenticity</h4><p>All fragrances are sold as authentic, sourced through established US fragrance discounters. We ship only within the United States. We do not offer international shipping.</p>`
   },
   "shop": {
     title: "Shop Authentic Perfumes & Colognes Outlet — PerfumeRegistry",
-    desc: "Browse our complete catalog of 100% authentic designer perfumes, mens colognes, womens perfumes, gift sets, and niche scents at up to 60% off.",
+    desc: "Browse authentic designer perfumes, men's colognes, women's perfumes, gift sets, and niche scents at outlet prices. US shipping only.",
     h1: "Shop All Authentic Fragrances",
-    bodyHtml: `<p>Explore our complete catalog of verified designer fragrances. Filter by brand, scent family, concentration, or gender to discover your signature scent at outlet prices.</p>`
+    bodyHtml: `<p>Compare designer fragrances by brand, scent family, concentration, or gender. Check each listing for price and condition. US shipping only.</p>`
   },
   "shop/mens-cologne": {
     title: "Men's Colognes & Fragrances Outlet — PerfumeRegistry",
-    desc: "Shop top-rated men's colognes from Creed, Tom Ford, Dior, Versace, and Armaf. 100% authentic designer men's fragrances with free US shipping.",
+    desc: "Shop authentic designer men's colognes from Creed, Tom Ford, Dior, Versace, and Armaf. US shipping only; free standard US shipping at $50+.",
     h1: "Authentic Men's Colognes",
-    bodyHtml: `<p>Discover the finest collection of authentic men's colognes. From fresh aquatic daily drivers to intense woodsy evening EDPs, find your ideal fragrance at outlet pricing.</p>`
+    bodyHtml: `<p>Compare authentic designer men's colognes, from fresh aquatic scents to woody evening EDPs. Check each listing for price and condition. US shipping only.</p>`
   },
   "shop/womens-perfume": {
     title: "Women's Perfumes & Eau de Parfum Outlet — PerfumeRegistry",
-    desc: "Save up to 60% on top women's perfumes from Chanel, YSL, Lancôme, Prada, and Gucci. Verified batch-coded women's fragrances.",
+    desc: "Shop authentic designer women's perfumes from Chanel, YSL, Lancôme, Prada, and Gucci. US shipping only; free standard US shipping at $50+.",
     h1: "Authentic Women's Perfumes",
-    bodyHtml: `<p>Shop luxury women's perfumes, floral Eau de Parfums, gourmand scents, and niche extraits. Verified authentic with batch-coded bottle guarantees.</p>`
+    bodyHtml: `<p>Compare designer women's perfumes, including florals, gourmands, and niche extraits. Check each listing for price and packaging condition. US shipping only.</p>`
   },
   "shop/unisex-fragrances": {
     title: "Unisex Perfumes & Niche Fragrances — PerfumeRegistry",
-    desc: "Discover unisex fragrances from Maison Francis Kurkdjian, Parfums de Marly, Tom Ford, and Byredo. Authentic niche scents at discounted prices.",
+    desc: "Discover unisex fragrances from Maison Francis Kurkdjian, Parfums de Marly, Tom Ford, and Byredo. Compare listings at outlet prices. US shipping only.",
     h1: "Authentic Unisex Fragrances",
-    bodyHtml: `<p>Explore genderless olfactory masterpieces. Our unisex fragrance collection features niche artisanal formulations designed for everyone.</p>`
+    bodyHtml: `<p>Compare unisex fragrance listings by brand, size, concentration and condition before ordering. US shipping only.</p>`
   },
   "shop/gift-sets": {
     title: "Designer Perfume & Cologne Gift Sets — PerfumeRegistry",
-    desc: "Buy authentic luxury fragrance gift sets for men and women. Includes travel sprays, lotions, and full-size bottles at outlet prices.",
+    desc: "Shop authentic fragrance gift sets for men and women. Compare set contents, sizes and packaging conditions at outlet prices. US shipping only.",
     h1: "Designer Fragrance Gift Sets",
-    bodyHtml: `<p>Give the gift of luxury. Shop discounted designer perfume and cologne gift sets featuring top designer brands with free US shipping.</p>`
+    bodyHtml: `<p>Compare designer fragrance gift sets by contents, size and packaging condition. US shipping only; free standard US shipping on orders of $50+.</p>`
   },
   "track-order": {
     title: "Track Your Order — PerfumeRegistry",
@@ -462,13 +462,13 @@ function generateBrandRichText(brandName, tagline) {
 function renderFeaturedProductsGrid(catalog) {
   const list = (catalog && catalog.length > 0) ? catalog.slice(0, 12) : FALLBACK_PRODUCTS;
   let html = `<section style="margin:2rem 0;">
-    <h4 style="font-size:1.25rem; font-weight:700; margin-bottom:1rem; color:#0f172a;">Verified Authentic Designer Deals & Outlet Stock</h4>
+    <h4 style="font-size:1.25rem; font-weight:700; margin-bottom:1rem; color:#0f172a;">Authentic Designer Fragrances & Outlet Listings</h4>
     <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:1.25rem;">`;
   for (const p of list) {
     const pSlug = p.slug || p.handle || p.id;
     const title = escapeHtml(p.title || p.name);
     const vendor = escapeHtml(p.vendor || p.brand || "Designer Outlet");
-    const notes = p.notes ? escapeHtml(p.notes) : "Verified Authentic Batch Coded";
+    const notes = p.notes ? escapeHtml(p.notes) : "Notes not verified";
     const priceStr = p.price ? (String(p.price).startsWith("$") ? p.price : `$${parseFloat(p.price).toFixed(2)}`) : "Price unavailable";
     const image = p.image || p.featured_image || (p.images && p.images[0]) || "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=400&q=80";
     const altText = `${title} bottle`;
@@ -511,7 +511,7 @@ function renderFragranceFinderSection() {
   return `
     <section style="margin:2.5rem 0; padding:2rem; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px;">
       <h4 style="margin-top:0; color:#166534; font-size:1.25rem;">Find Your Signature Fragrance — Interactive Quiz</h4>
-      <p style="color:#15803d; max-width:700px;">Unsure which designer cologne or perfume suits your lifestyle? Our interactive fragrance finder matches your scent preferences with batch-verified authentic EDPs and Extraits.</p>
+      <p style="color:#15803d; max-width:700px;">Unsure which designer cologne or perfume suits your lifestyle? Our interactive fragrance finder suggests fragrances to explore. Check each listing for details.</p>
       <a href="${DOMAIN}/shop" style="display:inline-block; background:#15803d; color:#ffffff; padding:10px 22px; border-radius:6px; text-decoration:none; font-weight:600; margin-top:0.5rem;">Start Fragrance Quiz &amp; Browse All</a>
     </section>`;
 }
@@ -542,7 +542,7 @@ async function getSSRContentForPath(pathname, canonicalUrl, env, request) {
     const brandName = hub ? hub.name : slugToTitle(resolvedSlug);
 
     pageTitle = hub ? hub.metaTitle : `${brandName} Colognes & Perfumes Outlet | PerfumeRegistry`;
-    pageDesc = hub ? hub.desc : `Shop authentic ${brandName} perfumes and colognes at discount outlet prices. 100% verified batch codes with free US shipping on orders of $50 or more.`;
+    pageDesc = hub ? hub.desc : `Shop authentic ${brandName} perfumes and colognes at outlet prices. US shipping only; compare listings and packaging conditions.`;
     pageH1 = `Authentic ${brandName} Perfumes & Colognes Outlet`;
 
     const normBrand = brandName.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -591,17 +591,17 @@ extraSchema = {
     bodyContent = `
       <div style="display:grid; grid-template-columns:1fr 2fr; gap:2rem; margin-top:1.5rem; align-items:start;">
         <div>
-          <img src="${escapeHtml(image)}" alt="Authentic ${escapeHtml(titleFromSlug)} Outlet Batch Verified Bottle" loading="lazy" width="400" height="400" style="max-width:100%; border:1px solid #e2e8f0; border-radius:8px; padding:1rem; background:#ffffff;">
+          <img src="${escapeHtml(image)}" alt="Authentic ${escapeHtml(titleFromSlug)} fragrance listing" loading="lazy" width="400" height="400" style="max-width:100%; border:1px solid #e2e8f0; border-radius:8px; padding:1rem; background:#ffffff;">
         </div>
         <div>
           <span style="font-size:0.85rem; color:#0284c7; font-weight:700; text-transform:uppercase;">${escapeHtml(brandName)} • Check listing condition</span>
           <div style="font-size:1.75rem; color:#0f172a; font-weight:800; margin:0.5rem 0 1rem 0;">${priceStr}</div>
-          <p style="color:#475569; line-height:1.7;">Guaranteed 100% genuine ${escapeHtml(titleFromSlug)}. Sourced exclusively from established US fragrance discounters with batch-code verification matching master manufacturer registries.</p>
+          <p style="color:#475569; line-height:1.7;">Authentic designer fragrance sourced through established US fragrance discounters. Check the exact size, concentration and packaging condition.</p>
           <ul style="line-height:1.8; color:#334155;">
             <li><strong>Authenticity:</strong> Packaging varies by listing; testers may omit a retail box or cap</li>
             <li><strong>Fulfillment:</strong> Ships directly from 25 Hillcrest Ave, Iselin, NJ</li>
-            <li><strong>Shipping:</strong> Free US Ground Shipping on orders of $50 or more</li>
-            <li><strong>Guarantee:</strong> 30-Day Money-Back Guarantee</li>
+            <li><strong>Shipping:</strong> US shipping only. Free standard US shipping on orders of $50 or more; $7.95 below $50.</li>
+            <li><strong>Returns:</strong> Unopened items can be returned within 30 days; customer pays return postage.</li>
           </ul>
           <a href="${DOMAIN}/shop" style="display:inline-block; background:#0f172a; color:#ffffff; padding:10px 24px; border-radius:6px; text-decoration:none; font-weight:600; margin-top:1rem;">Back to Shop All Fragrances</a>
         </div>
@@ -646,7 +646,7 @@ extraSchema = {
   } else {
     const formattedTitle = slugToTitle(cleanPath);
     pageTitle = `${formattedTitle} — Authentic Fragrances | ${BRAND_NAME}`;
-    pageDesc = `Explore ${formattedTitle} at PerfumeRegistry. 100% authentic designer fragrances at discount prices with free US shipping.`;
+    pageDesc = `Explore ${formattedTitle} at PerfumeRegistry. Authentic designer fragrances sourced through established US fragrance discounters. US shipping only.`;
     pageH1 = formattedTitle;
     bodyContent = `
       <p style="color:#475569; font-size:1.05rem; margin-bottom:1.5rem;">${escapeHtml(pageDesc)}</p>
@@ -724,11 +724,11 @@ async function buildSSRHTML(pathname, canonicalUrl, env, request) {
         <p style="margin:0 0 0.25rem 0;"><a href="${DOMAIN}/shipping-and-returns">Shipping &amp; Return Policy</a></p>
         <p style="margin:0 0 0.25rem 0;"><a href="${DOMAIN}/privacy">Privacy Policy</a></p>
         <p style="margin:0 0 0.25rem 0;"><a href="${DOMAIN}/terms">Terms of Service</a></p>
-        <p style="margin:0;"><a href="${DOMAIN}/faq">Authenticity Guarantee &amp; FAQ</a></p>
+        <p style="margin:0;"><a href="${DOMAIN}/faq">Sourcing &amp; Condition FAQ</a></p>
       </div>
     </div>
     <div style="text-align:center;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;color:#94a3b8;font-size:0.85rem;">
-      &copy; ${new Date().getFullYear()} ${escapeHtml(BRAND_NAME)}. All rights reserved. 100% Authentic Batch-Coded Outlet Fragrances.
+      &copy; ${new Date().getFullYear()} ${escapeHtml(BRAND_NAME)}. All rights reserved.
     </div>
   </footer>
 </body>
@@ -876,12 +876,12 @@ class HeadRewriter {
                 '<div style="text-align:center;padding:40px 20px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:30px;">' +
                   '<span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#0284c7;font-weight:bold;background:#e0f2fe;padding:4px 12px;border-radius:20px;">Check listing condition</span>' +
                   '<h1 class="brand-h1" style="font-size:32px;font-weight:800;color:#0f172a;margin:15px 0 10px;">Authentic ' + name + ' Colognes &amp; Perfumes Outlet</h1>' +
-                  '<p style="font-size:16px;color:#475569;max-width:650px;margin:0 auto 25px;">Browse authentic ' + name + ' luxury fragrances at outlet pricing. Packaging varies by listing. Unopened items may be returned within 30 days; customer pays return postage.</p>' +
+                  '<p style="font-size:16px;color:#475569;max-width:650px;margin:0 auto 25px;">Browse authentic ' + name + ' designer fragrances at outlet prices. US shipping only. Packaging varies by listing. Unopened items may be returned within 30 days; customer pays return postage.</p>' +
                   '<a href="${DOMAIN}/shop" style="display:inline-block;background:#0f172a;color:#fff;padding:12px 28px;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;">Shop All Available Scents</a>' +
                 '</div>' +
                 '<div style="background:#fff;border:1px solid #e2e8f0;padding:30px;border-radius:10px;line-height:1.7;color:#334155;">' +
                   '<h4 style="font-size:20px;color:#0f172a;margin-top:0;font-weight:700;">About Authentic ' + name + ' at PerfumeRegistry</h4>' +
-                  '<p>' + name + ' is globally recognized for master scent crafting and iconic luxury perfumery. At PerfumeRegistry, every ' + name + ' bottle undergoes a rigorous 3-point inspection process, verifying master serial batch codes, atomizer seals, and packaging directly against manufacturer databases.</p>' +
+                  '<p>Authentic ' + name + ' fragrances are sourced through established US fragrance discounters. Packaging and condition vary by listing. Tester and unboxed items are clearly labeled. We do not perform or claim per-bottle batch-code verification.</p>' +
                   '<p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>' +
                 '</div></div>';
             }

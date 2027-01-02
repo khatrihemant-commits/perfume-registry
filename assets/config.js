@@ -55,11 +55,11 @@ window.SCENT_NOTES = {
 };
 
 window.CATEGORY_SEO = {
-  'mens': { title: "Discount Men's Cologne & Fragrances Sale | PerfumeRegistry", desc: "Shop authentic designer cologne for men at outlet prices. Browse top brands including Versace, Tom Ford, Hugo Boss, and Calvin Klein with free shipping on orders of $50 or more.", heading: "Men's Designer Colognes & Fragrances" },
-  'womens': { title: "Discount Women's Perfume & Fragrances | PerfumeRegistry", desc: "Discover luxury women's perfumes at outlet prices. Find top designer scents from Chanel, Yves Saint Laurent, Gucci, and Dolce & Gabbana.", heading: "Women's Designer Perfumes & Fragrances" },
-  'unisex': { title: "Unisex Fragrances & Niche Perfumes | PerfumeRegistry", desc: "Browse premium unisex fragrances and niche perfumes at discount outlet prices. Free shipping on orders of $50 or more.", heading: "Unisex & Niche Fragrances" },
-  'gift-sets': { title: "Designer Fragrance Gift Sets on Sale | PerfumeRegistry", desc: "Buy authentic perfume and cologne gift sets at outlet prices. Perfect gifts for men and women with free shipping on orders of $50 or more.", heading: "Designer Fragrance Gift Sets" },
-  'default': { title: "All Fragrances — Discount Designer Perfume & Cologne | PerfumeRegistry", desc: "Browse over 10,000 authentic designer fragrances at outlet prices. Men's colognes, women's perfumes, and gift sets with free shipping on orders of $50 or more.", heading: "All Fragrances" }
+  'mens': { title: "Men's Designer Colognes & Fragrances | PerfumeRegistry", desc: "Shop authentic designer cologne for men at outlet prices. Browse Versace, Tom Ford, Hugo Boss, and Calvin Klein. US shipping only; free standard US shipping at $50+.", heading: "Men's Designer Colognes & Fragrances" },
+  'womens': { title: "Women's Designer Perfumes & Fragrances | PerfumeRegistry", desc: "Discover designer women's perfumes at outlet prices. Find scents from Chanel, Yves Saint Laurent, Gucci, and Dolce & Gabbana. US shipping only; free standard US shipping at $50+.", heading: "Women's Designer Perfumes & Fragrances" },
+  'unisex': { title: "Unisex Fragrances & Niche Perfumes | PerfumeRegistry", desc: "Browse unisex fragrances and niche perfumes at outlet prices. US shipping only; free standard US shipping at $50+.", heading: "Unisex & Niche Fragrances" },
+  'gift-sets': { title: "Designer Fragrance Gift Sets | PerfumeRegistry", desc: "Buy authentic perfume and cologne gift sets at outlet prices. US shipping only; free standard US shipping at $50+.", heading: "Designer Fragrance Gift Sets" },
+  'default': { title: "All Fragrances — Designer Perfume & Cologne | PerfumeRegistry", desc: "Browse authentic designer fragrances at outlet prices. Men's colognes, women's perfumes, and gift sets. US shipping only; free standard US shipping at $50+.", heading: "All Fragrances" }
 };
 
 window.PROMO_CODES = {
@@ -3320,11 +3320,11 @@ const yr = document.getElementById('year');
 if (yr) yr.textContent = new Date().getFullYear();
 
 window.ANNOUNCE_MESSAGES = [
-  "🚚 Free shipping on orders of $50 or more",
+  "US shipping only · Free standard US shipping on orders of $50+",
   "🎁 Use code WELCOME10 for 10% off your first order",
   "✨ Over 10,000 authentic designer fragrances at outlet prices",
-  "💯 100% Authentic — Guaranteed or your money back",
-  "🔥 Save up to 60% off original designer retail prices"
+  "💯 Authentic designer fragrances",
+  "🛍️ Compare exact listing price, size and condition before you buy"
 ];
 
 window.SOCIAL_PROOF_NAMES = ['Sarah', 'Mike', 'Jessica', 'David', 'Emily', 'James', 'Olivia', 'Daniel', 'Sofia', 'Chris', 'Rachel', 'Kevin', 'Amanda', 'Ryan', 'Nicole', 'Tyler'];

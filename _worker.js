@@ -668,11 +668,11 @@ async function handleAIResource(request, env, url) {
 }
 
 const PAGE_DESCRIPTIONS = {
- home:'Shop designer perfumes and colognes by brand, size and concentration. Compare outlet prices and item conditions. Free standard US shipping at $50 or more.',
+ home:'Shop designer perfumes and colognes by brand, size and concentration. Compare outlet prices and item conditions. US shipping only; free standard US shipping at $50 or more.',
  shop:'Browse designer fragrances, compare bottle sizes and prices, and check tester or unboxed conditions. Explore the complete crawlable catalog directory.',
  guides:'Explore fragrance comparisons and buying guides. Check editions, sizes and listing conditions before choosing a perfume or cologne.',
  about:'Meet PerfumeRegistry and find our business information, customer support contacts and shopping policies.',
- faq:'Find answers about ordering fragrances, delivery estimates, unopened returns, item conditions and contacting PerfumeRegistry support.',
+ faq:'Find answers about ordering fragrances, US-only shipping, delivery estimates, unopened returns, item conditions and contacting PerfumeRegistry support.',
  privacy:'Read how PerfumeRegistry handles customer information and how to contact us with privacy questions.',
  terms:'Read the terms that apply when browsing PerfumeRegistry and purchasing fragrances from our online store.',
  track:'Find shipment tracking information for your PerfumeRegistry order and contact support for help.',
@@ -758,7 +758,7 @@ async function handleEnglishPage(request, env, url) {
     const shell=await env.ASSETS.fetch(new Request(new URL('/index.html',url),{method:'GET'}));
     if(!shell.ok||!(shell.headers.get('content-type')||'').includes('text/html'))return publicPageError(request,503);
     const canonical=SITE_URL+path;
-    const description=page[0]==='shipping-returns'?'Free US shipping at $50+, otherwise $7.95. Handling 1–2 business days; transit 3–5. Unopened returns within 30 days; customer pays return postage.':PAGE_DESCRIPTIONS[page[0]] || page[1];
+    const description=page[0]==='shipping-returns'?'US shipping only. Free standard US shipping at $50+, otherwise $7.95. Handling 1–2 business days; transit 3–5. Unopened returns within 30 days; customer pays return postage.':PAGE_DESCRIPTIONS[page[0]] || page[1];
     const meta=new HTMLRewriter().on('title',{element(el){el.setInnerContent(page[1]);}})
       .on('link[rel="canonical"]',{element(el){el.setAttribute('href',canonical);}})
       .on('meta[name="description"], meta[property="og:description"]',{element(el){el.setAttribute('content',description);}})

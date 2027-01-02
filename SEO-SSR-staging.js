@@ -13,7 +13,7 @@ const LOGO_URL = "https://www.perfumeregistry.com/assets/logo.png";
 const PRODUCTS_JSON_PATH = "/products.json";
 
 const DEFAULT_TITLE = "PerfumeRegistry — Authentic Designer Perfumes & Colognes at Outlet Prices";
-const DEFAULT_DESC = "Save up to 60% on 100% authentic designer fragrances. Shop designer perfumes & colognes with free US shipping on orders of $50 or more and 30-day returns.";
+const DEFAULT_DESC = "Shop authentic designer fragrances from established US fragrance discounters. US shipping only; free standard US shipping on orders of $50+.";
 const DEFAULT_H1 = "PerfumeRegistry — Authentic Designer Perfumes & Colognes at Outlet Prices";
 
 const BOT_REGEX = /googlebot|google-inspectiontool|storebot-google|google-pagerenderer|googleother|chrome-lighthouse|lighthouse|pagespeed|ptst|headlesschrome|headless|bingbot|yandex|baiduspider|twitterbot|facebookexternalhit|rogerbot|linkedinbot|embedly|quora|outbrain|pinterest|slackbot|vkshare|w3c_validator|ahrefsbot|semrushbot|semrush|bytespider|gptbot|claudebot|perplexitybot|applebot|amazonbot|duckduckbot|chrome-google|gtmetrix|pingdom|siteaudit|spider|crawl|bot/i;
@@ -35,54 +35,54 @@ const BRAND_HUBS = {
   "fragluxe": {"name":"Fragluxe","tagline":"Fragluxe products here include CUBA Black, CUBA Brown and Lovely One listings. CUBA Black appears as an EDT, a miniature and a body spray, so check the format before comparing prices or replacing a bottle.","metaTitle":"Fragluxe Perfume & Cologne: Compare Fragrances | PerfumeRegistry","desc":"Shop Fragluxe fragrances. Compare exact editions, formats, sizes and packaging conditions, with brand-specific buying advice and FAQs."},
   "al-haramain": {"name":"Al Haramain","tagline":"Al Haramain listings include L'aventure and several Amber Oud editions. Gold Edition and Tobacco Edition are separate named products; compare the complete label, concentration and size rather than buying from the words Amber Oud alone.","metaTitle":"Al Haramain Perfume & Cologne: Compare Fragrances | PerfumeRegistry","desc":"Shop Al Haramain fragrances. Compare exact editions, formats, sizes and packaging conditions, with brand-specific buying advice and FAQs."},
   "demeter": {"name":"Demeter","tagline":"The Demeter catalog includes named scents such as Pomegranate, Vanilla Cake Batter and Cotton Candy. Start with the exact product title: a Cologne Spray listing and its tester condition tell you more about the purchase than a scent name alone.","metaTitle":"Demeter Perfume & Cologne: Compare Fragrances | PerfumeRegistry","desc":"Shop Demeter fragrances. Compare exact editions, formats, sizes and packaging conditions, with brand-specific buying advice and FAQs."},
-  "creed": { name: "Creed", tagline: "Hand-crafted Luxury Fragrances & Royal Colognes", metaTitle: "Creed Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Shop authentic Creed fragrances up to 50% off. Verified batch codes including Aventus, Silver Mountain Water, & Green Irish Tweed." },
-  "tom-ford": { name: "Tom Ford", tagline: "Private Blend Colognes & Exclusive Luxury Perfumes", metaTitle: "Tom Ford Cologne & Perfume Outlet | PerfumeRegistry", desc: "Save up to 55% on authentic Tom Ford Private Blend fragrances. Batch-coded Tobacco Vanille, Oud Wood, Black Orchid & Ombré Leather." },
-  "versace": { name: "Versace", tagline: "Bold Italian Fragrances & Iconic Designer Colognes", metaTitle: "Versace Colognes & Perfumes Outlet | PerfumeRegistry", desc: "Discounted authentic Versace fragrances. Shop Eros, Bright Crystal, Dylan Blue & Pour Homme with free US shipping on orders of $50 or more." },
-  "yves-saint-laurent": { name: "Yves Saint Laurent", tagline: "Parisian Elegance & High-Fashion Perfumes", metaTitle: "YSL Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Save up to 60% on authentic YSL scents. Shop Y Eau de Parfum, Black Opium, Libre, & La Nuit de L'Homme." },
-  "dior": { name: "Dior", tagline: "Timeless French Perfumery & Signature Colognes", metaTitle: "Dior Cologne & Perfume Outlet | PerfumeRegistry", desc: "100% authentic Dior fragrances on sale. Shop Sauvage, Miss Dior, Fahrenheit, & Homme Intense with batch verification." },
-  "chanel": { name: "Chanel", tagline: "Legendary Luxury Fragrances & Signature Scents", metaTitle: "Chanel Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Authentic Chanel luxury fragrances. Shop Bleu de Chanel, Coco Mademoiselle, Chanel No. 5, & Allure Homme Sport." },
+  "creed": { name: "Creed", tagline: "Hand-crafted Luxury Fragrances & Royal Colognes", metaTitle: "Creed Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Shop authentic Creed fragrances including Aventus, Silver Mountain Water, and Green Irish Tweed. Compare listings and packaging conditions." },
+  "tom-ford": { name: "Tom Ford", tagline: "Private Blend Colognes & Exclusive Luxury Perfumes", metaTitle: "Tom Ford Cologne & Perfume Outlet | PerfumeRegistry", desc: "Shop authentic Tom Ford Private Blend fragrances including Tobacco Vanille, Oud Wood, Black Orchid, and Ombré Leather. Compare listings and packaging conditions." },
+  "versace": { name: "Versace", tagline: "Bold Italian Fragrances & Iconic Designer Colognes", metaTitle: "Versace Colognes & Perfumes Outlet | PerfumeRegistry", desc: "Shop authentic Versace fragrances including Eros, Bright Crystal, Dylan Blue, and Pour Homme. US shipping only; free standard US shipping at $50+." },
+  "yves-saint-laurent": { name: "Yves Saint Laurent", tagline: "Parisian Elegance & High-Fashion Perfumes", metaTitle: "YSL Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Shop authentic Yves Saint Laurent fragrances including Y Eau de Parfum, Black Opium, Libre, and La Nuit de L'Homme." },
+  "dior": { name: "Dior", tagline: "Timeless French Perfumery & Signature Colognes", metaTitle: "Dior Cologne & Perfume Outlet | PerfumeRegistry", desc: "Shop authentic Dior fragrances including Sauvage, Miss Dior, Fahrenheit, and Homme Intense. Compare listings and packaging conditions." },
+  "chanel": { name: "Chanel", tagline: "Legendary Luxury Fragrances & Signature Scents", metaTitle: "Chanel Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Authentic Chanel fragrances including Bleu de Chanel, Coco Mademoiselle, Chanel No. 5, and Allure Homme Sport." },
   "maison-francis-kurkdjian": { name: "Maison Francis Kurkdjian", tagline: "Niche Parisian Perfumery & Baccarat Extraits", metaTitle: "MFK Baccarat Rouge 540 & Niche Outlet | PerfumeRegistry", desc: "Shop authentic Maison Francis Kurkdjian Paris scents including Baccarat Rouge 540 Extrait & Grand Soir." },
   "parfums-de-marly": { name: "Parfums de Marly", tagline: "Royal French Niche Fragrances & High-End Colognes", metaTitle: "Parfums de Marly Niche Outlet | PerfumeRegistry", desc: "Save on authentic Parfums de Marly niche fragrances. Layton, Delina, Herod, & Percival; check listing condition." },
-  "armaf": { name: "Armaf", tagline: "Long-Lasting Cologne Dupes & Value Perfumes", metaTitle: "Armaf Club de Nuit Fragrances Outlet | PerfumeRegistry", desc: "Shop authentic Armaf colognes including Club de Nuit Intense Man EDT/EDP at clearance outlet pricing." },
-  "dolce-and-gabbana": { name: "Dolce & Gabbana", tagline: "Mediterranean Seduction & Italian Fragrance Icons", metaTitle: "Dolce & Gabbana Fragrances Outlet | PerfumeRegistry", desc: "Authentic D&G fragrances. Light Blue, The One EDP, & K by Dolce & Gabbana at up to 60% off retail." },
-  "burberry": { name: "Burberry", tagline: "Classic British Perfumes & Sophisticated Colognes", metaTitle: "Burberry Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Discounted Burberry scents. Shop Hero, Burberry Touch, Goddess, & Brit for Him with fast US delivery." },
-  "calvin-klein": { name: "Calvin Klein", tagline: "Modern Unisex Fragrances & Daily Fresh Scents", metaTitle: "Calvin Klein Colognes & Perfumes | PerfumeRegistry", desc: "Save on Calvin Klein fragrances. CK One, Eternity, Euphoria, & Obsession batch-coded at outlet pricing." },
-  "gucci": { name: "Gucci", tagline: "Eclectic Italian Designer Perfumes & Luxury Colognes", metaTitle: "Gucci Perfumes & Colognes Outlet | PerfumeRegistry", desc: "100% authentic Gucci fragrances. Shop Gucci Guilty, Flora Gorgeous Jasmine, & Memoire d'une Odeur." },
-  "prada": { name: "Prada", tagline: "Refined Iris Fragrances & Clean Luxury Colognes", metaTitle: "Prada Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Save up to 50% on Prada scents. Prada L'Homme, Luna Rossa Black, Paradoxe, & Candy available now." },
+  "armaf": { name: "Armaf", tagline: "Long-Lasting Cologne Dupes & Value Perfumes", metaTitle: "Armaf Club de Nuit Fragrances Outlet | PerfumeRegistry", desc: "Shop authentic Armaf colognes including Club de Nuit Intense Man EDT/EDP at outlet prices." },
+  "dolce-and-gabbana": { name: "Dolce & Gabbana", tagline: "Mediterranean Seduction & Italian Fragrance Icons", metaTitle: "Dolce & Gabbana Fragrances Outlet | PerfumeRegistry", desc: "Authentic D&G fragrances including Light Blue, The One EDP, and K by Dolce & Gabbana. Compare listings and packaging conditions." },
+  "burberry": { name: "Burberry", tagline: "Classic British Perfumes & Sophisticated Colognes", metaTitle: "Burberry Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Shop authentic Burberry fragrances including Hero, Burberry Touch, Goddess, and Brit for Him. US shipping only; free standard US shipping at $50+." },
+  "calvin-klein": { name: "Calvin Klein", tagline: "Modern Unisex Fragrances & Daily Fresh Scents", metaTitle: "Calvin Klein Colognes & Perfumes | PerfumeRegistry", desc: "Shop authentic Calvin Klein fragrances including CK One, Eternity, Euphoria, and Obsession at outlet prices." },
+  "gucci": { name: "Gucci", tagline: "Eclectic Italian Designer Perfumes & Luxury Colognes", metaTitle: "Gucci Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Authentic Gucci fragrances including Gucci Guilty, Flora Gorgeous Jasmine, and Memoire d'une Odeur." },
+  "prada": { name: "Prada", tagline: "Refined Iris Fragrances & Clean Luxury Colognes", metaTitle: "Prada Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Shop authentic Prada fragrances including Prada L'Homme, Luna Rossa Black, Paradoxe, and Candy." },
   "giorgio-armani": { name: "Giorgio Armani", tagline: "Aquatic Essentials & Italian High Fragrances", metaTitle: "Armani Cologne & Perfume Outlet | PerfumeRegistry", desc: "Authentic Armani fragrances. Shop Acqua Di Gio Parfum, Armani Code, & Si Eau de Parfum at discount prices." },
   "paco-rabanne": { name: "Paco Rabanne", tagline: "Avant-Garde Scents & Party Colognes", metaTitle: "Paco Rabanne Fragrance Outlet | PerfumeRegistry", desc: "Save on Paco Rabanne scents. 1 Million, Invictus, Phantom, & Olympea; check availability by listing." },
   "viktor-and-rolf": { name: "Viktor & Rolf", tagline: "Explosive Floral & Spicy Avant-Garde Fragrances", metaTitle: "Viktor & Rolf Flowerbomb & Spicebomb | PerfumeRegistry", desc: "Authentic Viktor & Rolf perfumes. Shop Spicebomb Extreme & Flowerbomb EDP at outlet rates." },
   "hermes": {"name":"Hermes","tagline":"Explore Hermès listings by the full collection name and format. Terre D’Hermes, H24 and Caleche entries should be compared as specific products, not one brand-wide scent. Use our detailed Hermès guide for sourced collection comparisons, then check the exact bottle page before ordering.","metaTitle":"Hermès Perfume & Cologne: Compare Fragrances | PerfumeRegistry","desc":"Shop Hermès fragrances. Compare exact editions, formats, sizes and packaging conditions, with brand-specific buying advice and FAQs."},
-  "bvlgari": { name: "Bvlgari", tagline: "Jeweler-Crafted Perfumes & Roman Luxury Fragrances", metaTitle: "Bvlgari Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Save on authentic Bvlgari scents. Man in Black, Bvlgari Aqua, & Omnia Crystalline in stock." },
-  "carolina-herrera": { name: "Carolina Herrera", tagline: "Glamorous New York Perfumes & Stiletto EDPs", metaTitle: "Carolina Herrera Perfume Outlet | PerfumeRegistry", desc: "Shop Good Girl, Bad Boy, & 212 VIP by Carolina Herrera at deep outlet discounts with 30-day returns." },
+  "bvlgari": { name: "Bvlgari", tagline: "Jeweler-Crafted Perfumes & Roman Luxury Fragrances", metaTitle: "Bvlgari Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Shop authentic Bvlgari fragrances including Man in Black, Bvlgari Aqua, and Omnia Crystalline." },
+  "carolina-herrera": { name: "Carolina Herrera", tagline: "Glamorous New York Perfumes & Stiletto EDPs", metaTitle: "Carolina Herrera Perfume Outlet | PerfumeRegistry", desc: "Shop Good Girl, Bad Boy, and 212 VIP by Carolina Herrera at outlet prices. Check listing conditions before ordering." },
   "cartier": {"name":"Cartier","tagline":"Compare Cartier collections, concentrations and bottle sizes","metaTitle":"Cartier Perfume & Cologne: Compare Fragrances | PerfumeRegistry","desc":"Shop Cartier perfume and cologne. Compare La Panthere, Baiser Vole, Declaration and Pasha by concentration, bottle size and condition before choosing."},
   "givenchy": { name: "Givenchy", tagline: "Haute Couture Fragrances & Parisian Elegance", metaTitle: "Givenchy Perfumes & Colognes Outlet | PerfumeRegistry", desc: "Discounted Givenchy scents. Gentleman Society, L'Interdit EDP, & Pi by Givenchy available today." },
   "jo-malone": { name: "Jo Malone", tagline: "British Cologne Layering & Botanical Scents", metaTitle: "Jo Malone London Colognes Outlet | PerfumeRegistry", desc: "Save on authentic Jo Malone London colognes. Wood Sage & Sea Salt, English Pear & Freesia, Velvet Rose." },
-  "juicy-couture": { name: "Juicy Couture", tagline: "Playful Sweet Perfumes & Gourmand Fragrances", metaTitle: "Juicy Couture Perfume Outlet | PerfumeRegistry", desc: "Shop Viva La Juicy, Oui, & Gold Couture by Juicy Couture at up to 60% off retail pricing." },
-  "lancome": { name: "Lancôme", tagline: "French Beauty Perfumes & Romantic Floral EDPs", metaTitle: "Lancôme Paris Perfumes Outlet | PerfumeRegistry", desc: "Authentic Lancôme fragrances. La Vie Est Belle, Idôle, & Tresor EDP with free US shipping on orders of $50 or more." },
+  "juicy-couture": { name: "Juicy Couture", tagline: "Playful Sweet Perfumes & Gourmand Fragrances", metaTitle: "Juicy Couture Perfume Outlet | PerfumeRegistry", desc: "Shop Viva La Juicy, Oui, and Gold Couture by Juicy Couture at outlet prices." },
+  "lancome": { name: "Lancôme", tagline: "French Beauty Perfumes & Romantic Floral EDPs", metaTitle: "Lancôme Paris Perfumes Outlet | PerfumeRegistry", desc: "Authentic Lancôme fragrances including La Vie Est Belle, Idôle, and Tresor EDP. US shipping only; free standard US shipping at $50+." },
   "mont-blanc": { name: "Montblanc", tagline: "Executive Colognes & Sophisticated Daily Scents", metaTitle: "Montblanc Colognes & Fragrances | PerfumeRegistry", desc: "Save on Montblanc colognes. Legend Spirit, Explorer Ultra Blue, & Individual; check listing condition." },
   "nautica": { name: "Nautica", tagline: "Fresh Aquatic Colognes & Casual Ocean Scents", metaTitle: "Nautica Colognes & Fragrances | PerfumeRegistry", desc: "Authentic Nautica colognes. Shop Nautica Voyage, Blue Sail, & Midnight Voyage at clearance prices." },
-  "ralph-lauren": { name: "Ralph Lauren", tagline: "American Heritage Colognes & Classic Polo Scents", metaTitle: "Ralph Lauren Polo Colognes Outlet | PerfumeRegistry", desc: "Discounted Ralph Lauren scents. Polo Blue, Polo Red, Polo Black, & Romance for Women in stock." },
+  "ralph-lauren": { name: "Ralph Lauren", tagline: "American Heritage Colognes & Classic Polo Scents", metaTitle: "Ralph Lauren Polo Colognes Outlet | PerfumeRegistry", desc: "Shop authentic Ralph Lauren fragrances including Polo Blue, Polo Red, Polo Black, and Romance for Women." },
   "boucheron": { name: "Boucheron", tagline: "High Jewelry House Perfumes & Classic Scents", metaTitle: "Boucheron Paris Perfumes Outlet | PerfumeRegistry", desc: "Authentic Boucheron fragrances. Boucheron Pour Homme, Jaipur Homme, & Quatre Eau de Parfum." },
   "hugo-boss": { name: "Hugo Boss", tagline: "Tailored Executive Colognes & Business Scents", metaTitle: "Hugo Boss Colognes & Perfumes Outlet | PerfumeRegistry", desc: "Save on Hugo Boss colognes. Boss Bottled Night, Boss The Scent, & Hugo Man EDT; check listing condition." },
-  "afnan": { name: "Afnan", tagline: "Middle Eastern Niche Perfumes & Long-Lasting Extraits", metaTitle: "Afnan Perfumes & Niche Colognes | PerfumeRegistry", desc: "Authentic Afnan luxury scents. Supremacy Not Only Intense, 9PM EDP, & Turathi Blue at outlet rates." },
-  "lattafa": { name: "Lattafa", tagline: "Authentic Arabian Oud & Exotic Gourmand Perfumes", metaTitle: "Lattafa Perfumes & Oud Fragrances | PerfumeRegistry", desc: "Shop viral Lattafa fragrances. Khamrah, Asad, Yara, & Bade'e Al Oud Honor & Glory in stock." },
+  "afnan": { name: "Afnan", tagline: "Middle Eastern Niche Perfumes & Long-Lasting Extraits", metaTitle: "Afnan Perfumes & Niche Colognes | PerfumeRegistry", desc: "Shop authentic Afnan fragrances including Supremacy Not Only Intense, 9PM EDP, and Turathi Blue at outlet prices." },
+  "lattafa": { name: "Lattafa", tagline: "Authentic Arabian Oud & Exotic Gourmand Perfumes", metaTitle: "Lattafa Perfumes & Oud Fragrances | PerfumeRegistry", desc: "Shop Lattafa fragrances including Khamrah, Asad, Yara, and Bade'e Al Oud Honor & Glory." },
   "mancera": { name: "Mancera", tagline: "Intense Niche EDPs & High-Projection Scents", metaTitle: "Mancera Paris Niche Fragrances | PerfumeRegistry", desc: "Discounted Mancera Paris niche perfumes. Cedrat Boise, Instant Crush, & Red Tobacco EDP." },
-  "montale": { name: "Montale", tagline: "Concentrated Oud Perfumes & French Orientals", metaTitle: "Montale Paris Niche Perfumes | PerfumeRegistry", desc: "Authentic Montale Paris fragrances. Intense Cafe, Arabians Tonka, & Honey Aoud at clearance rates." }
+  "montale": { name: "Montale", tagline: "Concentrated Oud Perfumes & French Orientals", metaTitle: "Montale Paris Niche Perfumes | PerfumeRegistry", desc: "Authentic Montale Paris fragrances including Intense Cafe, Arabians Tonka, and Honey Aoud at outlet prices." }
 };
 
 const STATIC_ROUTES = {
   "about-us": {
     title: "About PerfumeRegistry — Authentic Fragrance Retailer",
-    desc: "Learn about PerfumeRegistry's commitment to 100% authentic designer perfumes, batch code verification, and outlet pricing with free US shipping.",
+    desc: "Learn how PerfumeRegistry sources authentic designer fragrances, how listings vary, and our US-only shipping.",
     h1: "About PerfumeRegistry",
-    bodyHtml: `<p>PerfumeRegistry is your trusted destination for 100% authentic designer perfumes, colognes, and niche fragrances at outlet prices. Founded with a single mission: to eliminate fake perfumes from online retail while delivering luxury fragrances at up to 60% off MSRP.</p><h4>Our Batch-Code Authenticity Guarantee</h4><p>Every bottle shipped from our logistics network undergoes a strict 3-point authenticity audit. We inspect batch codes, atomizers, glass quality, and serial numbers directly with manufacturer master databases. We source exclusively from established US fragrance discounters and direct brand clearinghouses—never gray-market brokers.</p><h4>Why Choose PerfumeRegistry?</h4><ul><li><strong>100% Verified Authentic:</strong> Guaranteed genuine designer fragrances with clear batch codes.</li><li><strong>Outlet Prices:</strong> Up to 60% off retail prices on top brands including Creed, Tom Ford, Chanel, and Dior.</li><li><strong>Fast US Shipping:</strong> Free standard shipping on orders of $50 or more with real-time tracking.</li><li><strong>30-Day Hassle-30-Day Returns:</strong> Complete peace of mind with our transparent return policy.</li></ul>`
+    bodyHtml: `<p>PerfumeRegistry offers authentic designer perfumes, colognes, and niche fragrances at outlet prices. We ship only within the United States. We do not offer international shipping.</p><h4>Our Sourcing & Condition Policy</h4><p>Authentic designer fragrances sourced through established US fragrance discounters. Packaging and condition vary by listing. Tester and unboxed items are clearly labeled. We do not perform or claim per-bottle batch-code verification.</p><h4>Why Choose PerfumeRegistry?</h4><ul><li><strong>Authentic:</strong> Sourced through established US fragrance discounters.</li><li><strong>Outlet Prices:</strong> Compare listing prices on brands including Creed, Tom Ford, Chanel, and Dior.</li><li><strong>US Shipping Only:</strong> Free standard US shipping on orders of $50 or more; $7.95 below $50.</li><li><strong>30-Day Returns:</strong> Unopened items may be returned within 30 days; customer pays return postage.</li></ul>`
   },
   "faq": {
     title: "Frequently Asked Questions — PerfumeRegistry",
-    desc: "Find answers to top questions about perfume authenticity, shipping times, batch code tracking, returns, and ordering at PerfumeRegistry.",
+    desc: "Find answers about authenticity, US-only shipping, returns, and ordering at PerfumeRegistry.",
     h1: "Frequently Asked Questions",
-    bodyHtml: `<p>Have questions about your order or our fragrances? Explore our top answered questions below.</p><h4>Are all perfumes on PerfumeRegistry authentic?</h4><p>Yes, 100%. We guarantee that every fragrance sold on PerfumeRegistry is 100% authentic and original. We do not sell knockoffs, imitations, or expired inventory.</p><h4>How do I verify the batch code on my perfume bottle?</h4><p>Every bottle includes an etched or stamped batch code on the bottom of the glass and packaging. You can verify this code using online databases or by contacting our support team.</p><h4>What are your US shipping options?</h4><p>We offer standard ground shipping (3-5 business days) and expedited options. Orders of $50 or more qualify for free standard shipping nationwide.</p>`
+    bodyHtml: `<p>Find answers about ordering fragrances, US-only shipping, returns and item conditions.</p><h4>Are your products authentic?</h4><p>Yes. Authentic designer fragrances sourced through established US fragrance discounters. Packaging and condition vary by listing. Tester and unboxed items are clearly labeled. We do not perform or claim per-bottle batch-code verification.</p><h4>Do you ship internationally?</h4><p>We ship only within the United States. We do not offer international shipping.</p><h4>What are your shipping options?</h4><p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.</p><h4>What is your return policy?</h4><p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>`
   },
   "privacy": {
     title: "Privacy Policy — PerfumeRegistry Security Guarantee",
@@ -92,45 +92,45 @@ const STATIC_ROUTES = {
   },
   "shipping-and-returns": {
     title: "Shipping & Return Policy — PerfumeRegistry",
-    desc: "US shipping: free at $50+, otherwise $7.95. Handling 1–2 and transit 3–5 business days. 30-day unopened returns; customer pays return postage.",
+    desc: "US shipping only. Free standard US shipping at $50+, otherwise $7.95. Handling 1–2 and transit 3–5 business days. 30-day unopened returns; customer pays return postage.",
     h1: "Shipping & Return Policy",
-    bodyHtml: `<p>We strive to get your favorite fragrances delivered to your doorstep safely and quickly.</p><h4>Free US Shipping on Orders of $50 or More</h4><p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.</p><h4>30-Day Returns on Unopened Items</h4><p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>`
+    bodyHtml: `<p>We ship only within the United States. We do not offer international shipping.</p><h4>Free US Shipping on Orders of $50 or More</h4><p>Free standard US shipping on orders of $50 or more; $7.95 below $50. Handling: 1–2 business days. Transit: 3–5 business days.</p><h4>30-Day Returns on Unopened Items</h4><p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>`
   },
   "terms": {
     title: "Terms of Service — PerfumeRegistry",
     desc: "Review the official terms of service governing your purchase and website usage at PerfumeRegistry.",
     h1: "Terms of Service",
-    bodyHtml: `<p>Welcome to PerfumeRegistry. By accessing our site or making a purchase, you agree to be bound by the following terms and conditions.</p><h4>Product Warranties & Authenticity</h4><p>PerfumeRegistry warrants that all products delivered are genuine brand-name items sourced from verified channels.</p>`
+    bodyHtml: `<p>Welcome to PerfumeRegistry. By accessing our site or making a purchase, you agree to be bound by the following terms and conditions.</p><h4>Product Warranties & Authenticity</h4><p>All fragrances are sold as authentic, sourced through established US fragrance discounters. We ship only within the United States. We do not offer international shipping.</p>`
   },
   "shop": {
     title: "Shop Authentic Perfumes & Colognes Outlet — PerfumeRegistry",
-    desc: "Browse our complete catalog of 100% authentic designer perfumes, mens colognes, womens perfumes, gift sets, and niche scents at up to 60% off.",
+    desc: "Browse authentic designer perfumes, men's colognes, women's perfumes, gift sets, and niche scents at outlet prices. US shipping only.",
     h1: "Shop All Authentic Fragrances",
-    bodyHtml: `<p>Explore our complete catalog of verified designer fragrances. Filter by brand, scent family, concentration, or gender to discover your signature scent at outlet prices.</p>`
+    bodyHtml: `<p>Compare designer fragrances by brand, scent family, concentration, or gender. Check each listing for price and condition. US shipping only.</p>`
   },
   "shop/mens-cologne": {
     title: "Men's Colognes & Fragrances Outlet — PerfumeRegistry",
-    desc: "Shop top-rated men's colognes from Creed, Tom Ford, Dior, Versace, and Armaf. 100% authentic designer men's fragrances with free US shipping.",
+    desc: "Shop authentic designer men's colognes from Creed, Tom Ford, Dior, Versace, and Armaf. US shipping only; free standard US shipping at $50+.",
     h1: "Authentic Men's Colognes",
-    bodyHtml: `<p>Discover the finest collection of authentic men's colognes. From fresh aquatic daily drivers to intense woodsy evening EDPs, find your ideal fragrance at outlet pricing.</p>`
+    bodyHtml: `<p>Compare authentic designer men's colognes, from fresh aquatic scents to woody evening EDPs. Check each listing for price and condition. US shipping only.</p>`
   },
   "shop/womens-perfume": {
     title: "Women's Perfumes & Eau de Parfum Outlet — PerfumeRegistry",
-    desc: "Save up to 60% on top women's perfumes from Chanel, YSL, Lancôme, Prada, and Gucci. Verified batch-coded women's fragrances.",
+    desc: "Shop authentic designer women's perfumes from Chanel, YSL, Lancôme, Prada, and Gucci. US shipping only; free standard US shipping at $50+.",
     h1: "Authentic Women's Perfumes",
-    bodyHtml: `<p>Shop luxury women's perfumes, floral Eau de Parfums, gourmand scents, and niche extraits. Verified authentic with batch-coded bottle guarantees.</p>`
+    bodyHtml: `<p>Compare designer women's perfumes, including florals, gourmands, and niche extraits. Check each listing for price and packaging condition. US shipping only.</p>`
   },
   "shop/unisex-fragrances": {
     title: "Unisex Perfumes & Niche Fragrances — PerfumeRegistry",
-    desc: "Discover unisex fragrances from Maison Francis Kurkdjian, Parfums de Marly, Tom Ford, and Byredo. Authentic niche scents at discounted prices.",
+    desc: "Discover unisex fragrances from Maison Francis Kurkdjian, Parfums de Marly, Tom Ford, and Byredo. Compare listings at outlet prices. US shipping only.",
     h1: "Authentic Unisex Fragrances",
-    bodyHtml: `<p>Explore genderless olfactory masterpieces. Our unisex fragrance collection features niche artisanal formulations designed for everyone.</p>`
+    bodyHtml: `<p>Compare unisex fragrance listings by brand, size, concentration and condition before ordering. US shipping only.</p>`
   },
   "shop/gift-sets": {
     title: "Designer Perfume & Cologne Gift Sets — PerfumeRegistry",
-    desc: "Buy authentic luxury fragrance gift sets for men and women. Includes travel sprays, lotions, and full-size bottles at outlet prices.",
+    desc: "Shop authentic fragrance gift sets for men and women. Compare set contents, sizes and packaging conditions at outlet prices. US shipping only.",
     h1: "Designer Fragrance Gift Sets",
-    bodyHtml: `<p>Give the gift of luxury. Shop discounted designer perfume and cologne gift sets featuring top designer brands with free US shipping.</p>`
+    bodyHtml: `<p>Compare designer fragrance gift sets by contents, size and packaging condition. US shipping only; free standard US shipping on orders of $50+.</p>`
   },
   "track-order": {
     title: "Track Your Order — PerfumeRegistry",
@@ -462,13 +462,13 @@ function generateBrandRichText(brandName, tagline) {
 function renderFeaturedProductsGrid(catalog) {
   const list = (catalog && catalog.length > 0) ? catalog.slice(0, 12) : FALLBACK_PRODUCTS;
   let html = `<section style="margin:2rem 0;">
-    <h4 style="font-size:1.25rem; font-weight:700; margin-bottom:1rem; color:#0f172a;">Verified Authentic Designer Deals & Outlet Stock</h4>
+    <h4 style="font-size:1.25rem; font-weight:700; margin-bottom:1rem; color:#0f172a;">Authentic Designer Fragrances & Outlet Listings</h4>
     <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:1.25rem;">`;
   for (const p of list) {
     const pSlug = p.slug || p.handle || p.id;
     const title = escapeHtml(p.title || p.name);
     const vendor = escapeHtml(p.vendor || p.brand || "Designer Outlet");
-    const notes = p.notes ? escapeHtml(p.notes) : "Verified Authentic Batch Coded";
+    const notes = p.notes ? escapeHtml(p.notes) : "Notes not verified";
     const priceStr = p.price ? (String(p.price).startsWith("$") ? p.price : `$${parseFloat(p.price).toFixed(2)}`) : "Price unavailable";
     const image = p.image || p.featured_image || (p.images && p.images[0]) || "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=400&q=80";
     const altText = `${title} bottle`;
@@ -511,7 +511,7 @@ function renderFragranceFinderSection() {
   return `
     <section style="margin:2.5rem 0; padding:2rem; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px;">
       <h4 style="margin-top:0; color:#166534; font-size:1.25rem;">Find Your Signature Fragrance — Interactive Quiz</h4>
-      <p style="color:#15803d; max-width:700px;">Unsure which designer cologne or perfume suits your lifestyle? Our interactive fragrance finder matches your scent preferences with batch-verified authentic EDPs and Extraits.</p>
+      <p style="color:#15803d; max-width:700px;">Unsure which designer cologne or perfume suits your lifestyle? Our interactive fragrance finder suggests fragrances to explore. Check each listing for details.</p>
       <a href="${DOMAIN}/shop" style="display:inline-block; background:#15803d; color:#ffffff; padding:10px 22px; border-radius:6px; text-decoration:none; font-weight:600; margin-top:0.5rem;">Start Fragrance Quiz &amp; Browse All</a>
     </section>`;
 }
@@ -542,7 +542,7 @@ async function getSSRContentForPath(pathname, canonicalUrl, env, request) {
     const brandName = hub ? hub.name : slugToTitle(resolvedSlug);
 
     pageTitle = hub ? hub.metaTitle : `${brandName} Colognes & Perfumes Outlet | PerfumeRegistry`;
-    pageDesc = hub ? hub.desc : `Shop authentic ${brandName} perfumes and colognes at discount outlet prices. 100% verified batch codes with free US shipping on orders of $50 or more.`;
+    pageDesc = hub ? hub.desc : `Shop authentic ${brandName} perfumes and colognes at outlet prices. US shipping only; compare listings and packaging conditions.`;
     pageH1 = `Authentic ${brandName} Perfumes & Colognes Outlet`;
 
     const normBrand = brandName.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -591,17 +591,17 @@ extraSchema = {
     bodyContent = `
       <div style="display:grid; grid-template-columns:1fr 2fr; gap:2rem; margin-top:1.5rem; align-items:start;">
         <div>
-          <img src="${escapeHtml(image)}" alt="Authentic ${escapeHtml(titleFromSlug)} Outlet Batch Verified Bottle" loading="lazy" width="400" height="400" style="max-width:100%; border:1px solid #e2e8f0; border-radius:8px; padding:1rem; background:#ffffff;">
+          <img src="${escapeHtml(image)}" alt="Authentic ${escapeHtml(titleFromSlug)} fragrance listing" loading="lazy" width="400" height="400" style="max-width:100%; border:1px solid #e2e8f0; border-radius:8px; padding:1rem; background:#ffffff;">
         </div>
         <div>
           <span style="font-size:0.85rem; color:#0284c7; font-weight:700; text-transform:uppercase;">${escapeHtml(brandName)} • Check listing condition</span>
           <div style="font-size:1.75rem; color:#0f172a; font-weight:800; margin:0.5rem 0 1rem 0;">${priceStr}</div>
-          <p style="color:#475569; line-height:1.7;">Guaranteed 100% genuine ${escapeHtml(titleFromSlug)}. Sourced exclusively from established US fragrance discounters with batch-code verification matching master manufacturer registries.</p>
+          <p style="color:#475569; line-height:1.7;">Authentic designer fragrance sourced through established US fragrance discounters. Check the exact size, concentration and packaging condition.</p>
           <ul style="line-height:1.8; color:#334155;">
             <li><strong>Authenticity:</strong> Packaging varies by listing; testers may omit a retail box or cap</li>
             <li><strong>Fulfillment:</strong> Ships directly from 25 Hillcrest Ave, Iselin, NJ</li>
-            <li><strong>Shipping:</strong> Free US Ground Shipping on orders of $50 or more</li>
-            <li><strong>Guarantee:</strong> 30-Day Money-Back Guarantee</li>
+            <li><strong>Shipping:</strong> US shipping only. Free standard US shipping on orders of $50 or more; $7.95 below $50.</li>
+            <li><strong>Returns:</strong> Unopened items can be returned within 30 days; customer pays return postage.</li>
           </ul>
           <a href="${DOMAIN}/shop" style="display:inline-block; background:#0f172a; color:#ffffff; padding:10px 24px; border-radius:6px; text-decoration:none; font-weight:600; margin-top:1rem;">Back to Shop All Fragrances</a>
         </div>
@@ -635,7 +635,7 @@ extraSchema = {
       pageTitle = "Best Cologne for Beginners: 5 Entry Level Picks | PerfumeRegistry";
       pageDesc = "Buying your first cologne? Compare five entry level options, sample before buying and check exact size, concentration and packaging before choosing a bottle.";
       pageH1 = "Best Cologne for Beginners: 5 Entry Level Picks";
-      bodyContent = "<p>By PerfumeRegistry Editorial Team<br><small>Published <time datetime=\"2024-10-12T08:00:00+00:00\">October 12, 2024</time> · Updated <time datetime=\"2026-11-07T00:00:00+00:00\">November 7, 2026</time></small></p><section data-query-intent><h2>Choosing an entry-level cologne or first perfume</h2><p>Start with a sample, the exact edition and a comfortable total budget. A beginner label does not establish universal appeal. Compare concentration and size before moving to the buying guide links below.</p><nav aria-label=\"Compare buying guides\"><ul><li><a href=\"/guides/best-affordable-fragrances-under-50\">Best Designer Fragrances Under $50 (2026 Outlet Buyer&#39;s Guide)</a></li><li><a href=\"/guides/perfume-vs-cologne\">Perfume vs Cologne: Concentration Labels Without the Myths</a></li><li><a href=\"/guides/best-office-colognes-for-men\">Office Colognes for Men: Workplace Buying Guide</a></li></ul></nav></section><p>Buying your first cologne can feel harder than it should. You do not need a collection or the most expensive bottle. The best entry level cologne is one you enjoy and can afford. Start with five options, then check the size and condition before ordering.</p><p>We chose five catalog listings so you can compare like with like. This is not a tested ranking or a promise of compliments. We have not worn these five together for a comparison; your taste, surroundings and application will shape your experience.</p><section><h2>Nautica Voyage Eau De Toilette Spray 3.4 oz</h2><p><strong>A starting point for size comparisons</strong></p><p>Nautica describes Voyage with green apple, green leaf, mimosa and water lotus. If fruit and water descriptions appeal, add it to your sample shortlist. This is brand described character, not our wear test. Compare this 3.4 oz EDT with other sizes; the name Voyage alone does not identify bottle size or tester condition.</p></section><section><h2>Davidoff Cool Water Eau De Toilette Spray 4.2 oz</h2><p><strong>A larger EDT bottle to evaluate</strong></p><p>Davidoff describes Cool Water Man EDT with lavender and mint. Compare that aromatic direction with Voyage’s apple and lotus description rather than assuming every fresh cologne smells alike. Neither description guarantees a gentle effect for everyone. This Cool Water listing is a 4.2 oz EDT spray. A larger bottle may suit someone who already knows the fragrance, but is not automatically the best first purchase. Try the scent first where possible and compare the total cost.</p></section><section><h2>Burberry Weekend Eau De Toilette Spray 3.4 oz</h2><p><strong>A clearly labeled alternative to compare</strong></p><p>Our supplier describes Weekend with woods and citrus. That gives a direction to explore, not proof that the fragrance is impossible to offend with or suitable for every office. The source here is the supplier listing, not an independent test. Burberry Weekend is listed here as a 3.4 oz EDT spray. Use it as another candidate rather than assuming the brand or the word Weekend guarantees a particular setting, projection or universal appeal.</p></section><section><h2>Mont Blanc Montblanc Legend Spirit Eau De Toilette Spray 3.3 oz</h2><p><strong>Check the full Legend version</strong></p><p>Montblanc describes Legend Spirit with grapefruit, bergamot and pink pepper, followed by water, lavender and cardamom notes. Consider it if that citrus aromatic description interests you; the notes do not predict a fixed wear time. This is Montblanc Legend Spirit EDT, 3.3 oz, not an unspecified Legend version. Confirm Spirit in the full listing name when comparing a recommendation or another seller’s price. Similar names do not establish identical products.</p></section><section><h2>Calvin Klein Obsession Eau De Toilette Spray 6.7 oz</h2><p><strong>A large format option, not a blind buy rule</strong></p><p>Calvin Klein lists citrus, lavender, spices, amber and woods for Obsession for Men EDT. You need not choose an aquatic fragrance just because you are starting out. This 6.7 oz EDT is a large bottle, not the EDP or gift set. Compare smaller sizes before choosing on unit price.</p></section><section><h2>How to choose your first cologne</h2><h3>Set a total budget first</h3><p>Decide what you are comfortable spending before comparing bottles. Add shipping and any applicable tax. A bigger bottle is not a bargain if you never finish it. Prices can change, so check your total at checkout.</p><h3>Test one candidate at a time</h3><p>If a retailer offers a sample or tester, follow its directions and allow the scent to develop before deciding. We do not promise order samples. A fragrance you liked on someone else may feel different to you.</p><h3>Match the setting, not a stereotype</h3><p>Respect fragrance free workplaces and people who are sensitive to fragrance. No cologne is impossible to offend with. Start modestly according to the product directions rather than following a universal spray count or chasing an advertised wear time.</p><h3>Check the full variant name</h3><p>An EDT spray, body spray, aftershave and gift set with the same fragrance name are different listings. A tester or unboxed bottle may have different presentation. Confirm size, concentration, cap and packaging details before choosing a first bottle or a gift.</p></section><section><h2>Entry level cologne comparison: exact formats and sizes</h2><table><caption>Entry level cologne comparison: exact formats and sizes</caption><thead><tr><th scope=\"col\">Catalog option</th><th scope=\"col\">Source described scent direction</th><th scope=\"col\">Format and size</th><th scope=\"col\">Budget and occasion</th></tr></thead><tbody><tr><td>Nautica Voyage Eau De Toilette Spray 3.4 oz</td><td>Apple and watery florals (Nautica)</td><td>EDT spray · 3.4 oz</td><td>$26.98 USD snapshot; Casual days</td></tr><tr><td>Davidoff Cool Water Eau De Toilette Spray 4.2 oz</td><td>Mint and lavender (Davidoff)</td><td>EDT spray · 4.2 oz</td><td>$43.19 USD snapshot; An everyday sample shortlist</td></tr><tr><td>Burberry Weekend Eau De Toilette Spray 3.4 oz</td><td>Woods and citrus (supplier)</td><td>EDT spray · 3.4 oz</td><td>$48.59 USD snapshot; Relaxed weekends</td></tr><tr><td>Mont Blanc Montblanc Legend Spirit Eau De Toilette Spray 3.3 oz</td><td>Citrus, aromatic and water notes (Montblanc)</td><td>EDT spray · 3.3 oz</td><td>$66.14 USD snapshot; A social evening sample</td></tr><tr><td>Calvin Klein Obsession Eau De Toilette Spray 6.7 oz</td><td>Citrus, spice, amber and woods (Calvin Klein)</td><td>EDT spray · 6.7 oz</td><td>$45.89 USD snapshot; A winter evening sample</td></tr></tbody></table></section><section><h2>Questions and answers</h2><h3>What is the best cologne for beginners?</h3><p>There is no single best beginner cologne for everyone. Start with a fragrance you can test, a comfortable total budget and a clearly labeled size and format. The five catalog examples here are comparison candidates, not universal winners.</p><h3>What five fragrances are recommended for men new to cologne?</h3><p>This guide compares Nautica Voyage EDT 3.4 oz, Davidoff Cool Water EDT 4.2 oz, Burberry Weekend EDT 3.4 oz, Montblanc Legend Spirit EDT 3.3 oz and Calvin Klein Obsession EDT 6.7 oz. They are catalog examples; test your preferred candidate rather than buying all five.</p><h3>Is entry level perfume different from starter cologne?</h3><p>Entry level perfume and starter cologne are shopping descriptions, not standardized concentration grades. Read the actual EDT, EDP or other format on the label. Neither a beginner label nor a higher concentration guarantees better performance or suitability.</p><h3>Are best beginner cologne 2024 or 2025 lists still useful?</h3><p>Older lists offer ideas, not proof of current availability. First published in 2024, this guide now compares five exact listings instead of promising ten and describing three. Check product pages for current details.</p></section><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What is the best cologne for beginners?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"There is no single best beginner cologne for everyone. Start with a fragrance you can test, a comfortable total budget and a clearly labeled size and format. The five catalog examples here are comparison candidates, not universal winners.\"}},{\"@type\":\"Question\",\"name\":\"What five fragrances are recommended for men new to cologne?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"This guide compares Nautica Voyage EDT 3.4 oz, Davidoff Cool Water EDT 4.2 oz, Burberry Weekend EDT 3.4 oz, Montblanc Legend Spirit EDT 3.3 oz and Calvin Klein Obsession EDT 6.7 oz. They are catalog examples; test your preferred candidate rather than buying all five.\"}},{\"@type\":\"Question\",\"name\":\"Is entry level perfume different from starter cologne?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Entry level perfume and starter cologne are shopping descriptions, not standardized concentration grades. Read the actual EDT, EDP or other format on the label. Neither a beginner label nor a higher concentration guarantees better performance or suitability.\"}},{\"@type\":\"Question\",\"name\":\"Are best beginner cologne 2024 or 2025 lists still useful?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Older lists offer ideas, not proof of current availability. First published in 2024, this guide now compares five exact listings instead of promising ten and describing three. Check product pages for current details.\"}}]}</script><section><h2>Sources and scope</h2><ul><li><a href=\"https://www.fda.gov/cosmetics/cosmetic-ingredients/fragrances-cosmetics\">FDA: fragrance products and sensitivity information (not a product ranking)</a></li><li><a href=\"https://www.nautica.com/nautica-voyage-3.4-oz.-eau-de-toilette/99350078119.html\">Nautica: Voyage 3.4 oz EDT description; scent notes, not wear time evidence</a></li><li><a href=\"https://www.zinodavidoff.com/fragrances/cool-water-eau-de-toilette-125-ml\">Davidoff: Cool Water Man EDT 125 ml; lavender and mint description</a></li><li><a href=\"https://www.montblanc.com/en-us/fragrances/collection/legend\">Montblanc: Legend collection; use the Legend Spirit EDT section, not other variants</a></li><li><a href=\"https://www.calvinklein.us/en/men/fragrance/fragrance/obsession-eau-de-toilette-for-men/088300606511.html\">Calvin Klein: Obsession for Men EDT note list; not a price or size comparison</a></li><li>Supplier: Burberry Weekend 3.4 oz EDT listing; commercial description, not independent testing</li></ul></section><section><h2>Editorial method</h2><p>Prepared from general buying guidance and the scope labeled references above where supplied. Catalog examples are commercial listings, not independent laboratory evidence or hands on testing. Perfume Registry sells fragrances; purchase links are provided for convenience. Preferences and performance vary.</p></section><section><h2>Compare the exact starter cologne listings</h2><ul><li><a href=\"/products/nautica-voyage-eau-de-toilette-spray-3-4-oz\">Nautica Voyage Eau De Toilette Spray 3.4 oz</a></li><li><a href=\"/products/davidoff-cool-water-eau-de-toilette-spray-4-2-oz\">Davidoff Cool Water Eau De Toilette Spray 4.2 oz</a></li><li><a href=\"/products/burberry-weekend-eau-de-toilette-spray-3-4-oz\">Burberry Weekend Eau De Toilette Spray 3.4 oz</a></li><li><a href=\"/products/mont-blanc-montblanc-legend-spirit-eau-de-toilette-spray-3-3-oz\">Mont Blanc Montblanc Legend Spirit Eau De Toilette Spray 3.3 oz</a></li><li><a href=\"/products/calvin-klein-obsession-eau-de-toilette-spray-6-7-oz\">Calvin Klein Obsession Eau De Toilette Spray 6.7 oz</a></li></ul></section><section><h2>Ready to compare your first bottle?</h2><a href=\"/shop/mens-cologne\">Browse men’s colognes and check current listing details</a>.</section>" + renderSSRBrandIndex();
+      bodyContent = "<section data-cycle71-answer=\"\"><h2>Direct answer</h2><p>The catalog has no comparable wear tests to promise hours of longevity, projection or occasion suitability. Compare the exact edition, size and price; sample where possible. Concentration labels do not rank longevity.</p><table data-cycle71-comparison=\"\"><caption>Quick catalog comparison; not a performance ranking</caption><thead><tr><th scope=\"col\">Listing / SKU</th><th scope=\"col\">Brand</th><th scope=\"col\">Labeled format</th><th scope=\"col\">Literal size</th><th scope=\"col\">Price USD</th><th scope=\"col\">Key notes</th></tr></thead><tbody><tr><td><a href=\"/products/nautica-voyage-eau-de-toilette-spray-3-4-oz\">Nautica Voyage Eau De Toilette Spray 3.4 oz · 425075</a></td><td>Nautica</td><td>Eau De Toilette Spray 3.4 oz</td><td>3.4 oz</td><td>29.98</td><td>Not verified</td></tr><tr><td><a href=\"/products/davidoff-cool-water-eau-de-toilette-spray-4-2-oz\">Davidoff Cool Water Eau De Toilette Spray 4.2 oz · 402086</a></td><td>Davidoff</td><td>Eau De Toilette Spray 4.2 oz</td><td>4.2 oz</td><td>43.19</td><td>Not verified</td></tr><tr><td><a href=\"/products/burberry-weekend-eau-de-toilette-spray-3-4-oz\">Burberry Weekend Eau De Toilette Spray 3.4 oz · 402424</a></td><td>Burberry</td><td>Eau De Toilette Spray 3.4 oz</td><td>3.4 oz</td><td>52.64</td><td>Not verified</td></tr><tr><td><a href=\"/products/mont-blanc-montblanc-legend-spirit-eau-de-toilette-spray-3-3-oz\">Mont Blanc Montblanc Legend Spirit Eau De Toilette Spray 3.3 oz · 533327</a></td><td>Mont Blanc</td><td>Eau De Toilette Spray 3.3 oz</td><td>3.3 oz</td><td>68.84</td><td>Not verified</td></tr><tr><td><a href=\"/products/calvin-klein-obsession-eau-de-toilette-spray-6-7-oz\">Calvin Klein Obsession Eau De Toilette Spray 6.7 oz · 429247</a></td><td>Calvin Klein</td><td>Eau De Toilette Spray 6.7 oz</td><td>6.7 oz</td><td>45.89</td><td>Not verified</td></tr></tbody></table></section><p>By PerfumeRegistry Editorial Team<br><small>Published <time datetime=\"2024-10-12T08:00:00+00:00\">October 12, 2024</time> · Updated <time datetime=\"2026-11-07T00:00:00+00:00\">November 7, 2026</time></small></p><section data-query-intent=\"\"><h2>Choosing an entry-level cologne or first perfume</h2><p>Start with a sample, the exact edition and a comfortable total budget. A beginner label does not establish universal appeal. Compare concentration and size before moving to the buying guide links below.</p><nav aria-label=\"Compare buying guides\"><ul><li><a href=\"/guides/best-affordable-fragrances-under-50\">Best Designer Fragrances Under $50 (2026 Outlet Buyer's Guide)</a></li><li><a href=\"/guides/perfume-vs-cologne\">Perfume vs Cologne: Concentration Labels Without the Myths</a></li><li><a href=\"/guides/best-office-colognes-for-men\">Office Colognes for Men: Workplace Buying Guide (2026)</a></li></ul></nav></section><p>Buying your first cologne can feel harder than it should. You do not need a collection or the most expensive bottle. The best entry level cologne is one you enjoy and can afford. Start with five options, then check the size and condition before ordering.</p><p>We chose five catalog listings so you can compare like with like. This is not a tested ranking or a promise of compliments. We have not worn these five together for a comparison; your taste, surroundings and application will shape your experience.</p><section><h2>Nautica Voyage Eau De Toilette Spray 3.4 oz</h2><p><strong>A starting point for size comparisons</strong></p><p>Nautica describes Voyage with green apple, green leaf, mimosa and water lotus. If fruit and water descriptions appeal, add it to your sample shortlist. This is brand described character, not our wear test. Compare this 3.4 oz EDT with other sizes; the name Voyage alone does not identify bottle size or tester condition.</p></section><section><h2>Davidoff Cool Water Eau De Toilette Spray 4.2 oz</h2><p><strong>A larger EDT bottle to evaluate</strong></p><p>Davidoff describes Cool Water Man EDT with lavender and mint. Compare that aromatic direction with Voyage’s apple and lotus description rather than assuming every fresh cologne smells alike. Neither description guarantees a gentle effect for everyone. This Cool Water listing is a 4.2 oz EDT spray. A larger bottle may suit someone who already knows the fragrance, but is not automatically the best first purchase. Try the scent first where possible and compare the total cost.</p></section><section><h2>Burberry Weekend Eau De Toilette Spray 3.4 oz</h2><p><strong>A clearly labeled alternative to compare</strong></p><p>Our supplier describes Weekend with woods and citrus. That gives a direction to explore, not proof that the fragrance is impossible to offend with or suitable for every office. The source here is the supplier listing, not an independent test. Burberry Weekend is listed here as a 3.4 oz EDT spray. Use it as another candidate rather than assuming the brand or the word Weekend guarantees a particular setting, projection or universal appeal.</p></section><section><h2>Mont Blanc Montblanc Legend Spirit Eau De Toilette Spray 3.3 oz</h2><p><strong>Check the full Legend version</strong></p><p>Montblanc describes Legend Spirit with grapefruit, bergamot and pink pepper, followed by water, lavender and cardamom notes. Consider it if that citrus aromatic description interests you; the notes do not predict a fixed wear time. This is Montblanc Legend Spirit EDT, 3.3 oz, not an unspecified Legend version. Confirm Spirit in the full listing name when comparing a recommendation or another seller’s price. Similar names do not establish identical products.</p></section><section><h2>Calvin Klein Obsession Eau De Toilette Spray 6.7 oz</h2><p><strong>A large format option, not a blind buy rule</strong></p><p>Calvin Klein lists citrus, lavender, spices, amber and woods for Obsession for Men EDT. You need not choose an aquatic fragrance just because you are starting out. This 6.7 oz EDT is a large bottle, not the EDP or gift set. Compare smaller sizes before choosing on unit price.</p></section><section><h2>How to choose your first cologne</h2><h3>Set a total budget first</h3><p>Decide what you are comfortable spending before comparing bottles. Add shipping and any applicable tax. A bigger bottle is not a bargain if you never finish it. Prices can change, so check your total at checkout.</p><h3>Test one candidate at a time</h3><p>If a retailer offers a sample or tester, follow its directions and allow the scent to develop before deciding. We do not promise order samples. A fragrance you liked on someone else may feel different to you.</p><h3>Match the setting, not a stereotype</h3><p>Respect fragrance free workplaces and people who are sensitive to fragrance. No cologne is impossible to offend with. Start modestly according to the product directions rather than following a universal spray count or chasing an advertised wear time.</p><h3>Check the full variant name</h3><p>An EDT spray, body spray, aftershave and gift set with the same fragrance name are different listings. A tester or unboxed bottle may have different presentation. Confirm size, concentration, cap and packaging details before choosing a first bottle or a gift.</p></section><section><h2>Questions and answers</h2><h3>What is the best cologne for beginners?</h3><p>There is no single best beginner cologne for everyone. Start with a fragrance you can test, a comfortable total budget and a clearly labeled size and format. The five catalog examples here are comparison candidates, not universal winners.</p><h3>What five fragrances are recommended for men new to cologne?</h3><p>This guide compares Nautica Voyage EDT 3.4 oz, Davidoff Cool Water EDT 4.2 oz, Burberry Weekend EDT 3.4 oz, Montblanc Legend Spirit EDT 3.3 oz and Calvin Klein Obsession EDT 6.7 oz. They are catalog examples; test your preferred candidate rather than buying all five.</p><h3>Is entry level perfume different from starter cologne?</h3><p>Entry level perfume and starter cologne are shopping descriptions, not standardized concentration grades. Read the actual EDT, EDP or other format on the label. Neither a beginner label nor a higher concentration guarantees better performance or suitability.</p><h3>Are best beginner cologne 2026 lists still useful?</h3><p>Older lists offer ideas, not proof of current availability. First published in 2024, this guide now compares five exact listings instead of promising ten and describing three. Check product pages for current details.</p></section><section><h2>Sources and scope</h2><ul><li><a href=\"https://www.fda.gov/cosmetics/cosmetic-ingredients/fragrances-cosmetics\">FDA: fragrance products and sensitivity information (not a product ranking)</a></li><li><a href=\"https://www.nautica.com/nautica-voyage-3.4-oz.-eau-de-toilette/99350078119.html\">Nautica: Voyage 3.4 oz EDT description; scent notes, not wear time evidence</a></li><li><a href=\"https://www.zinodavidoff.com/fragrances/cool-water-eau-de-toilette-125-ml\">Davidoff: Cool Water Man EDT 125 ml; lavender and mint description</a></li><li><a href=\"https://www.montblanc.com/en-us/fragrances/collection/legend\">Montblanc: Legend collection; use the Legend Spirit EDT section, not other variants</a></li><li><a href=\"https://www.calvinklein.us/en/men/fragrance/fragrance/obsession-eau-de-toilette-for-men/088300606511.html\">Calvin Klein: Obsession for Men EDT note list; not a price or size comparison</a></li><li>Supplier: Burberry Weekend 3.4 oz EDT listing; commercial description, not independent testing</li></ul></section><section><h2>Editorial method</h2><p>Prepared from general buying guidance and the scope labeled references above where supplied. Catalog examples are commercial listings, not independent laboratory evidence or hands on testing. Perfume Registry sells fragrances; purchase links are provided for convenience. Preferences and performance vary.</p></section><section><h2>Compare the exact starter cologne listings</h2><ul><li><a href=\"/products/nautica-voyage-eau-de-toilette-spray-3-4-oz\">Nautica Voyage Eau De Toilette Spray 3.4 oz</a></li><li><a href=\"/products/davidoff-cool-water-eau-de-toilette-spray-4-2-oz\">Davidoff Cool Water Eau De Toilette Spray 4.2 oz</a></li><li><a href=\"/products/burberry-weekend-eau-de-toilette-spray-3-4-oz\">Burberry Weekend Eau De Toilette Spray 3.4 oz</a></li><li><a href=\"/products/mont-blanc-montblanc-legend-spirit-eau-de-toilette-spray-3-3-oz\">Mont Blanc Montblanc Legend Spirit Eau De Toilette Spray 3.3 oz</a></li><li><a href=\"/products/calvin-klein-obsession-eau-de-toilette-spray-6-7-oz\">Calvin Klein Obsession Eau De Toilette Spray 6.7 oz</a></li></ul></section><section><h2>Ready to compare your first bottle?</h2><a href=\"/shop/mens-cologne\">Browse men’s colognes and check current listing details</a>.</section>" + renderSSRBrandIndex();
     }
   } else if (STATIC_ROUTES[cleanPath]) {
     const route = STATIC_ROUTES[cleanPath];
@@ -652,7 +652,7 @@ extraSchema = {
   } else {
     const formattedTitle = slugToTitle(cleanPath);
     pageTitle = `${formattedTitle} — Authentic Fragrances | ${BRAND_NAME}`;
-    pageDesc = `Explore ${formattedTitle} at PerfumeRegistry. 100% authentic designer fragrances at discount prices with free US shipping.`;
+    pageDesc = `Explore ${formattedTitle} at PerfumeRegistry. Authentic designer fragrances sourced through established US fragrance discounters. US shipping only.`;
     pageH1 = formattedTitle;
     bodyContent = `
       <p style="color:#475569; font-size:1.05rem; margin-bottom:1.5rem;">${escapeHtml(pageDesc)}</p>
@@ -730,11 +730,11 @@ async function buildSSRHTML(pathname, canonicalUrl, env, request) {
         <p style="margin:0 0 0.25rem 0;"><a href="${DOMAIN}/shipping-and-returns">Shipping &amp; Return Policy</a></p>
         <p style="margin:0 0 0.25rem 0;"><a href="${DOMAIN}/privacy">Privacy Policy</a></p>
         <p style="margin:0 0 0.25rem 0;"><a href="${DOMAIN}/terms">Terms of Service</a></p>
-        <p style="margin:0;"><a href="${DOMAIN}/faq">Authenticity Guarantee &amp; FAQ</a></p>
+        <p style="margin:0;"><a href="${DOMAIN}/faq">Sourcing &amp; Condition FAQ</a></p>
       </div>
     </div>
     <div style="text-align:center;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;color:#94a3b8;font-size:0.85rem;">
-      &copy; ${new Date().getFullYear()} ${escapeHtml(BRAND_NAME)}. All rights reserved. 100% Authentic Batch-Coded Outlet Fragrances.
+      &copy; ${new Date().getFullYear()} ${escapeHtml(BRAND_NAME)}. All rights reserved.
     </div>
   </footer>
 </body>
@@ -882,12 +882,12 @@ class HeadRewriter {
                 '<div style="text-align:center;padding:40px 20px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:30px;">' +
                   '<span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#0284c7;font-weight:bold;background:#e0f2fe;padding:4px 12px;border-radius:20px;">Check listing condition</span>' +
                   '<h1 class="brand-h1" style="font-size:32px;font-weight:800;color:#0f172a;margin:15px 0 10px;">Authentic ' + name + ' Colognes &amp; Perfumes Outlet</h1>' +
-                  '<p style="font-size:16px;color:#475569;max-width:650px;margin:0 auto 25px;">Browse authentic ' + name + ' luxury fragrances at outlet pricing. Packaging varies by listing. Unopened items may be returned within 30 days; customer pays return postage.</p>' +
+                  '<p style="font-size:16px;color:#475569;max-width:650px;margin:0 auto 25px;">Browse authentic ' + name + ' designer fragrances at outlet prices. US shipping only. Packaging varies by listing. Unopened items may be returned within 30 days; customer pays return postage.</p>' +
                   '<a href="${DOMAIN}/shop" style="display:inline-block;background:#0f172a;color:#fff;padding:12px 28px;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;">Shop All Available Scents</a>' +
                 '</div>' +
                 '<div style="background:#fff;border:1px solid #e2e8f0;padding:30px;border-radius:10px;line-height:1.7;color:#334155;">' +
                   '<h4 style="font-size:20px;color:#0f172a;margin-top:0;font-weight:700;">About Authentic ' + name + ' at PerfumeRegistry</h4>' +
-                  '<p>' + name + ' is globally recognized for master scent crafting and iconic luxury perfumery. At PerfumeRegistry, every ' + name + ' bottle undergoes a rigorous 3-point inspection process, verifying master serial batch codes, atomizer seals, and packaging directly against manufacturer databases.</p>' +
+                  '<p>Authentic ' + name + ' fragrances are sourced through established US fragrance discounters. Packaging and condition vary by listing. Tester and unboxed items are clearly labeled. We do not perform or claim per-bottle batch-code verification.</p>' +
                   '<p>Unopened items can be returned within 30 days of delivery. Customer pays return postage. Contact support@perfumeregistry.com to start a return.</p>' +
                 '</div></div>';
             }
@@ -1080,15 +1080,12 @@ const retailerPolicies={"hasShippingService":{"@type":"ShippingService","name":"
 function normalizeData(value){
  if(!value||typeof value!=='object')return;
  if(isRetailer(value)){
-  value.name=identity.name;value.url=identity.url;value['@id']=identity.url+'#store';delete value.legalName;delete value.geo;
+  value['@type']=[...new Set(['Organization',...([].concat(value['@type']||[]))])];value.name=identity.name;value.url=identity.url;value['@id']=identity.url+'#store';delete value.legalName;delete value.geo;
   value.telephone=identity.telephone;value.email=identity.email;
   value.address={...identity.address};value.sameAs=[...identity.sameAs];
   value.openingHoursSpecification={'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'],opens:'09:00',closes:'18:00',description:identity.hours};
-  value.contactPoint=[{'@type':'ContactPoint',name:identity.contactName,telephone:identity.telephone,email:identity.email,contactType:'Customer Service',description:identity.hours},{'@type':'ContactPoint',name:identity.contactName,email:identity.secondaryEmail,contactType:'Customer Service',description:'24/7 Email'}];
+  value.contactPoint=[{'@type':'ContactPoint',name:identity.contactName,telephone:identity.telephone,email:identity.email,contactType:'Customer Service',description:identity.hours}];
   value.image=identity.image;value.logo=identity.logo;Object.assign(value,JSON.parse(JSON.stringify(retailerPolicies)));
-  for(const contact of [].concat(value.contactPoint||[])){
-   if(contact&&typeof contact==='object'){contact.telephone=identity.telephone;contact.email=identity.email;}
-  }
  }
  for(const child of Object.values(value))if(Array.isArray(child))child.forEach(normalizeData);else normalizeData(child);
 }
@@ -1138,7 +1135,7 @@ const SPANISH_DOMAIN='https://www.perfumeregistry.com';
 // Public display identity, not a legal-entity/LLC assertion. Kept aligned with
 // scripts/lib/business-identity.cjs by raw-response regression tests.
 const SPANISH_RETAILER_IDENTITY = {
- '@context':'https://schema.org','@type':'OnlineStore','@id':SPANISH_DOMAIN+'/#store',
+ '@context':'https://schema.org','@type':['Organization','OnlineStore','Store'],'@id':SPANISH_DOMAIN+'/#store',
  image:SPANISH_DOMAIN+'/assets/og_banner.png',logo:SPANISH_DOMAIN+'/assets/logo.png',
  name:'PerfumeRegistry',url:SPANISH_DOMAIN+'/',telephone:'+1-732-630-7166',email:'support@perfumeregistry.com',
  sameAs:['https://www.youtube.com/@PerfumeRegistry','https://www.trustpilot.com/review/perfumeregistry.com'],contactPoint:[{'@type':'ContactPoint',name:'Hannah Khatri, Customer Specialist',email:'hannah@perfumeregistry.com',description:'24/7 Email · Mon-Fri 9am-6pm EST Phone'}],
@@ -1160,6 +1157,231 @@ function removeOurAlternates(){return {element(el){if(['en','es','x-default'].in
 /** Return a localized response for /es routes; return null for all other requests. */
 async function handleSpanishSEO(request,fetcher){
  const url=new URL(request.url);if(!/^\/es(?:\/|$)/.test(url.pathname)||!['GET','HEAD'].includes(request.method))return null;
+ // New-only roadmap-sixtyfive routes: independent assets, never legacy shard writes.
+ const roadmapSixtyfiveRoutes={"/es/guias/lancome-la-vie-est-belle-vs-idole-frasco-concentracion":"lancome-la-vie-est-belle-vs-idole-bottle-concentration-comparison","/es/guias/chanel-bleu-de-chanel-vs-allure-homme-sport-concentracion-tamano":"chanel-bleu-de-chanel-vs-allure-homme-sport-concentration-size-check","/es/guias/marc-jacobs-daisy-eau-so-fresh-daisy-love-lista-frasco":"marc-jacobs-daisy-eau-so-fresh-daisy-love-bottle-checklist","/es/guias/colonia-eau-de-cologne-eau-de-toilette-intensidad-precio":"cologne-eau-de-cologne-eau-de-toilette-strength-price-guide","/es/guias/colonias-hombre-lista-inicial-frescas-amaderadas-especiadas":"cologne-for-men-starter-fresh-woody-spicy-bottle-shortlist"};
+ const roadmapSixtyfivePath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapSixtyfiveRoutes,roadmapSixtyfivePath)){
+  if(roadmapSixtyfivePath!==url.pathname)return Response.redirect(url.origin+roadmapSixtyfivePath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapSixtyfiveRoutes[roadmapSixtyfivePath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-sixtyfive-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapSixtyfivePath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapSixtyfivePath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-sixtyfive-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
+ // New-only roadmap-sixty routes: independent assets, never legacy shard writes.
+ const roadmapSixtyRoutes={"/es/guias/calvin-klein-lineas-principales-comparar-tamano-frasco":"calvin-klein-flagship-lines-bottle-size-comparison","/es/guias/elizabeth-arden-clasicos-florales-verdes-comprobar-frasco-valor":"elizabeth-arden-classic-floral-green-value-bottle-check","/es/guias/nautica-vs-colonias-acuaticas-clasicas-hombre-menos-50-envio":"nautica-vs-classic-aquatic-mens-cologne-delivered-under-50","/es/guias/perfume-nicho-vs-disenador-concentracion-formato-frasco":"niche-vs-designer-perfume-concentration-bottle-format-guide","/es/guias/perfume-verificar-precinto-caja-concentracion-frasco":"perfume-bottle-seal-box-concentration-verification-checklist"};
+ const roadmapSixtyPath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapSixtyRoutes,roadmapSixtyPath)){
+  if(roadmapSixtyPath!==url.pathname)return Response.redirect(url.origin+roadmapSixtyPath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapSixtyRoutes[roadmapSixtyPath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-sixty-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapSixtyPath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapSixtyPath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-sixty-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
+ // New-only roadmap-fiftyfive routes: independent assets, never legacy shard writes.
+ const roadmapFiftyfiveRoutes={"/es/guias/dior-colonias-hombre-linea-concentracion":"dior-mens-cologne-line-concentration-check","/es/guias/giorgio-armani-colonias-perfumes-tamano-frasco":"giorgio-armani-cologne-perfume-bottle-size-check","/es/guias/burberry-perfumes-mujer-linea-formato-frasco":"burberry-womens-perfume-line-bottle-format-comparison","/es/guias/coach-vs-jimmy-choo-perfumes-menos-50-con-envio":"coach-vs-jimmy-choo-perfume-delivered-under-50-check","/es/guias/tester-vs-frasco-venta-sellado-lista-perfumes-disenador":"tester-vs-sealed-retail-designer-fragrance-bottle-checklist"};
+ const roadmapFiftyfivePath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapFiftyfiveRoutes,roadmapFiftyfivePath)){
+  if(roadmapFiftyfivePath!==url.pathname)return Response.redirect(url.origin+roadmapFiftyfivePath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapFiftyfiveRoutes[roadmapFiftyfivePath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-fiftyfive-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapFiftyfivePath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapFiftyfivePath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-fiftyfive-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
+ // New-only roadmap-fifty routes: independent assets, never legacy shard writes.
+ const roadmapFiftyRoutes={"/es/guias/yves-saint-laurent-colonias-hombre-frasco-concentracion":"yves-saint-laurent-mens-cologne-bottle-concentration-check","/es/guias/carolina-herrera-perfumes-disenador-comparar-frasco-tamano":"carolina-herrera-designer-perfume-bottle-size-comparison","/es/guias/armaf-club-de-nuit-ediciones-lista-formato-frasco":"armaf-club-de-nuit-line-edition-bottle-format-checklist","/es/guias/eau-de-toilette-vs-eau-de-parfum-valor-tamano-frasco":"eau-de-toilette-vs-eau-de-parfum-bottle-value-sizing-check","/es/guias/fiestas-dia-madre-dia-padre-lista-regalos-fragancias":"holiday-mothers-day-fathers-day-fragrance-gift-checklist"};
+ const roadmapFiftyPath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapFiftyRoutes,roadmapFiftyPath)){
+  if(roadmapFiftyPath!==url.pathname)return Response.redirect(url.origin+roadmapFiftyPath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapFiftyRoutes[roadmapFiftyPath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-fifty-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapFiftyPath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapFiftyPath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-fifty-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
+ // New-only roadmap-fortyfive routes: independent assets, never legacy shard writes.
+ const roadmapFortyfiveRoutes={"/es/guias/versace-comparar-fragancias-disenador-uso-diario":"versace-everyday-designer-fragrance-comparison","/es/guias/jean-paul-gaultier-vs-paco-rabanne-frasco-concentracion":"jean-paul-gaultier-vs-paco-rabanne-bottle-concentration-check","/es/guias/comparar-colonias-disenador-frescas-azules-amaderadas":"fresh-blue-woody-designer-cologne-comparison","/es/guias/spray-viaje-mini-frasco-grande-lista-valor":"travel-spray-mini-full-size-bottle-value-checklist","/es/guias/sets-regalo-fragancia-frasco-individual-coste-envio":"fragrance-gift-sets-single-bottle-delivered-cost-comparison"};
+ const roadmapFortyfivePath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapFortyfiveRoutes,roadmapFortyfivePath)){
+  if(roadmapFortyfivePath!==url.pathname)return Response.redirect(url.origin+roadmapFortyfivePath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapFortyfiveRoutes[roadmapFortyfivePath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-fortyfive-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapFortyfivePath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapFortyfivePath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-fortyfive-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
+ // New-only roadmap-forty routes: independent assets, never legacy shard writes.
+ const roadmapFortyRoutes={"/es/guias/chanel-perfume-concentraciones-tamano-frasco":"chanel-perfume-concentrations-bottle-size-check","/es/guias/arabiyat-prestige-vs-french-avenue-comparar-frasco-formato":"arabiyat-prestige-vs-french-avenue-bottle-format-comparison","/es/guias/colonias-hombre-diario-oficina-revisar-frascos":"cologne-for-men-daily-office-bottle-shortlist-check","/es/guias/perfumes-mujer-floral-vainilla-regalo-aroma-personal":"perfume-for-women-floral-vanilla-signature-gift-check","/es/guias/disenador-vs-oriente-medio-lista-valor-frasco":"designer-vs-middle-eastern-fragrance-bottle-value-checklist"};
+ const roadmapFortyPath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapFortyRoutes,roadmapFortyPath)){
+  if(roadmapFortyPath!==url.pathname)return Response.redirect(url.origin+roadmapFortyPath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapFortyRoutes[roadmapFortyPath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-forty-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapFortyPath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapFortyPath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-forty-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
+ // New-only roadmap-thirtyfive routes: independent assets, never legacy shard writes.
+ const roadmapThirtyfiveRoutes={"/es/guias/lancome-ediciones-principales-tamano-frasco":"lancome-flagship-editions-bottle-size-check","/es/guias/valentino-lineas-disenador-formato-frasco":"valentino-designer-lines-bottle-format-check","/es/guias/tom-ford-colonia-comparar-concentracion-tamano":"tom-ford-cologne-concentration-size-comparison","/es/guias/marc-jacobs-daisy-linea-lista-tamano-frasco":"marc-jacobs-daisy-line-bottle-size-checklist","/es/guias/lattafa-vs-armaf-valor-frasco-coste-envio":"lattafa-vs-armaf-value-bottle-delivered-cost-check"};
+ const roadmapThirtyfivePath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapThirtyfiveRoutes,roadmapThirtyfivePath)){
+  if(roadmapThirtyfivePath!==url.pathname)return Response.redirect(url.origin+roadmapThirtyfivePath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapThirtyfiveRoutes[roadmapThirtyfivePath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-thirtyfive-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapThirtyfivePath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapThirtyfivePath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-thirtyfive-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
+ // New-only roadmap-thirty routes: independent assets, never legacy shard writes.
+ const roadmapThirtyRoutes={"/es/guias/guerlain-shalimar-ediciones-formato-frasco":"guerlain-shalimar-editions-bottle-format-check","/es/guias/ysl-libre-vs-libre-intense-frasco-tamano":"ysl-libre-vs-libre-intense-bottle-size-check","/es/guias/parfums-de-marly-althair-perfil-calido-frasco":"parfums-de-marly-althair-warm-niche-bottle-check","/es/guias/french-avenue-vs-khadlaj-comparar-casas-frascos":"french-avenue-vs-khadlaj-fragrance-house-bottle-check","/es/guias/givenchy-vs-prada-lista-frasco-diario":"givenchy-vs-prada-everyday-designer-bottle-check"};
+ const roadmapThirtyPath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapThirtyRoutes,roadmapThirtyPath)){
+  if(roadmapThirtyPath!==url.pathname)return Response.redirect(url.origin+roadmapThirtyPath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapThirtyRoutes[roadmapThirtyPath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-thirty-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapThirtyPath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapThirtyPath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-thirty-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
+ // New-only roadmap-twentyfive routes: independent assets, never legacy shard writes.
+ const roadmapTwentyfiveRoutes={"/es/guias/perfume-floral-clasico-eleccion-diaria":"classic-floral-perfume-everyday-choice-check","/es/guias/perfumes-limpios-acuaticos-verdes-comparar-fichas":"clean-aquatic-green-perfume-catalog-comparison","/es/guias/perfume-calido-especiado-vainilla-revisar-perfil":"warm-spicy-vanilla-perfume-profile-label-check","/es/guias/comparar-dos-perfumes-rapido-sku-exacto":"compare-two-perfumes-fast-exact-sku-check","/es/guias/planificar-rotacion-pequena-tres-perfumes":"small-three-bottle-perfume-rotation-planning"};
+ const roadmapTwentyfivePath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapTwentyfiveRoutes,roadmapTwentyfivePath)){
+  if(roadmapTwentyfivePath!==url.pathname)return Response.redirect(url.origin+roadmapTwentyfivePath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapTwentyfiveRoutes[roadmapTwentyfivePath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-twentyfive-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapTwentyfivePath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapTwentyfivePath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-twentyfive-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
+ // New-only roadmap-twenty routes: independent assets, never legacy shard writes.
+ const roadmapTwentyRoutes={"/es/guias/primer-frasco-perfume-presupuesto-con-envio":"starter-perfume-bottle-delivered-budget-check","/es/guias/perfume-oz-ml-comprobar-tamano-literal":"perfume-oz-ml-literal-size-check","/es/guias/pedido-perfume-envio-devolucion-sin-abrir":"perfume-order-shipping-unopened-return-check","/es/guias/perfume-estandar-frente-tester-revisar-embalaje":"standard-vs-tester-perfume-packaging-sku-check","/es/guias/regalo-perfume-cumpleanos-fiestas-revisar-formato":"birthday-holiday-perfume-gift-format-check"};
+ const roadmapTwentyPath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapTwentyRoutes,roadmapTwentyPath)){
+  if(roadmapTwentyPath!==url.pathname)return Response.redirect(url.origin+roadmapTwentyPath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapTwentyRoutes[roadmapTwentyPath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-twenty-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapTwentyPath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapTwentyPath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-twenty-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
+ // New-only roadmap-fifteen routes: independent assets, never legacy shard writes.
+ const roadmapFifteenRoutes={"/es/guias/perfumes-diarios-menos-50-envio-revisar-lista":"everyday-perfume-delivered-under-50-shortlist-check","/es/guias/comprar-perfume-sin-probar-lista-sku-exacto":"blind-buy-perfume-exact-sku-checklist","/es/guias/perfume-oficina-frente-noche-revisar-contexto":"office-vs-evening-perfume-setting-checklist","/es/guias/perfume-tiempo-calido-frio-revisar-lista":"warm-vs-cool-weather-perfume-shortlist-check","/es/guias/citrico-fresco-frente-amaderado-ambar-revisar-etiquetas":"fresh-citrus-vs-woody-amber-perfume-label-check"};
+ const roadmapFifteenPath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapFifteenRoutes,roadmapFifteenPath)){
+  if(roadmapFifteenPath!==url.pathname)return Response.redirect(url.origin+roadmapFifteenPath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapFifteenRoutes[roadmapFifteenPath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-fifteen-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapFifteenPath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapFifteenPath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-fifteen-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
+ // New-only roadmap-ten routes: independent assets, never legacy shard writes.
+ const roadmapTenRoutes={"/es/guias/obsession-frente-a-escape-edt-hombre":"obsession-vs-escape-mens-edt","/es/guias/curve-frente-a-curve-crush-mujer-3-4-oz":"curve-vs-curve-crush-womens-3-4-oz","/es/guias/green-tea-frente-a-white-tea-formatos":"green-tea-vs-white-tea-format-check","/es/guias/perry-ellis-360-frente-a-360-red-edt-hombre":"perry-ellis-360-vs-360-red-mens-edt","/es/guias/nautica-blue-frente-a-voyage-3-4-oz":"nautica-blue-vs-voyage-3-4-oz"};
+ const roadmapTenPath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapTenRoutes,roadmapTenPath)){
+  if(roadmapTenPath!==url.pathname)return Response.redirect(url.origin+roadmapTenPath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapTenRoutes[roadmapTenPath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-ten-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapTenPath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapTenPath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-ten-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
+ // New-only roadmap-five routes: independent assets, never legacy shard writes.
+ const roadmapFiveRoutes={"/es/guias/ck-one-frente-a-ck-be":"ck-one-vs-ck-be","/es/guias/cool-water-frente-a-nautica-voyage":"cool-water-vs-nautica-voyage","/es/guias/joop-homme-frente-a-4711":"joop-homme-vs-4711","/es/guias/tommy-girl-frente-a-amor-amor":"tommy-girl-vs-amor-amor","/es/guias/splendor-frente-a-arden-beauty":"splendor-vs-arden-beauty"};
+ const roadmapFivePath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(roadmapFiveRoutes,roadmapFivePath)){
+  if(roadmapFivePath!==url.pathname)return Response.redirect(url.origin+roadmapFivePath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=roadmapFiveRoutes[roadmapFivePath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-roadmap-five-guide="v1"')||!html.includes('data-spanish-guide-path="'+roadmapFivePath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+roadmapFivePath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'roadmap-five-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
+ // New-only comparison-release routes: independent assets, never legacy shard writes.
+ const comparisonReleaseRoutes={"/es/guias/splendor-4-2-oz-frente-arden-beauty-3-3-oz-elegir":"splendor-4-2-oz-vs-arden-beauty-3-3-oz-buying-choice","/es/guias/cool-water-4-2-oz-frente-perry-ellis-reserve-3-4-oz-menos-50":"cool-water-4-2-oz-vs-perry-ellis-reserve-3-4-oz-under-50","/es/guias/tommy-girl-1-oz-frente-amor-amor-1-7-oz-regalo-frasco":"tommy-girl-1-oz-vs-amor-amor-1-7-oz-small-bottle-gift","/es/guias/4711-6-8-oz-frente-joop-2-5-oz-presupuesto":"4711-6-8-oz-vs-joop-2-5-oz-buying-budget","/es/guias/curve-crush-1-6-oz-frente-claiborne-sport-3-4-oz-formato":"curve-crush-1-6-oz-vs-claiborne-sport-3-4-oz-format","/es/guias/tommy-girl-1-oz-frente-splendor-4-2-oz-regalo":"tommy-girl-1-oz-vs-splendor-4-2-oz-gift-choice"};
+ const comparisonReleasePath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(comparisonReleaseRoutes,comparisonReleasePath)){
+  if(comparisonReleasePath!==url.pathname)return Response.redirect(url.origin+comparisonReleasePath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=comparisonReleaseRoutes[comparisonReleasePath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-comparison-release-guide="v1"')||!html.includes('data-spanish-guide-path="'+comparisonReleasePath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+comparisonReleasePath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'comparison-release-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
+ // New-only buyer-intent routes: independent assets, never legacy shard writes.
+ const buyerIntentRoutes={"/es/guias/ck-be-6-6-oz-frente-claiborne-sport-3-4-oz-presupuesto":"ck-be-6-6-oz-vs-claiborne-sport-3-4-oz-budget","/es/guias/ck-be-6-6-oz-dos-skus-antes-de-pagar":"ck-be-6-6-oz-two-skus-before-checkout"};
+ const buyerPath=url.pathname.replace(/\/+$/,'');
+ if(Object.prototype.hasOwnProperty.call(buyerIntentRoutes,buyerPath)){
+  if(buyerPath!==url.pathname)return Response.redirect(url.origin+buyerPath+url.search,301);
+  const unavailable=()=>new Response(request.method==='HEAD'?null:'Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+  try{
+   const slug=buyerIntentRoutes[buyerPath],page=await fetcher(new Request(new URL('/guide-content-es/'+slug+'.html',url),{method:'GET'}));
+   if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
+   let html=await page.text();
+   if(html.length>1000000||!html.includes('data-buyer-intent-guide="v1"')||!html.includes('data-spanish-guide-path="'+buyerPath+'"')||!html.includes('rel="canonical" href="'+SPANISH_DOMAIN+buyerPath+'"'))return unavailable();
+   if(url.search)html=html.replace('content="index,follow"','content="noindex,follow"');
+   return new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':'es','Cache-Control':'no-store','X-Guide-Content':'buyer-intent-v1','X-Robots-Tag':url.search?'noindex, follow':'index, follow'}});
+  }catch(_){return unavailable();}
+ }
  const path=spanishPath(url.pathname.slice(3)||'/');let record;
  try{record=await spanishRecord(request,fetcher,path)}catch(_){return new Response('Contenido temporalmente no disponible.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}})}
  if(record&&record.spanishPath&&path!==record.spanishPath)return Response.redirect(url.origin+'/es'+record.spanishPath+url.search,301);
@@ -1171,7 +1393,7 @@ async function handleSpanishSEO(request,fetcher){
   const unavailable=()=>new Response('Guía temporalmente no disponible.',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
   if(!/^[a-z0-9-]+$/.test(slug))return unavailable();
   let page,html;try{
-   page=await fetcher(new Request(new URL('/guide-content-es/'+slug,request.url),{method:'GET'}));
+   page=await fetcher(new Request(new URL('/guide-content-es/'+(slug==='index'?'':slug),request.url),{method:'GET'}));
    if(page.status!==200||!(page.headers.get('content-type')||'').includes('text/html'))return unavailable();
    html=await page.text();
   }catch(_){return unavailable()}
@@ -1199,7 +1421,7 @@ async function handleSpanishSEO(request,fetcher){
  if(collectionView==='view-shop')rewriter.on('#shopTitle',{element(el){el.tagName='h1';}});
  if(productPage)rewriter.on('#pdName',{element(el){el.tagName='h1';}});
   // Localize visible navigation without changing cart/checkout behavior or public brand names.
-  const chrome={"header .main-links a[href='/shop']":'Ver todo',"header .main-links a[href='/shop/mens-cologne']":'Colonias para hombre',"header .main-links a[href='/shop/womens-perfume']":'Perfumes para mujer',"header .main-links a[href='/shop/gift-sets']":'Sets de regalo',"header .main-links a[href='/guides']":'Guías de fragancias',"header .main-links a[href='/about-us']":'Quiénes somos','.skip-link':'Ir al contenido','#announceText':'🚚 Envío gratis en pedidos de $50 o más','#searchToggle .visually-hidden':'Buscar productos','#wishToggle .visually-hidden':'Favoritos','#cartToggle .visually-hidden':'Bolsa de compra'};
+  const chrome={"header .main-links a[href='/shop']":'Ver todo',"header .main-links a[href='/shop/mens-cologne']":'Colonias para hombre',"header .main-links a[href='/shop/womens-perfume']":'Perfumes para mujer',"header .main-links a[href='/shop/gift-sets']":'Sets de regalo',"header .main-links a[href='/guides']":'Guías de fragancias',"header .main-links a[href='/about-us']":'Quiénes somos','.skip-link':'Ir al contenido','#announceText':'Solo enviamos dentro de EE. UU. · Envío estándar gratis en pedidos de $50+','#searchToggle .visually-hidden':'Buscar productos','#wishToggle .visually-hidden':'Favoritos','#cartToggle .visually-hidden':'Bolsa de compra'};
   for(const [selector,text] of Object.entries(chrome))rewriter.on(selector,{element(el){el.setInnerContent(text)}});
   const navPaths={'/discover/concentration-edp':'/es/descubrir/concentration-edp','/discover/price-under-25':'/es/descubrir/price-under-25','/':'/es','/shop':'/es/tienda','/shop/mens-cologne':'/es/tienda/colonias-para-hombre','/shop/womens-perfume':'/es/tienda/perfumes-para-mujer','/shop/gift-sets':'/es/tienda/sets-de-regalo','/guides':'/es/guias','/about-us':'/es/sobre-nosotros','/shop/unisex-fragrances':'/es/tienda/fragancias-unisex','/shipping-and-returns':'/es/envios-y-devoluciones','/track-order':'/es/seguimiento-de-pedido','/faq':'/es/preguntas-frecuentes','/privacy':'/es/privacidad','/terms':'/es/terminos','/wishlist':'/es/favoritos'};
   const footerGuidePaths={'/guides/edt-vs-edp-vs-parfum':'/es/guias/edt-frente-a-edp-vs-parfum','/guides/top-10-long-lasting-summer-colognes-men':'/es/guias/10-colonias-duraderas-de-verano-para-hombre','/guides/best-beginner-fragrances-for-men':'/es/guias/mejores-fragancias-para-principiantes-hombre','/guides/perfume-vs-cologne':'/es/guias/perfume-vs-cologne-vs-eau-de-toilette','/guides/how-to-spot-fake-perfume':'/es/guias/como-detectar-perfumes-falsos'};
@@ -1300,7 +1522,7 @@ async function handleSpanishSEO(request,fetcher){
   const labels={'#pdAddBtn':'Añadir a la bolsa','#pdBuyNowBtn':'Comprar ahora','#view-product .accordion-item > summary':'Descripción del producto','#pdRelatedSection h2':'También te puede gustar','#view-product .trust-inline':'✓ Fragancias auténticas · Envío gratis desde $50 · Devoluciones de artículos sin abrir en 30 días'};
   for(const [selector,text] of Object.entries(labels))rewriter.on(selector,{element(el){el.setInnerContent(text)}});
   rewriter.on('#pdTrustSignals .product-trust-signals > div:first-child > span',{element(el){el.setInnerContent('Compra segura')}});
-  rewriter.on('#pdTrustSignals',{text(chunk){chunk.replace(chunk.text.replace('Guaranteed Safe & Secure Checkout','Compra segura').replace('100% Authentic','100% auténtico').replace('Free US Ship $50+','Envío gratis desde $50').replace('30-Day Return','Devolución en 30 días'))}});
+  rewriter.on('#pdTrustSignals',{text(chunk){chunk.replace(chunk.text.replace('Guaranteed Safe & Secure Checkout','Compra segura').replace('Authentic Designer Fragrances','Fragancias auténticas de diseñador').replace('Free US Shipping $50+','Envío gratis en EE. UU. $50+').replace('30-Day Return','Devoluciones en 30 días'))}});
   const aria={'#pdQtyMinus':'Reducir cantidad','#pdQtyPlus':'Aumentar cantidad','#pdWishlistBtn':'Añadir a favoritos','#pdFullscreenBtn':'Ver imagen a pantalla completa'};
   for(const [selector,label] of Object.entries(aria))rewriter.on(selector,{element(el){el.setAttribute('aria-label',label)}});
   rewriter.on('#view-product .visually-hidden',{element(el){el.setInnerContent('Opciones del producto')}})
