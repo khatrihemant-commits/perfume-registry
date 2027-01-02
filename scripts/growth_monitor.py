@@ -245,9 +245,28 @@ def row_metrics(row: dict) -> tuple[int, int, float]:
     )
 
 
+def compare_metrics(current: dict, previous: dict) -> dict:
+    """Return current, previous and delta metrics for two Search Console totals."""
+    c_clicks, c_impressions, c_position = row_metrics(current)
+    p_clicks, p_impressions, p_position = row_metrics(previous)
+    c_ctr = round(c_clicks / c_impressions * 100, 2) if c_impressions else 0.0
+    p_ctr = round(p_clicks / p_impressions * 100, 2) if p_impressions else 0.0
+    return {
+        "current": {"clicks": c_clicks, "impressions": c_impressions, "ctrPercent": c_ctr, "position": c_position},
+        "previous": {"clicks": p_clicks, "impressions": p_impressions, "ctrPercent": p_ctr, "position": p_position},
+        "delta": {
+            "clicks": c_clicks - p_clicks,
+            "impressions": c_impressions - p_impressions,
+            "ctrPercent": round(c_ctr - p_ctr, 2),
+            "position": round(c_position - p_position, 2),
+        },
+    }
+
+
 def write_report(site_url: str, start: date, end: date, total: dict, queries: list[dict],
                  pages: list[dict], countries: list[dict], devices: list[dict],
-                 sitemaps: list[dict], targets: list[str], status: str = "OK") -> None:
+                 sitemaps: list[dict], targets: list[str], status: str = "OK",
+                 comparison: dict | None = None) -> None:
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     clicks, impressions, position = row_metrics(total)
     ctr = round((clicks / impressions * 100), 2) if impressions else 0.0
@@ -278,6 +297,38 @@ def write_report(site_url: str, start: date, end: date, total: dict, queries: li
         lines.extend(f"- {t}" for t in targets)
     else:
         lines.append("- No uncovered guide-intent queries met the threshold this week. Existing targets are unchanged.")
+    if comparison:
+        windows = (
+            ("Last 28 days", f"{start.isoformat()} to {end.isoformat()}", comparison.get("period28")),
+            ("Previous 28 days", f"{(start - timedelta(days=28)).isoformat()} to {(start - timedelta(days=1)).isoformat()}", comparison.get("period28")),
+            ("Last 7 days", f"{(end - timedelta(days=6)).isoformat()} to {end.isoformat()}", comparison.get("period7")),
+            ("Previous 7 days", f"{(end - timedelta(days=13)).isoformat()} to {(end - timedelta(days=7)).isoformat()}", comparison.get("period7")),
+        )
+        lines.extend([
+            "",
+            "## Period comparison",
+            "",
+            "Rolling windows end on the report end date; the two 28-day windows and the two 7-day windows are adjacent.",
+            "",
+            "| Window | Dates | Clicks | Impressions | CTR | Position |",
+            "|---|---|---:|---:|---:|---:|",
+        ])
+        for label, dates, block in windows:
+            if not block:
+                continue
+            key = "current" if label.startswith("Last") else "previous"
+            m = block.get(key, {})
+            lines.append(
+                f"| {label} | {dates} | {m.get('clicks', 0)} | {m.get('impressions', 0)} | {m.get('ctrPercent', 0.0)}% | {m.get('position', 0)} |"
+            )
+        delta = (comparison.get("period28") or {}).get("delta", {})
+        if delta:
+            lines.extend([
+                "",
+                f"- Change, last 28 days vs previous 28 days: {delta.get('clicks', 0):+d} clicks, "
+                f"{delta.get('impressions', 0):+d} impressions, {delta.get('ctrPercent', 0.0):+}% CTR, "
+                f"{delta.get('position', 0.0):+} average position (lower is better).",
+            ])
     lines.extend([
         "",
         "## Top queries by impressions",
@@ -323,6 +374,7 @@ def write_report(site_url: str, start: date, end: date, total: dict, queries: li
         "## Notes",
         "",
         "- Search Console data can lag 2 to 3 days.",
+        "- Period comparisons use adjacent Search Console windows, not forecasts.",
         "- Query targets exclude existing guide coverage and non-English queries.",
         "- Competitor traffic figures are not available from the Semrush API in this workflow. Use the competitor analysis baseline in `deliverables/competitor-analysis-2027-01-01/`.",
         "",
@@ -335,6 +387,7 @@ def write_report(site_url: str, start: date, end: date, total: dict, queries: li
         "startDate": start.isoformat(),
         "endDate": end.isoformat(),
         "totals": {"clicks": clicks, "impressions": impressions, "ctrPercent": ctr, "position": position},
+        "comparison": comparison or {},
         "targets": targets,
         "topQueries": [
             {"query": (r.get("keys") or [""])[0], "clicks": row_metrics(r)[0], "impressions": row_metrics(r)[1], "position": row_metrics(r)[2]}
@@ -403,7 +456,16 @@ def selftest() -> None:
     assert "victoria secret perfume sizes" in targets, targets
     assert accepted in targets, targets
     assert len(targets) == len(set(targets)), targets
-    print(json.dumps({"selftest": "pass", "targets": targets}))
+    cmp = compare_metrics(
+        {"clicks": 60, "impressions": 12000, "position": 30.0},
+        {"clicks": 85, "impressions": 16850, "position": 31.5},
+    )
+    assert cmp["current"] == {"clicks": 60, "impressions": 12000, "ctrPercent": 0.5, "position": 30.0}, cmp
+    assert cmp["previous"]["ctrPercent"] == 0.5, cmp
+    assert cmp["delta"] == {"clicks": -25, "impressions": -4850, "ctrPercent": 0.0, "position": -1.5}, cmp
+    empty = compare_metrics({}, {})
+    assert empty["delta"] == {"clicks": 0, "impressions": 0, "ctrPercent": 0.0, "position": 0}, empty
+    print(json.dumps({"selftest": "pass", "targets": targets, "comparison": cmp}))
 
 
 def main() -> int:
@@ -430,12 +492,19 @@ def main() -> int:
         devices = gsc_query(service, site_url, start, end, ["device"], 20)
         sitemaps = service.sitemaps().list(siteUrl=site_url).execute().get("sitemap", [])
         total = total_rows[0] if total_rows else {}
+        previous_rows = gsc_query(service, site_url, start - timedelta(days=28), start - timedelta(days=1), [], 1)
+        week_rows = gsc_query(service, site_url, end - timedelta(days=6), end, [], 1)
+        previous_week_rows = gsc_query(service, site_url, end - timedelta(days=13), end - timedelta(days=7), [], 1)
+        comparison = {
+            "period28": compare_metrics(total, previous_rows[0] if previous_rows else {}),
+            "period7": compare_metrics(week_rows[0] if week_rows else {}, previous_week_rows[0] if previous_week_rows else {}),
+        }
         new_targets = select_targets(queries, coverage, exact)
         if new_targets:
             targets = new_targets
             TARGETS_FILE.parent.mkdir(parents=True, exist_ok=True)
             TARGETS_FILE.write_text("\n".join(targets) + "\n", encoding="utf-8")
-        write_report(site_url, start, end, total, queries, pages, countries, devices, sitemaps, targets)
+        write_report(site_url, start, end, total, queries, pages, countries, devices, sitemaps, targets, comparison=comparison)
         print(json.dumps({
             "status": "OK",
             "period": [start.isoformat(), end.isoformat()],
